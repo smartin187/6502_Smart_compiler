@@ -65,6 +65,8 @@ jobs:
 
       - name: Set the version on releases notes
         shell: python
+        env:
+          PYTHONPATH: ${{ github.workspace }}
         run: |
           from compiller_tool.smart_info import SMART_VERSION
           with open('.github/release-template.md', 'r') as f:
