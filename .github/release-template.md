@@ -2,6 +2,8 @@
 
 > Thank you for downloading Smart!
 
+Read the [readme](https://github.com/smartin187/6502_Smart_compiler/blob/master/README.md) for more information about Smart. See also the [license](https://github.com/smartin187/6502_Smart_compiler/blob/master/LICENCE)
+
 ## Available platforms
 
 | OS \ Arch | x64 (AMD64) | ARM64 |
