@@ -1,3 +1,9 @@
+# Download Smart
+
+> Thank you for downloading Smart!
+
+## Available platforms
+
 | OS \ Arch | x64 (AMD64) | ARM64 |
 |-----------------------|-----|-------|
 | Linux (Debian/Ubuntu) | `smart-compiler-emulator_x.x_Linux-amd64.deb` | `smart-compiler-emulator_x.x_Linux-arm64.deb` |
@@ -25,6 +31,17 @@ sudo dpkg -i smart-compiler-emulator_x.x_Linux-arm64.deb  # for ARM64
 2) You can run Smart compiler and emulator direcltly on the extracted folder:
    - file `smart_emulator_Linux-...` for the emulator
    - file `smart_compiler_Linux-...` for the compiler
+
+3) _If you need to install the Smart libraries_, see [install the libraries](#install-the-smart-libraries).
+
+## For `Windows`
+
+> Note: Smart for Windows is only avalable on X64 (AMD64). For ARM64, see [other platforms](#for-other-platforms).
+
+1) Download the `.zip` file and extract it.
+2) You can run Smart compiler and emulator direcltly on the extracted folder:
+    - file `smart-compiler-windows_AMD64.exe` for the compiler
+    - file `smart-emulator-windows_AMD64.exe` for the emulator
 
 3) _If you need to install the Smart libraries_, see [install the libraries](#install-the-smart-libraries).
 
