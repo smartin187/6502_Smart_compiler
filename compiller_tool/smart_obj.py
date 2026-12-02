@@ -10,6 +10,7 @@ This module has the Smart object classes:
 
 from compiller_tool.string_tool import in_code
 from compiller_tool.smart_exception import SmartError
+from compiller_tool import compiller_data_run
 
 
 class SmartObj:
@@ -53,7 +54,7 @@ class SmartGoto(SmartObj):
 
         self.adress = adress
 
-SIZE_ADVANCED_OBJ = 0x15
+SIZE_ADVANCED_OBJ = compiller_data_run.advenced_value_len
 
 class AdvancedObj(SmartObj):
     """Information about an advanced object (str).

@@ -14,7 +14,7 @@ If the task is a bug you can also add an issue on GitHub.
 
 - _Fix: small bug on windows: the path of the library is not joined correctly: ...lib\global_lib\screen_tool/screen_tool.sma_
 - Add operator: `^`... Add comparator: `AND` `OR` `>` `<=`
-- Make the libraries for Smart: `math` ?, `string`.
+- Make the libraries for Smart: `math` ?
 - **Add string and list with size variable ?**
 - Add class object for Smart ?
 - For Smart system variable, use 0 page mode
@@ -26,11 +26,9 @@ If the task is a bug you can also add an issue on GitHub.
 - On the library input, add new features:
     - set a readline with print character
     - add a clear string (clear the string when the end is `\r` for exemple) on end mode...
-- On string library, add count, replace, in...
+- On string library, add replace...
 - Add new test with using timeout: while True test... And add option for when the time is out, the output is given and test if the output is correct.
 - Set a refactor for build-in function: add all build-in at class SmartBuiltin, and maybe add a better control of argument. Maybe set a new module. And finally, refactore the class SmartBuiltin: this class is for a function, and on a module, set the instances of this class?
-- Fix: on function with parameter, it is impossible to give a list (because parameter is split with `,`)
-- Fix: on the test "Test library import", error with adresse counter.
 - Add new auto test: set some test with thread on modules
 - Add test for lib:
     - Add test for assembly lib
@@ -46,7 +44,6 @@ If the task is a bug you can also add an issue on GitHub.
         - Add a constent at compile time for know the lenght of advenced value: `ADVENCED_LEN`. Helpfull for iteration on advenced value.
     - Add flag for set optimization mode `--optimize`:
         - If `while True`, set infinit loop.
-        - On expression, if constante expression, compiute at compile time: `1+2` become `3` at compile time.
         - If `if True`, not compile `else` and `elif` bloc + remove the condition `True`.
         - If `if False`, not compile `if` bloc.
 - On except bloc, add a variable for get the error code: `except to .error_code{;}`

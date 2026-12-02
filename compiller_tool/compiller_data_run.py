@@ -130,3 +130,6 @@ progresse_bar_advencement = _PROGRESS_BAR_ADVENCEMENT
 define = dict(_DEFINE)
 
 optimize_mode = _OPTIMIZE_MODE
+
+advenced_value_len = 21
+hex_advenced_value_len = hex(advenced_value_len)[2:].upper().zfill(2)

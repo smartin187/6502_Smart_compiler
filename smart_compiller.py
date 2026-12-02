@@ -562,7 +562,7 @@ def compile_smart(
                         hex_start_adress_var = address_for_RAM(start_adress_var)
 
                         # test index out of range on runtime error
-                        test_index = f"{Hex.CMP()} 15 "    # CMP #0x15
+                        test_index = f"{Hex.CMP()} {compiller_data_run.hex_advenced_value_len} "    # CMP #0x15
                         counter_adress_value += 2
 
                         test_index += f"{Hex.BCC()} !smart:len_error_index "     # branch if index > 21
@@ -1278,7 +1278,7 @@ def compile_smart(
                         address_counter += 1
 
                         # -------- control index for runtime error
-                        test_index = f"{Hex.CMP()} 15 "    # CMP #0x15
+                        test_index = f"{Hex.CMP()} {compiller_data_run.hex_advenced_value_len} "    # CMP #0x15
                         address_counter += 2
 
                         test_index += f"{Hex.BCC()} !smart:len_error_index "     # branch if index > 21
@@ -1639,7 +1639,7 @@ def compile_smart(
                 except KeyError:
                     smart_error(f"Variable {count[1:]} was not found on for loop.")
 
-                start_loop_for = get_start_end("0", "21", "1", True, adress_iterrator, advenced_value_mode=True)
+                start_loop_for = get_start_end("0", str(compiller_data_run.advenced_value_len), "1", True, adress_iterrator, advenced_value_mode=True)
 
 
                 # set the simple value on the variable
