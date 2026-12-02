@@ -819,7 +819,7 @@ def compile_smart(
                 start_adress += 1
 
             if add_adress:
-                address_counter += 105
+                address_counter += 5 * smart_obj.SIZE_ADVANCED_OBJ
 
             return code_str
 
