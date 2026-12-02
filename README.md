@@ -1108,6 +1108,23 @@ Smart uses RAM.
   - `0x0048`: second thread pointer (byte 2) - used only in threading mode
   - _Other address to `0x02FF` are not used actually._
 
+## Contributors
+
+**Contributors are welcome!**
+You can contribute to the project by submitting a pull request on the GitHub repository with a fork.
+
+By contributing, you can make or edit librarie, or edit the compiler or interpreter. If you like to make or edit librarie, see [add your library to project](#add-your-library-to-project) section.
+
+You can also read the [to do](TODO.md) for see what you can do.
+
+You can contact the [maintainer](#maintainer) for more information or for get help. Also ask what you can do on the project.
+
+### Maintainer
+
+> [all contributors](https://github.com/smartin187/6502_Smart_compiler/graphs/contributors)
+
+- [smartin187](https://github.com/smartin187)
+
 ## Distribution of Smart
 
 If you want to download Smart, see [download](#download).

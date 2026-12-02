@@ -63,6 +63,19 @@ jobs:
             unzip -t "$package" >/dev/null
           done
 
+      - name: Set the version on releases notes
+        shell: python
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+        run: |
+          from compiller_tool.smart_info import SMART_VERSION
+          with open('.github/release-template.md', 'r') as f:
+              content = f.read()
+          content = content.replace('x.x.x', SMART_VERSION[1:]) # remove 'v'
+          with open('.github/release-template.md', 'w') as f:
+              f.write(content)
+          print("Set version on release notes done.")
+
       - name: Publish GitHub Release - Linux x64
         uses: softprops/action-gh-release@v2
         with:
