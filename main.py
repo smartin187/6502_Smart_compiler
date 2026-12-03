@@ -65,8 +65,7 @@ for arg in sys.argv:
 
         logging.info(f"Set the advenced value lenght to {advenced_len}.")
 
-        compiller_data_run.advenced_value_len = advenced_len
-        compiller_data_run.hex_advenced_value_len = hex(compiller_data_run.advenced_value_len)[2:].upper().zfill(2)
+        compiller_data_run.set_advenced_value_len(advenced_len)
 
         sys.argv.remove(arg)
         break

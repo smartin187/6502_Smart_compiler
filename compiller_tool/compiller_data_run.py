@@ -88,6 +88,12 @@ _OPTIMIZE_MODE = False
 
 # -------------------------------
 
+def set_advenced_value_len(value:int=21) -> None:
+    """Set the size of advenced value."""
+    global advenced_value_len, hex_advenced_value_len
+    advenced_value_len = value
+    hex_advenced_value_len = hex(advenced_value_len)[2:].upper().zfill(2)
+
 def reset_data() -> None:
     """Reset the data.
     Used for test.py (because tests are run one after the other)."""
@@ -102,6 +108,8 @@ def reset_data() -> None:
     need_input = _NEED_INPUT
     progresse_bar_advencement = _PROGRESS_BAR_ADVENCEMENT
     optimize_mode = _OPTIMIZE_MODE
+
+    set_advenced_value_len()
 
     # reset value of compiletime keyword
     define = dict(_DEFINE)
