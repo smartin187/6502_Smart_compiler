@@ -108,7 +108,14 @@ if len(sys.argv) == 1:
     sys.exit(1)
 
 try:
-    compile_smart(sys.argv[1], sys.argv, entry_point, bin_outpout_file=bin_file, regroup_bytes=regroup_number, first_call=True)
+    compile_smart(
+        sys.argv[1],
+        sys.argv,
+        entry_point,
+        bin_outpout_file=bin_file,
+        regroup_bytes=regroup_number,
+        first_call=True
+    )
 except SmartError:
     sys.exit(1)
 

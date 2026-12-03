@@ -86,9 +86,11 @@ _DEFINE = {}
 
 _OPTIMIZE_MODE = False
 
+_ADVENCED_VALUE_LEN = 21
+
 # -------------------------------
 
-def set_advenced_value_len(value:int=21) -> None:
+def set_advenced_value_len(value:int=_ADVENCED_VALUE_LEN) -> None:
     """Set the size of advenced value."""
     global advenced_value_len, hex_advenced_value_len
     advenced_value_len = value
@@ -139,5 +141,6 @@ define = dict(_DEFINE)
 
 optimize_mode = _OPTIMIZE_MODE
 
-advenced_value_len = 21
+advenced_value_len = _ADVENCED_VALUE_LEN
 hex_advenced_value_len = hex(advenced_value_len)[2:].upper().zfill(2)
+set_advenced_value_len()
