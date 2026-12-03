@@ -10,7 +10,6 @@ import sys
 import traceback
 from smart_compiller import SmartError, CompileError, compile_smart
 from compiller_tool import compiller_data_run
-from compiller_tool import smart_obj
 import logging
 
 from compiller_tool import smart_info
@@ -68,8 +67,6 @@ for arg in sys.argv:
 
         compiller_data_run.advenced_value_len = advenced_len
         compiller_data_run.hex_advenced_value_len = hex(compiller_data_run.advenced_value_len)[2:].upper().zfill(2)
-        smart_obj.SIZE_ADVANCED_OBJ = compiller_data_run.advenced_value_len
-
 
         sys.argv.remove(arg)
         break

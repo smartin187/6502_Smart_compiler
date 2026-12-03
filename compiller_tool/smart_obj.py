@@ -54,17 +54,15 @@ class SmartGoto(SmartObj):
 
         self.adress = adress
 
-SIZE_ADVANCED_OBJ = compiller_data_run.advenced_value_len
-
 class AdvancedObj(SmartObj):
     """Information about an advanced object (str).
     Uses multiple bytes.
     """
-    def __init__(self, name:str, adress:int, size:int=SIZE_ADVANCED_OBJ, ptr_function:bool=False):
+    def __init__(self, name:str, adress:int, size:int|None=None, ptr_function:bool=False):
         super().__init__(name)
 
         self.ram_adress = adress
-        self.size = size
+        self.size = compiller_data_run.advenced_value_len if size is None else size
         self.ptr_function = ptr_function
 
 class SmartStr(AdvancedObj):
@@ -90,14 +88,14 @@ class SmartStr(AdvancedObj):
         except ValueError:
             return False, value
 
-        if index >= SIZE_ADVANCED_OBJ:
-            raise SmartError(f"Index out of range for '{line.split('=')[0]}', max index is {SIZE_ADVANCED_OBJ - 1}.", set_error=not test_mode)
+        if index >= compiller_data_run.advenced_value_len:
+            raise SmartError(f"Index out of range for '{line.split('=')[0]}', max index is {compiller_data_run.advenced_value_len - 1}.", set_error=not test_mode)
 
-        elif index < -SIZE_ADVANCED_OBJ:
-            raise SmartError(f"Index out of range for '{line.split('=')[0]}', min index is {-SIZE_ADVANCED_OBJ}.", set_error=not test_mode)
+        elif index < -compiller_data_run.advenced_value_len:
+            raise SmartError(f"Index out of range for '{line.split('=')[0]}', min index is {-compiller_data_run.advenced_value_len}.", set_error=not test_mode)
 
         if index < 0:
-            index = SIZE_ADVANCED_OBJ + index
+            index = compiller_data_run.advenced_value_len + index
 
         return True, index
 
