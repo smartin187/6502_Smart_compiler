@@ -113,10 +113,12 @@ def reset_data() -> None:
     progresse_bar_advencement = _PROGRESS_BAR_ADVENCEMENT
     optimize_mode = _OPTIMIZE_MODE
 
-    set_advenced_value_len()
+
 
     # reset value of compiletime keyword
     define = dict(_DEFINE)
+
+    set_advenced_value_len()    # carful: need to reset befor the define and new the advenced value lenght
 
 
 # variable -------------------------------
