@@ -96,6 +96,8 @@ def set_advenced_value_len(value:int=_ADVENCED_VALUE_LEN) -> None:
     advenced_value_len = value
     hex_advenced_value_len = hex(advenced_value_len)[2:].upper().zfill(2)
 
+    define["ADVENCED_LEN"] = str(advenced_value_len)
+
 def reset_data() -> None:
     """Reset the data.
     Used for test.py (because tests are run one after the other)."""
