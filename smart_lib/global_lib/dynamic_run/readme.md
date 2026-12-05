@@ -24,6 +24,6 @@ dynamic_run: ~code;
 
 This programme load on A `0x41`, and call `echo` of Woz Monitor.
 
-**Warning**: if your programme is less than 21 bytes, **you must** add `0x60` at the end of your programme. If the programme have a lenght of 21 bytes (the maximum for adcenved value), you don't need to add `0x60` at the end of your programme.
+**Warning**: if your programme is less than the size of advenced value (the value with `--advenced-len=...`), **you must** add `0x60` at the end of your programme. If the programme have a lenght of the size of advenced value (the maximum for adcenved value), you don't need to add `0x60` at the end of your programme.
 
 

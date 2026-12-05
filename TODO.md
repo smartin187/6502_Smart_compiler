@@ -41,8 +41,7 @@ If the task is a bug you can also add an issue on GitHub.
 - Add the documentation for flag on emulator and compiller. Use `--help`
 - Add new flag:
     - Add a flag for change the lenght of advenced value (actually 21): `--advenced-len=...`
-        - Add a constent at compile time for know the lenght of advenced value: `ADVENCED_LEN`. Helpfull for iteration on advenced value.
-    - Add flag for set optimization mode `--optimize`:
+    - Add new optimize for the flag `--optimize`:
         - If `while True`, set infinit loop.
         - If `if True`, not compile `else` and `elif` bloc + remove the condition `True`.
         - If `if False`, not compile `if` bloc.

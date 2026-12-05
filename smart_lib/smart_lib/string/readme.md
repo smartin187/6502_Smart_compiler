@@ -52,7 +52,7 @@ print: .in_result + '0';
 
 #### `str_len: ~string`
 
-Return the length of the string or list. On Smart, all string or list have a lenght of 21, so this function return the last index of the advenced value how is not a null byte (0). If the string is empty, return 0.
+Return the length of the string or list. On Smart, all advenced value have the same lenght (with `--advenced-len=...`). So this function return the last index of the advenced value how is not a null byte (0). If the string is empty, return 0.
 
 ```Smart
 import "string/string.sma";
@@ -62,8 +62,8 @@ import "string/string.sma";
 print: .len + '0'; // 4
 
 ~my_string[-1] = 'A'; // the last index is not null byte
-.len = str_len: ~my_string; // 21
-print: .len + '0'; // print E because 21 + ASCII 0
+.len = str_len: ~my_string; // (the lenght of advenced value, default is ²¹)
+print: .len + '0'; // print E because ²¹ + ASCII 0
 ```
 
 ### `convert.sma`
