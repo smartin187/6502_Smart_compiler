@@ -74,11 +74,11 @@ Examples:
 
 ---
 
-_advanced value (on 21 bytes):_
+_advanced value (on some bytes):_
 
 ##### `str` (string of `char`) and `list`
 
-This value is saved on 21 bytes, so the max length of a `str` of `list` is 21 characters.
+This value is saved by default on ²¹ bytes, so the max length of a `str` of `list` is ²¹ characters if you don't [change the default value](#change-the-size-of-advenced-value).
 
 ###### `str` value
 
@@ -86,7 +86,7 @@ It starts and ends with double quotes.
 
 Allowed characters are the same as for [`char`](#char-value).
 
-> **Only on print function**, the `str` can be longer than 21 **if the string is know at the compile time!**. For other `str`, the max length is 21.
+> **Only on print function**, the `str` can be longer than the size of advenced value **if the string is know at the compile time!**. For other `str`, the max length is ²¹ by default.
 
 **Escape characters**
 
@@ -109,12 +109,33 @@ F-string start with `F` and have `{}` for add a simple value.
 
 `list` start with `[` and end with `]`. Inside, you can add simple value separated by `,`.
 
-`[SIMPLE_VALUE,SIMPLE_VALUE]//max len of 21`
+```
+[SIMPLE_VALUE,SIMPLE_VALUE] // you can set by default ²¹ element (simple value) in advenced value.
+```
 
 ###### Index on `list` or `str`
 
 See the documentation of [advanced variable](#indexing-on-advanced-variable-list-or-str) for indexing on `list` or `str` value.
 
+##### Change the size of advenced value
+
+You can change the size of advenced value at compile time. All advenced value take the same size (you can't do on the same programme 2 advenced value with different size). For change the size of advenced value, use the flag `--advenced-len=...`. The maximum size is 255. The default size is ²¹.
+
+```bash
+# If you download the packaged version:
+smart_compiler --advenced-len=10 program.sma
+
+# If you use the source code:
+python3 main.py --advenced-len=10 program.sma
+```
+
+> The size of advenced value can be 1, but it is not helpful. But it can't be 0.
+
+> If the size of advenced value is very hight, you can have problems of memory...
+
+###### Performance
+
+If you reduce the size of advanced value, the programme began smaller and faster, and it took less memory. So set the minimum size of advenced value for your program.
 
 #### Using registers
 
@@ -331,9 +352,9 @@ To use the value of a variable (for example, in a function), write the variable 
 
 For get a value from an index on advanced variable (`list` or `str`), use: `~var[index]`.
 
-Index need to be a value between `0` and `20`, or `-21` and `-1` (for reverse index).
+Index need to be a value between `0` and `20`, or `-21` and `-1` (for reverse index) if you don't change the default value. Else the maximum index is the length of advenced value - 1.
 
-You can set a variable for the index, but the index can't be negative. If you need a negative index, you can do: `~var[21-.my_variable]` (because the length of `list` or `str` is 21).
+You can set a variable for the index, but the index can't be negative. If you need a negative index, you can do: `~var[21-.my_variable]` (or other value if you change the default length).
 
 You can also change value of an index on advanced variable:
 ```Smart
@@ -508,7 +529,7 @@ On `while` loop, you can use [`break`](#break) and [`continue`](#continue) keywo
 
 The for loop repeats a block of code from a start value to an end value with a step, or iterate on an advanced value (`str` or `list`).
 
-> It the loop iterate on advanced value, the loop repeats 21 times (the length of advanced value is 21).
+> It the loop iterate on advanced value, the loop repeats the size of advenced value times (the default length of advanced value is ²¹).
 
 You can get the current value of the loop, or not use the current value of the loop.
 
