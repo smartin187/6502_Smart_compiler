@@ -47,7 +47,7 @@ import "memory/advenced_memory.sma";
 
 ~value = "";
 
-read_advenced: 0x00, 0x00, ~value; // read 21 bytes from 0x0000
+read_advenced: 0x00, 0x00, ~value; // read (the lenght of advenced value) bytes from 0x0000
 
 print: ~value;
 ```
