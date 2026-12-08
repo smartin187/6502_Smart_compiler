@@ -565,7 +565,7 @@ def compile_smart(
                         test_index = f"{Hex.CMP()} {compiller_data_run.hex_advenced_value_len} "    # CMP #0x15
                         counter_adress_value += 2
 
-                        test_index += f"{Hex.BCC()} !smart:len_error_index "     # branch if index > 21
+                        test_index += f"{Hex.BCC()} !smart:len_error_index "     # branch if index > advenced value len
                         counter_adress_value += 2
 
                         error_code, _ = make_error("'I'", try_mode, add_to_adress_conter=False)
@@ -769,7 +769,7 @@ def compile_smart(
 
 
     def is_a_simple_value(value:str) -> bool:
-        """Return True if the value is a value to set on A (uses 1 byte), False otherwise (if the value is a str, uses 21 bytes)."""
+        """Return True if the value is a value to set on A (uses 1 byte), False otherwise (if the value is a str, uses more bytes -> --advenced-len=...)."""
         try:
             set_on_A_value(value, test_value_mode=True, add_adress=False)
             return True
@@ -1281,7 +1281,7 @@ def compile_smart(
                         test_index = f"{Hex.CMP()} {compiller_data_run.hex_advenced_value_len} "    # CMP #0x15
                         address_counter += 2
 
-                        test_index += f"{Hex.BCC()} !smart:len_error_index "     # branch if index > 21
+                        test_index += f"{Hex.BCC()} !smart:len_error_index "     # branch if index > advenced value len
                         address_counter += 2
 
                         error_code, _ = make_error("'I'", try_mode, add_to_adress_conter=False)
