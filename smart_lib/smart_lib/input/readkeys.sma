@@ -1,6 +1,6 @@
 def readkeys: *~line, .end {;
     .counter = 0;
-    while .counter != 20 {;
+    while .counter != ADVENCED_LEN {;
         ~line[.counter] = input:;
 
 
