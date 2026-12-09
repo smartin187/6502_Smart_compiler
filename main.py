@@ -6,6 +6,19 @@ Main module of Smart compiller.
 Copyright (c) 2026 smartin187 Apache License, Version 2.0. See LICENCE file.
 """
 
+######################################
+#                                    #
+#  #####  #   #   ###   ####   ##### #
+# #       ## ##  #   #  #   #    #   #
+# #       # # #  #   #  #   #    #   #
+#  #####  # # #  #####  ####     #   #
+#       # #   #  #   #  # #      #   #
+#       # #   #  #   #  #  #     #   #
+#  #####  #   #  #   #  #   #    #   #
+#                                    #
+#           for 6502 processor       #
+######################################
+
 import sys
 import traceback
 from smart_compiller import SmartError, CompileError, compile_smart
