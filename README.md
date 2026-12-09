@@ -1117,8 +1117,8 @@ On a Smarty Kit, execution speed is slow. With the interpreter, you can increase
 ## Information about memory
 
 Smart uses RAM.
-- `0x0300` to `0x0400`: variables
-- `0x0000` to `0x02FF`: Smart system:
+
+- `0x0000` to `0x00FF`: Smart system:
   - `0x0000`: main thread pointer (byte 1) - used only in threading mode
   - `0x0001`: main thread pointer (byte 2) - used only in threading mode
   - `0x0002`: used for math operations (`*` and `/`)
@@ -1127,7 +1127,8 @@ Smart uses RAM.
   - `0x001A`: second thread pointer (byte 2) - used only in threading mode
   - `0x001B`: SaveStr (string storage for advanced values)
   - `0x001B + advenced length`: SaveStrCMP starts after SaveStr; sized by the advanced value length.
-  - _Other address to `0x02FF` are not used actually._
+- `0x100` to `0x200`: stack
+- `0x0300` to `0x0400`: variables
 
 ## Contributors
 
