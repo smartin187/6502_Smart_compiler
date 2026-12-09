@@ -78,7 +78,7 @@ _advanced value (on some bytes):_
 
 ##### `str` (string of `char`) and `list`
 
-This value is saved by default on ²¹ bytes, so the max length of a `str` of `list` is ²¹ characters if you don't [change the default value](#change-the-size-of-advenced-value).
+This value is saved by default on 21 bytes, so the max length of a `str` of `list` is 21 characters if you don't [change the default value](#change-the-size-of-advenced-value).
 
 ###### `str` value
 
@@ -86,7 +86,7 @@ It starts and ends with double quotes.
 
 Allowed characters are the same as for [`char`](#char-value).
 
-> **Only on print function**, the `str` can be longer than the size of advenced value **if the string is know at the compile time!**. For other `str`, the max length is ²¹ by default.
+> **Only on print function**, the `str` can be longer than the size of advenced value **if the string is know at the compile time!**. For other `str`, the max length is 21 by default.
 
 **Escape characters**
 
@@ -110,7 +110,7 @@ F-string start with `F` and have `{}` for add a simple value.
 `list` start with `[` and end with `]`. Inside, you can add simple value separated by `,`.
 
 ```
-[SIMPLE_VALUE,SIMPLE_VALUE] // you can set by default ²¹ element (simple value) in advenced value.
+[SIMPLE_VALUE,SIMPLE_VALUE] // you can set by default 21 element (simple value) in advenced value.
 ```
 
 ###### Index on `list` or `str`
@@ -119,7 +119,7 @@ See the documentation of [advanced variable](#indexing-on-advanced-variable-list
 
 ##### Change the size of advenced value
 
-You can change the size of advenced value at compile time. All advenced value take the same size (you can't do on the same programme 2 advenced value with different size). For change the size of advenced value, use the flag `--advenced-len=...`. The maximum size is 255. The default size is ²¹.
+You can change the size of advenced value at compile time. All advenced value take the same size (you can't do on the same programme 2 advenced value with different size). For change the size of advenced value, use the flag `--advenced-len=...`. The maximum size is 255. The default size is 21.
 
 ```bash
 # If you download the packaged version:
@@ -529,7 +529,7 @@ On `while` loop, you can use [`break`](#break) and [`continue`](#continue) keywo
 
 The for loop repeats a block of code from a start value to an end value with a step, or iterate on an advanced value (`str` or `list`).
 
-> It the loop iterate on advanced value, the loop repeats the size of advenced value times (the default length of advanced value is ²¹).
+> It the loop iterate on advanced value, the loop repeats the size of advenced value times (the default length of advanced value is 21).
 
 You can get the current value of the loop, or not use the current value of the loop.
 

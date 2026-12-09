@@ -62,8 +62,8 @@ import "string/string.sma";
 print: .len + '0'; // 4
 
 ~my_string[-1] = 'A'; // the last index is not null byte
-.len = str_len: ~my_string; // (the lenght of advenced value, default is ²¹)
-print: .len + '0'; // print E because ²¹ + ASCII 0
+.len = str_len: ~my_string; // (the lenght of advenced value, default is 21)
+print: .len + '0'; // print E because 21 + ASCII 0
 ```
 
 ### `convert.sma`
