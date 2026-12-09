@@ -17,11 +17,15 @@ SYS_ADRESS = {
     "main_thread_ptr_1": "00 00", # the pointer of main thread operation (used only in threading mode).
     "main_thread_ptr_2": "01 00", # the second byte of ptr
     "MathOP":"02 00 ",
-    "SaveStr":"03 00 ",     # SaveStr starts at EB 00 and has a length of 21 (end at 0x19 00)
-    "SaveStrCMP":"18 00 ",  # SaveStrCMP starts at 0x19 00 and has a length of 21 (end at 0x32 00) - Used to save a str for compare (if, ==...)
+    # -- old address --
+    #"SaveStr":"03 00 ",     # SaveStr starts at EB 00 and has a length of 21 (end at 0x19 00)
+    #"SaveStrCMP":"18 00 ",  # SaveStrCMP starts at 0x19 00 and has a length of 21 (end at 0x32 00) - Used to save a str for compare (if, ==...)
+    # ----
     "SaveAToIndex":"31 00 ",   # SaveAToIndex starts at 0x32 00
     "second_thread_ptr_1": "47 00", # the pointer of second thread operation (used only in thread mode).
-    "second_thread_ptr_2": "48 00" # the second byte of ptr
+    "second_thread_ptr_2": "48 00", # the second byte of ptr
+    "SaveStr": "49 00",       # SaveStr starts at 0x49 00 and have the length of advenced value (--advenced-len=...)
+    "SaveStrCMP": None        # this value is set by set_advenced_value_len()
 }
 
 MAX_SYS_ADRESS = 0x48 + 21 # the last adress of Smart system
@@ -95,6 +99,9 @@ def set_advenced_value_len(value:int=_ADVENCED_VALUE_LEN) -> None:
     global advenced_value_len, hex_advenced_value_len
     advenced_value_len = value
     hex_advenced_value_len = hex(advenced_value_len)[2:].upper().zfill(2)
+
+    address_SaveStrCmp = hex(0x49 + advenced_value_len)[2:].upper().zfill(4)
+    SYS_ADRESS["SaveStrCMP"] = f"{address_SaveStrCmp[2:]} {address_SaveStrCmp[:2]}"
 
     define["ADVENCED_LEN"] = str(advenced_value_len)
 
