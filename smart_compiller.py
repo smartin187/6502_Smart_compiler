@@ -2223,7 +2223,7 @@ def compile_smart(
 
             print(
                 "", # set a empty line
-                memory_page.format("0x000", Colors.BG_MAGENTA, " " * (compiller_data_run.MAX_SYS_ADRESS // ZOOM_GRAPHIC), Colors.BG_GREEN, " " * ((256 - compiller_data_run.MAX_SYS_ADRESS) // ZOOM_GRAPHIC), Colors.RESET),
+                memory_page.format("0x000", Colors.BG_MAGENTA, " " * (compiller_data_run.max_sys_address // ZOOM_GRAPHIC), Colors.BG_GREEN, " " * ((256 - compiller_data_run.max_sys_address) // ZOOM_GRAPHIC), Colors.RESET),
                 memory_page.format("0x100", Colors.BG_RED, " " * (256 // ZOOM_GRAPHIC), "", "", Colors.RESET),
                 memory_page.format("0x200", Colors.BG_GREEN, " " * (256 // ZOOM_GRAPHIC), "", "", Colors.RESET), # this page is not used
                 memory_page.format("0x300", Colors.BG_YELLOW, " " * (LEN_PAGE_VAR), Colors.BG_GREEN, " " * ((256//10) - LEN_PAGE_VAR), Colors.RESET),

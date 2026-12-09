@@ -8,6 +8,7 @@ Has:
 - warning_endline: tuple to know if there is a warning if a line does not end with ';'.
 - the number of addresses reserved for str values.
 """
+import logging
 
 from compiller_tool import color_tool
 
@@ -28,7 +29,8 @@ SYS_ADRESS = {
     "SaveStrCMP": None        # this value is set by set_advenced_value_len()
 }
 
-MAX_SYS_ADRESS = 0x48 + 21 # the last adress of Smart system
+# The last address of Smart system:
+max_sys_address = None # It is set by set_advenced_value_len()
 
 SMART_ERRORS = {     # the error codes for Smart
     "Index out of range": "I",
@@ -96,13 +98,21 @@ _ADVENCED_VALUE_LEN = 21
 
 def set_advenced_value_len(value:int=_ADVENCED_VALUE_LEN) -> None:
     """Set the size of advenced value."""
-    global advenced_value_len, hex_advenced_value_len
+    global advenced_value_len, hex_advenced_value_len, max_sys_address
     advenced_value_len = value
     hex_advenced_value_len = hex(advenced_value_len)[2:].upper().zfill(2)
 
+    # For the address on Smart system:
     address_SaveStrCmp = hex(0x49 + advenced_value_len)[2:].upper().zfill(4)
     SYS_ADRESS["SaveStrCMP"] = f"{address_SaveStrCmp[2:]} {address_SaveStrCmp[:2]}"
+    max_sys_address = 0x49 + 2 * advenced_value_len
 
+    if max_sys_address > 0xFF:  # the Smart system overflow on the stack
+        logging.error("Not implemented: the advenced value are too long for be stored on the Smart system. Risk of overflow.\nPlease reduce the advenced value length, or wait the new version of Smart.")
+        input("Press Enter to continue...")
+
+
+    # For set the compiletime define ADVENCED_LEN:
     define["ADVENCED_LEN"] = str(advenced_value_len)
 
 def reset_data() -> None:
