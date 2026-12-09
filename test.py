@@ -2899,6 +2899,90 @@ OK2"""
             sucess=False
         )
     )
+    ADVENCED_LENGTH_TEST = (
+        # --- compiletime min or max test ---
+        Test(
+            "Compiletime min max length 1",
+            code="""
+                // by default, the advenced length is 21.
+                compiletime advanced min 10;
+                compiletime advanced min 20;
+
+                compiletime advanced max 30;
+                compiletime advanced max 22;
+
+                print: "OK";
+            """,
+            output="OK"
+        ),
+        Test(
+            "Compiletime min error",
+            code="""
+                // by default, the advenced length is 21.
+                compiletime advanced min 22;
+
+                print: "KO";
+            """,
+            output="KO",
+            sucess=False
+        ),
+        Test(
+            "Compiletime max error",
+            code="""
+                // by default, the advenced length is 21.
+                compiletime advanced max 20;
+
+                print: "KO";
+            """,
+            output="KO",
+            sucess=False
+        ),
+        Test(
+            "Compiletime advenced syntaxe error 1",
+            code="""
+                compiletime advanced;
+                print: "KO";
+            """,
+            output="KO",
+            sucess=False
+        ),
+        Test(
+            "Compiletime advenced syntaxe error 2",
+            code="""
+                compiletime advanced min;
+                print: "KO";
+            """,
+            output="KO",
+            sucess=False
+        ),
+        Test(
+            "Compiletime advenced syntaxe error 3",
+            code="""
+                compiletime advanced max;
+                print: "KO";
+            """,
+            output="KO",
+            sucess=False
+        ),
+        Test(
+            "Compiletime advenced syntaxe error 4",
+            code="""
+                compiletime advanced min error;
+                print: "KO";
+            """,
+            output="KO",
+            sucess=False
+        ),
+        Test(
+            "Compiletime advenced syntaxe error 5",
+            code="""
+                compiletime advanced max error;
+                print: "KO";
+            """,
+            output="KO",
+            sucess=False
+        ),
+    )
 
     THREAD_TEST = (
         # --- no stack mode ---
@@ -3269,6 +3353,7 @@ OK2"""
         *PTR_FUNCTION,
         *TEST_OPERATION_ON_INDEX,
         *OPTIMIZE_TEST,
+        *ADVENCED_LENGTH_TEST
     )
 
     try:
