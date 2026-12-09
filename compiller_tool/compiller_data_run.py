@@ -18,14 +18,10 @@ SYS_ADRESS = {
     "main_thread_ptr_1": "00 00", # the pointer of main thread operation (used only in threading mode).
     "main_thread_ptr_2": "01 00", # the second byte of ptr
     "MathOP":"02 00 ",
-    # -- old address --
-    #"SaveStr":"03 00 ",     # SaveStr starts at EB 00 and has a length of 21 (end at 0x19 00)
-    #"SaveStrCMP":"18 00 ",  # SaveStrCMP starts at 0x19 00 and has a length of 21 (end at 0x32 00) - Used to save a str for compare (if, ==...)
-    # ----
-    "SaveAToIndex":"31 00 ",   # SaveAToIndex starts at 0x32 00
-    "second_thread_ptr_1": "47 00", # the pointer of second thread operation (used only in thread mode).
-    "second_thread_ptr_2": "48 00", # the second byte of ptr
-    "SaveStr": "49 00",       # SaveStr starts at 0x49 00 and have the length of advenced value (--advenced-len=...)
+    "SaveAToIndex":"03 00 ",   # SaveAToIndex starts at 0x04 00
+    "second_thread_ptr_1": "19 00", # the pointer of second thread operation (used only in thread mode).
+    "second_thread_ptr_2": "1A 00", # the second byte of ptr
+    "SaveStr": "1B 00",       # SaveStr starts at 0x1B 00 and have the length of advenced value (--advenced-len=...)
     "SaveStrCMP": None        # this value is set by set_advenced_value_len()
 }
 
@@ -103,9 +99,9 @@ def set_advenced_value_len(value:int=_ADVENCED_VALUE_LEN) -> None:
     hex_advenced_value_len = hex(advenced_value_len)[2:].upper().zfill(2)
 
     # For the address on Smart system:
-    address_SaveStrCmp = hex(0x49 + advenced_value_len)[2:].upper().zfill(4)
+    address_SaveStrCmp = hex(0x1B + advenced_value_len)[2:].upper().zfill(4)
     SYS_ADRESS["SaveStrCMP"] = f"{address_SaveStrCmp[2:]} {address_SaveStrCmp[:2]}"
-    max_sys_address = 0x49 + 2 * advenced_value_len
+    max_sys_address = 0x1B + 2 * advenced_value_len
 
     if max_sys_address > 0xFF:  # the Smart system overflow on the stack
         logging.error("Not implemented: the advenced value are too long for be stored on the Smart system. Risk of overflow.\nPlease reduce the advenced value length, or wait the new version of Smart.")

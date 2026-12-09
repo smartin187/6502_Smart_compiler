@@ -1122,11 +1122,11 @@ Smart uses RAM.
   - `0x0000`: main thread pointer (byte 1) - used only in threading mode
   - `0x0001`: main thread pointer (byte 2) - used only in threading mode
   - `0x0002`: used for math operations (`*` and `/`)
-  - `0x0003` to `0x0017`: SaveStr (string storage, 21 bytes)
-  - `0x0018` to `0x0030`: SaveStrCMP (string comparison storage, 21 bytes)
-  - `0x0031`: SaveAToIndex (index storage for advanced variables)
-  - `0x0047`: second thread pointer (byte 1) - used only in threading mode
-  - `0x0048`: second thread pointer (byte 2) - used only in threading mode
+  - `0x0003`: SaveAToIndex (index storage for advanced variables)
+  - `0x0019`: second thread pointer (byte 1) - used only in threading mode
+  - `0x001A`: second thread pointer (byte 2) - used only in threading mode
+  - `0x001B`: SaveStr (string storage for advanced values)
+  - `0x001B + advenced length`: SaveStrCMP starts after SaveStr; sized by the advanced value length.
   - _Other address to `0x02FF` are not used actually._
 
 ## Contributors
