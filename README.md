@@ -129,6 +129,8 @@ smart_compiler --advenced-len=10 program.sma
 python3 main.py --advenced-len=10 program.sma
 ```
 
+> For the flag, see [the flags](#the-flags).
+
 > The size of advenced value can be 1, but it is not helpful. But it can't be 0.
 
 > If the size of advenced value is very hight, you can have problems of memory...
@@ -1050,6 +1052,8 @@ smart_compiler your_file.sma --optimize
 python3 main.py your_file.sma --optimize
 ```
 
+> For the flag, see [the flags](#the-flags).
+
 The optimize mode can reduce the size of binary and the execution time. The optimize mode compute expression at compile time if it is possible.
 
 For exemple:
@@ -1077,11 +1081,46 @@ _Smart code typically uses the `*.sma` extension._
 
 The compilation result is printed in the terminal, and it is also written to a file with the `*.asm` extension. In this example, the generated file is `your_file.asm`.
 
-To use this code on the Smarty Kit, you can copy/paste it into the Woz Monitor (type `0400:` first if you want to start at address `0x0400`; otherwise, use a different address).
+To use this code on the Smarty Kit, you can copy/paste it into the Woz Monitor (type `0400:` first if you set the entry point ad `0x0400`; otherwise, use the adress you set on the entry point).
 
 To run the program, type `0400R` in the Woz Monitor (assuming `0400` is the program address).
 
 If your program is long, you can also use the [Smart interpreter](#interpret-smart-code-emulator) on your computer so you don't have to copy it by hand. The interpreter is also useful for debugging, or when your program is slow to execute.
+
+### The flags
+
+On the command line, you have option for compillation (and also option for the emulator).
+
+#### The flags of compiller
+
+```bash
+smart_compiler your_programme.sma      # If you download the packaged version
+python3 main.py your_programme.sma     # If you use the source code
+    --bin                  # Get a binary file (default is hex file)
+    --regroup=number       # Regroup bytes in the output file (for hex file) Set -1 for no regroup.
+    --show-lib-path        # Show the library path
+    --version              # Get version of Smart
+    --help                 # Get help of Smart Compiller
+    --show-licence         # Get the licence of Smart
+    --optimize             # Optimize the binary (find expression who can be computed at compiletime)
+    --advenced-len=number  # Change the length of advanced value (default is 21)
+    --entry-point=0xhex    # Set the entry point (on hexadecimal) of the programme (default is 0x400)
+```
+
+#### The flags of emulator
+
+```bash
+smart_emulator your_program.sma           # If you download the packaged version
+python smart_emulator.py your_program.sma # If you use the source code
+    --hex-entry    # Run hex programme, you will write your hex on the entry
+    --debug        # Run programme on debug mode
+    --console      # Run the emulator on console (no GUI)
+    --version      # Get version of Smart
+    --help         # Get help of Smart Emulator
+    --show-licence # Get the licence of Smart
+```
+
+> Note: with the emulator, you can also run only `smart_emulator` or `python smart_emulator.py` without any arguments for open the GUI (next you can open a Smart file with the GUI).
 
 ## Interpret Smart code (emulator)
 
