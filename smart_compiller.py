@@ -194,7 +194,7 @@ def compile_smart(
                     base_adress_var = var_return.ram_adress
                     base_adress_parameter = parameter.ram_adress
 
-                    if var_return.size != parameter.size:  # actually, all advenced obj have size=21, but suceptible to change
+                    if var_return.size != parameter.size:  # Advanced objects use the configured size.
                         raise SmartError(f"Variable {var_return.name} have diferent size of {parameter.size}.")
 
                     for offset in range(var_return.size):
@@ -280,10 +280,10 @@ def compile_smart(
 
 
                     # compare with value 2
-                    for i in range(smart_obj.SIZE_ADVANCED_OBJ):
+                    for i in range(compiller_data_run.advenced_value_len):
                         asm += f"{Hex.LDA(Mode.ABS)} {address_for_RAM(adress_v_1 + i)} {Hex.CMP(Mode.ABS)} {address_for_RAM(adress_v_2 + i)} {Hex.BEQ()} 03 {Hex.JMP()} !smart:adress_false "
 
-                    counter_adress_value += 11 * smart_obj.SIZE_ADVANCED_OBJ
+                    counter_adress_value += 11 * compiller_data_run.advenced_value_len
 
                     # set A to 1 and goto after LDA #00 if not branch
                     asm += f"{Hex.LDA()} 01 {Hex.JMP()} {address_for_RAM(CODE_ADRESSE + address_counter + counter_adress_value + 7)} "
@@ -562,10 +562,10 @@ def compile_smart(
                         hex_start_adress_var = address_for_RAM(start_adress_var)
 
                         # test index out of range on runtime error
-                        test_index = f"{Hex.CMP()} 15 "    # CMP #0x15
+                        test_index = f"{Hex.CMP()} {compiller_data_run.hex_advenced_value_len} "    # CMP #0x15
                         counter_adress_value += 2
 
-                        test_index += f"{Hex.BCC()} !smart:len_error_index "     # branch if index > 21
+                        test_index += f"{Hex.BCC()} !smart:len_error_index "     # branch if index > advenced value len
                         counter_adress_value += 2
 
                         error_code, _ = make_error("'I'", try_mode, add_to_adress_conter=False)
@@ -769,7 +769,7 @@ def compile_smart(
 
 
     def is_a_simple_value(value:str) -> bool:
-        """Return True if the value is a value to set on A (uses 1 byte), False otherwise (if the value is a str, uses 21 bytes)."""
+        """Return True if the value is a value to set on A (uses 1 byte), False otherwise (if the value is a str, uses more bytes -> --advenced-len=...)."""
         try:
             set_on_A_value(value, test_value_mode=True, add_adress=False)
             return True
@@ -787,11 +787,11 @@ def compile_smart(
 
             code_hex_copy = ""
 
-            for i in range(smart_obj.SIZE_ADVANCED_OBJ):
+            for i in range(compiller_data_run.advenced_value_len):
                 code_hex_copy += f"{Hex.LDA(Mode.ABS)} {address_for_RAM(get_variable(var_name).ram_adress + i)} {Hex.STA(Mode.ABS)} {address_for_RAM(start_adress + i)} "
 
             if add_adress:
-                address_counter += 6 * smart_obj.SIZE_ADVANCED_OBJ
+                address_counter += 6 * compiller_data_run.advenced_value_len
 
             return code_hex_copy
 
@@ -802,10 +802,10 @@ def compile_smart(
 
             len_str = len(str_value)
 
-            if len_str > smart_obj.SIZE_ADVANCED_OBJ:
-                smart_error(f"String too long: '{str_value}', max length is {smart_obj.SIZE_ADVANCED_OBJ} for set on RAM (variable).")
+            if len_str > compiller_data_run.advenced_value_len:
+                smart_error(f"String too long: '{str_value}', max length is {compiller_data_run.advenced_value_len} for set on RAM (variable).")
 
-            for i in range(smart_obj.SIZE_ADVANCED_OBJ - len_str):
+            for i in range(compiller_data_run.advenced_value_len - len_str):
                 str_value += "\0"
 
             code_str = ""
@@ -819,7 +819,7 @@ def compile_smart(
                 start_adress += 1
 
             if add_adress:
-                address_counter += 105
+                address_counter += 5 * compiller_data_run.advenced_value_len
 
             return code_str
 
@@ -862,8 +862,8 @@ def compile_smart(
                 start_adress += 1
                 len_counter += 1
 
-            if len_counter > smart_obj.SIZE_ADVANCED_OBJ:
-                smart_error(f"F-string too long: '{str_value}', max length is {smart_obj.SIZE_ADVANCED_OBJ}.")
+            if len_counter > compiller_data_run.advenced_value_len:
+                smart_error(f"F-string too long: '{str_value}', max length is {compiller_data_run.advenced_value_len}.")
 
             if add_adress:
                 address_counter += code_str.count(" ")
@@ -879,14 +879,14 @@ def compile_smart(
 
             len_list = len(list_value)
 
-            if len_list > smart_obj.SIZE_ADVANCED_OBJ:
-                smart_error(f"List too long: '{string_or_variable}', max length is {smart_obj.SIZE_ADVANCED_OBJ}.")
+            if len_list > compiller_data_run.advenced_value_len:
+                smart_error(f"List too long: '{string_or_variable}', max length is {compiller_data_run.advenced_value_len}.")
 
             if len_list == 1 and list_value[0] == "":
                 del list_value[0]
                 len_list = 0
 
-            for i in range(smart_obj.SIZE_ADVANCED_OBJ - len_list):
+            for i in range(compiller_data_run.advenced_value_len - len_list):
                 list_value.append("0")
 
             code_list = ""
@@ -898,7 +898,7 @@ def compile_smart(
                 start_adress += 1
 
             if add_adress:
-                address_counter += 3 * smart_obj.SIZE_ADVANCED_OBJ
+                address_counter += 3 * compiller_data_run.advenced_value_len
 
             return code_list
 
@@ -1248,7 +1248,7 @@ def compile_smart(
 
                 make_variable(smart_obj.SmartStr(var_name, adress_var), add_adress_advenced_value=False)
 
-                for i in range(smart_obj.SIZE_ADVANCED_OBJ - 1):
+                for i in range(compiller_data_run.advenced_value_len - 1):
                     compiller_data_run.not_used_ram += 1
                     make_variable(smart_obj.ReservedAdress(adress_var), name=f"NotUsedRAM{compiller_data_run.not_used_ram}")
 
@@ -1278,10 +1278,10 @@ def compile_smart(
                         address_counter += 1
 
                         # -------- control index for runtime error
-                        test_index = f"{Hex.CMP()} 15 "    # CMP #0x15
+                        test_index = f"{Hex.CMP()} {compiller_data_run.hex_advenced_value_len} "    # CMP #0x15
                         address_counter += 2
 
-                        test_index += f"{Hex.BCC()} !smart:len_error_index "     # branch if index > 21
+                        test_index += f"{Hex.BCC()} !smart:len_error_index "     # branch if index > advenced value len
                         address_counter += 2
 
                         error_code, _ = make_error("'I'", try_mode, add_to_adress_conter=False)
@@ -1639,7 +1639,7 @@ def compile_smart(
                 except KeyError:
                     smart_error(f"Variable {count[1:]} was not found on for loop.")
 
-                start_loop_for = get_start_end("0", "21", "1", True, adress_iterrator, advenced_value_mode=True)
+                start_loop_for = get_start_end("0", str(compiller_data_run.advenced_value_len), "1", True, adress_iterrator, advenced_value_mode=True)
 
 
                 # set the simple value on the variable
@@ -1744,7 +1744,7 @@ def compile_smart(
                         make_variable(parameter_obj, add_adress_advenced_value=False)
                         parameters_obj.append(parameter_obj)
 
-                        for i in range(smart_obj.SIZE_ADVANCED_OBJ - 1):
+                        for i in range(compiller_data_run.advenced_value_len - 1):
                             compiller_data_run.not_used_ram += 1
                             make_variable(smart_obj.ReservedAdress(adress_var), name=f"NotUsedRAM{compiller_data_run.not_used_ram}")
 
@@ -1899,11 +1899,11 @@ def compile_smart(
 
                     code_compile += set_ram_str
 
-                    for deltal in range(string_adress, string_adress + smart_obj.SIZE_ADVANCED_OBJ):
+                    for deltal in range(string_adress, string_adress + compiller_data_run.advenced_value_len):
                         code_compile += f"{Hex.LDA(Mode.ABS)} {address_for_RAM(deltal)} {Hex.JSR()} EF FF "
 
 
-                    address_counter += 6 * smart_obj.SIZE_ADVANCED_OBJ
+                    address_counter += 6 * compiller_data_run.advenced_value_len
 
             elif function_name == "quit":
                 if len(function_arg) != 0:
@@ -2223,7 +2223,7 @@ def compile_smart(
 
             print(
                 "", # set a empty line
-                memory_page.format("0x000", Colors.BG_MAGENTA, " " * (compiller_data_run.MAX_SYS_ADRESS // ZOOM_GRAPHIC), Colors.BG_GREEN, " " * ((256 - compiller_data_run.MAX_SYS_ADRESS) // ZOOM_GRAPHIC), Colors.RESET),
+                memory_page.format("0x000", Colors.BG_MAGENTA, " " * (compiller_data_run.max_sys_address // ZOOM_GRAPHIC), Colors.BG_GREEN, " " * ((256 - compiller_data_run.max_sys_address) // ZOOM_GRAPHIC), Colors.RESET),
                 memory_page.format("0x100", Colors.BG_RED, " " * (256 // ZOOM_GRAPHIC), "", "", Colors.RESET),
                 memory_page.format("0x200", Colors.BG_GREEN, " " * (256 // ZOOM_GRAPHIC), "", "", Colors.RESET), # this page is not used
                 memory_page.format("0x300", Colors.BG_YELLOW, " " * (LEN_PAGE_VAR), Colors.BG_GREEN, " " * ((256//10) - LEN_PAGE_VAR), Colors.RESET),

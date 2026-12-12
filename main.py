@@ -6,6 +6,19 @@ Main module of Smart compiller.
 Copyright (c) 2026 smartin187 Apache License, Version 2.0. See LICENCE file.
 """
 
+######################################
+#                                    #
+#  #####  #   #   ###   ####   ##### #
+# #       ## ##  #   #  #   #    #   #
+# #       # # #  #   #  #   #    #   #
+#  #####  # # #  #####  ####     #   #
+#       # #   #  #   #  # #      #   #
+#       # #   #  #   #  #  #     #   #
+#  #####  #   #  #   #  #   #    #   #
+#                                    #
+#           for 6502 processor       #
+######################################
+
 import sys
 import traceback
 from smart_compiller import SmartError, CompileError, compile_smart
@@ -51,6 +64,25 @@ for arg in sys.argv:
         sys.argv.remove(arg)
         break
 
+for arg in sys.argv:
+    if arg.startswith("--advenced-len="):
+        try:
+            advenced_len = int(arg.split("=")[1])
+        except:
+            logging.critical("Error: advanced length must be an integer")
+            sys.exit(1)
+
+        if advenced_len > 255 or advenced_len < 1:
+            logging.critical("Error: advenced length can't be over 255 or under 1.")
+            sys.exit(1)
+
+        logging.info(f"Set the advenced value lenght to {advenced_len}.")
+
+        compiller_data_run.set_advenced_value_len(advenced_len)
+
+        sys.argv.remove(arg)
+        break
+
 entry_point = 0x400
 
 for arg in sys.argv:
@@ -89,7 +121,14 @@ if len(sys.argv) == 1:
     sys.exit(1)
 
 try:
-    compile_smart(sys.argv[1], sys.argv, entry_point, bin_outpout_file=bin_file, regroup_bytes=regroup_number, first_call=True)
+    compile_smart(
+        sys.argv[1],
+        sys.argv,
+        entry_point,
+        bin_outpout_file=bin_file,
+        regroup_bytes=regroup_number,
+        first_call=True
+    )
 except SmartError:
     sys.exit(1)
 

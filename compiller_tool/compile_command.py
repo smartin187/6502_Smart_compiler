@@ -143,6 +143,34 @@ def compiletime_command(line:str, smart_var:dict, thread_mode:list[bool, str, bo
         else:
             logging.info(f"Compiletime checkversion ok: the current version of Smart ({SMART_VERSION}) is compatible with the required version ({major}.{minor}.{patch}).")
 
+    elif line.startswith("advanced "):  # the advanced value max or min length
+        advanced_line = line[len("advanced "):].strip()
+
+        if advanced_line.startswith("max "):
+            try:
+                value_max = int(advanced_line[len("max "):].strip())
+            except:
+                raise SmartError(f"Invalid syntax after 'advanced max': expected a value, not '{advanced_line}'.")
+
+            if value_max < compiller_data_run.advenced_value_len:
+                raise SmartError(f"compiletime advanced max {value_max}: the advenced value can't be more long than {value_max} bytes: current length of advenced value is {compiller_data_run.advenced_value_len} bytes.")
+
+            logging.info(f"The advenced value length is good. The maximum is {value_max} bytes, the current length is {compiller_data_run.advenced_value_len} bytes.")
+
+        elif advanced_line.startswith("min "):
+            try:
+                value_min = int(advanced_line[len("min "):].strip())
+            except:
+                raise SmartError(f"Invalid syntax after 'advanced min': expected a value, not '{advanced_line}'.")
+
+            if value_min > compiller_data_run.advenced_value_len:
+                raise SmartError(f"compiletime advanced min {value_min}: the advenced value can't be less long than {value_min} bytes: current length of advenced value is {compiller_data_run.advenced_value_len} bytes.")
+
+            logging.info(f"The advenced value length is good. The minimum is {value_min} bytes, the current length is {compiller_data_run.advenced_value_len} bytes.")
+
+        else:
+            raise SmartError(f"Invalid syntaxe after 'advanced': expected 'max' or 'min', not '{line}'.")
+
     else:
         raise SmartError("Expected keyword after 'compiletime'.")
 

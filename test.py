@@ -75,7 +75,8 @@ class Test:
             max_op:int=10000,
             no_log:bool=False,
             auto_confirm:bool=False,
-            optimize_mode:bool=False
+            optimize_mode:bool=False,
+            advanced_value_len:int | None = None
         ):
         """
         Set information about test.
@@ -91,6 +92,7 @@ class Test:
         self.no_log = no_log
         self.auto_confirm = auto_confirm
         self.optimize_mode = optimize_mode
+        self.advanced_value_len = advanced_value_len
 
     def show_test(self, start_compilation:bool=True) -> None:
         """Print the detail of test"""
@@ -121,6 +123,9 @@ class Test:
 
         if self.optimize_mode:
             compiller_data_run.optimize_mode = True
+
+        if self.advanced_value_len is not None:
+            compiller_data_run.set_advenced_value_len(self.advanced_value_len)
 
         with open("test/test.sma", "w", encoding="utf-8") as f:
             f.write(self.code)
@@ -2899,6 +2904,186 @@ OK2"""
             sucess=False
         )
     )
+    ADVENCED_LENGTH_TEST = (
+        # --- compiletime min or max test ---
+        Test(
+            "Compiletime min max length 1",
+            code="""
+                // by default, the advenced length is 21.
+                compiletime advanced min 10;
+                compiletime advanced min 20;
+
+                compiletime advanced max 30;
+                compiletime advanced max 22;
+
+                print: "OK";
+            """,
+            output="OK"
+        ),
+        Test(
+            "Compiletime min error",
+            code="""
+                // by default, the advenced length is 21.
+                compiletime advanced min 22;
+
+                print: "KO";
+            """,
+            output="KO",
+            sucess=False
+        ),
+        Test(
+            "Compiletime max error",
+            code="""
+                // by default, the advenced length is 21.
+                compiletime advanced max 20;
+
+                print: "KO";
+            """,
+            output="KO",
+            sucess=False
+        ),
+        Test(
+            "Compiletime max error with changed length",
+            code="""
+                compiletime advanced max 10;
+
+                print: "KO";
+            """,
+            output="KO",
+            advanced_value_len=11,
+            sucess=False
+        ),
+        Test(
+            "Compiletime min error with changed length",
+            code="""
+                compiletime advanced min 10;
+
+                print: "KO";
+            """,
+            output="KO",
+            advanced_value_len=9,
+            sucess=False
+        ),
+        Test(
+            "Compiletime advenced syntaxe error 1",
+            code="""
+                compiletime advanced;
+                print: "KO";
+            """,
+            output="KO",
+            sucess=False
+        ),
+        Test(
+            "Compiletime advenced syntaxe error 2",
+            code="""
+                compiletime advanced min;
+                print: "KO";
+            """,
+            output="KO",
+            sucess=False
+        ),
+        Test(
+            "Compiletime advenced syntaxe error 3",
+            code="""
+                compiletime advanced max;
+                print: "KO";
+            """,
+            output="KO",
+            sucess=False
+        ),
+        Test(
+            "Compiletime advenced syntaxe error 4",
+            code="""
+                compiletime advanced min error;
+                print: "KO";
+            """,
+            output="KO",
+            sucess=False
+        ),
+        Test(
+            "Compiletime advenced syntaxe error 5",
+            code="""
+                compiletime advanced max error;
+                print: "KO";
+            """,
+            output="KO",
+            sucess=False
+        ),
+        # --- test change advenced value ---
+        Test(
+            "Long advanced value length",
+            code=f"""
+                ~str = "{'A' * 100}";
+
+                print: ~str;
+
+                ~str[0] = 'B';
+                ~str[99] = 'C';
+                ~str[-2] = 'D';
+
+                print: ~str;
+
+                ~str = "{"0" * 100}";
+                print: ~str;
+            """,
+            output=f"{'A' * 100}B{'A' * 97}DC{'0' * 100}",
+            advanced_value_len=100
+        ),
+        Test(
+            "Short advanced value length",
+            code="""
+                ~str = "AAA";
+
+                print: ~str;
+                ~str[0] = 'B';
+                ~str[-1] = 'C';
+
+                print: ~str;
+
+                ~str = "000";
+                print: ~str;
+            """,
+            output="AAABAC000",
+            advanced_value_len=3
+        ),
+        Test(
+            "Advanced value with len=1",
+            code="""
+                ~str = "A";
+                print: ~str;
+                ~str[0] = 'B';
+                print: ~str;
+                ~str[-1] = 'C';
+                print: ~str;
+
+                ~str = "0";
+                print: ~str;
+            """,
+            output="ABC0",
+            advanced_value_len=1
+        ),
+        # --- error ---
+        Test(
+            "Advanced value length too small - 1",
+            code="""
+                ~str = "ERROR";
+                print: ~str;
+            """,
+            output="",
+            advanced_value_len=2,
+            sucess=False
+        ),
+        Test(
+            "Advanced value length too small - 2",
+            code=f"""
+                ~str = "{'ERROR' * 100}";
+                print: ~str;
+            """,
+            output="",
+            advanced_value_len=100,
+            sucess=False
+        )
+    )
 
     THREAD_TEST = (
         # --- no stack mode ---
@@ -2926,7 +3111,7 @@ OK2"""
                 print: '2';
             }
             """,
-            output="12121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121211"
+            output="12" * 255 + "11" # 12121212121...11
         ),
         # --- shared stack mode ---
         Test(
@@ -3269,6 +3454,7 @@ OK2"""
         *PTR_FUNCTION,
         *TEST_OPERATION_ON_INDEX,
         *OPTIMIZE_TEST,
+        *ADVENCED_LENGTH_TEST
     )
 
     try:

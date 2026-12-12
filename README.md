@@ -74,11 +74,11 @@ Examples:
 
 ---
 
-_advanced value (on 21 bytes):_
+_advanced value (on some bytes):_
 
 ##### `str` (string of `char`) and `list`
 
-This value is saved on 21 bytes, so the max length of a `str` of `list` is 21 characters.
+This value is saved by default on 21 bytes, so the max length of a `str` of `list` is 21 characters if you don't [change the default value](#change-the-size-of-advenced-value).
 
 ###### `str` value
 
@@ -86,7 +86,7 @@ It starts and ends with double quotes.
 
 Allowed characters are the same as for [`char`](#char-value).
 
-> **Only on print function**, the `str` can be longer than 21 **if the string is know at the compile time!**. For other `str`, the max length is 21.
+> **Only on print function**, the `str` can be longer than the size of advenced value **if the string is know at the compile time!**. For other `str`, the max length is 21 by default.
 
 **Escape characters**
 
@@ -109,12 +109,35 @@ F-string start with `F` and have `{}` for add a simple value.
 
 `list` start with `[` and end with `]`. Inside, you can add simple value separated by `,`.
 
-`[SIMPLE_VALUE,SIMPLE_VALUE]//max len of 21`
+```
+[SIMPLE_VALUE,SIMPLE_VALUE] // you can set by default 21 element (simple value) in advenced value.
+```
 
 ###### Index on `list` or `str`
 
 See the documentation of [advanced variable](#indexing-on-advanced-variable-list-or-str) for indexing on `list` or `str` value.
 
+##### Change the size of advenced value
+
+You can change the size of advenced value at compile time. All advenced value take the same size (you can't do on the same programme 2 advenced value with different size). For change the size of advenced value, use the flag `--advenced-len=...`. The maximum size is 255. The default size is 21.
+
+```bash
+# If you download the packaged version:
+smart_compiler --advenced-len=10 program.sma
+
+# If you use the source code:
+python3 main.py --advenced-len=10 program.sma
+```
+
+> For the flag, see [the flags](#the-flags).
+
+> The size of advenced value can be 1, but it is not helpful. But it can't be 0.
+
+> If the size of advenced value is very hight, you can have problems of memory...
+
+###### Performance
+
+If you reduce the size of advanced value, the programme began smaller and faster, and it took less memory. So set the minimum size of advenced value for your program.
 
 #### Using registers
 
@@ -294,6 +317,22 @@ If the version is compatible, the compiller show a log info message for confirm 
 
 > It can be helpful on library: you can control if the minimum version for your library is good for compile the code.
 
+##### `compiletime advanced min` and `compiletime advanced max`
+
+You can set a minimum and maximum size for advenced value (see [change the size of advenced value](#change-the-size-of-advenced-value)). It is helpful if you make a library or a programme and you need a minimum size for advenced value.
+
+You can set the minimum size and or the maximum size. If the size is not good, it will make an error during the compilation.
+
+```Smart
+// The default length is 21
+
+compiletime advanced min 10; // It is good
+compiletime advanced max 30; // It is good
+// Error:
+compiletime advanced min 30; // Error
+compiletime advanced max 15; // Error
+```
+
 #### Variables
 
 On Smart, they are 2 variables type: simple and advanced.
@@ -331,9 +370,9 @@ To use the value of a variable (for example, in a function), write the variable 
 
 For get a value from an index on advanced variable (`list` or `str`), use: `~var[index]`.
 
-Index need to be a value between `0` and `20`, or `-21` and `-1` (for reverse index).
+Index need to be a value between `0` and `20`, or `-21` and `-1` (for reverse index) if you don't change the default value. Else the maximum index is the length of advenced value - 1.
 
-You can set a variable for the index, but the index can't be negative. If you need a negative index, you can do: `~var[21-.my_variable]` (because the length of `list` or `str` is 21).
+You can set a variable for the index, but the index can't be negative. If you need a negative index, you can do: `~var[21-.my_variable]` (or other value if you change the default length).
 
 You can also change value of an index on advanced variable:
 ```Smart
@@ -508,7 +547,7 @@ On `while` loop, you can use [`break`](#break) and [`continue`](#continue) keywo
 
 The for loop repeats a block of code from a start value to an end value with a step, or iterate on an advanced value (`str` or `list`).
 
-> It the loop iterate on advanced value, the loop repeats 21 times (the length of advanced value is 21).
+> It the loop iterate on advanced value, the loop repeats the size of advenced value times (the default length of advanced value is 21).
 
 You can get the current value of the loop, or not use the current value of the loop.
 
@@ -1029,6 +1068,8 @@ smart_compiler your_file.sma --optimize
 python3 main.py your_file.sma --optimize
 ```
 
+> For the flag, see [the flags](#the-flags).
+
 The optimize mode can reduce the size of binary and the execution time. The optimize mode compute expression at compile time if it is possible.
 
 For exemple:
@@ -1056,11 +1097,46 @@ _Smart code typically uses the `*.sma` extension._
 
 The compilation result is printed in the terminal, and it is also written to a file with the `*.asm` extension. In this example, the generated file is `your_file.asm`.
 
-To use this code on the Smarty Kit, you can copy/paste it into the Woz Monitor (type `0400:` first if you want to start at address `0x0400`; otherwise, use a different address).
+To use this code on the Smarty Kit, you can copy/paste it into the Woz Monitor (type `0400:` first if you set the entry point ad `0x0400`; otherwise, use the adress you set on the entry point).
 
 To run the program, type `0400R` in the Woz Monitor (assuming `0400` is the program address).
 
 If your program is long, you can also use the [Smart interpreter](#interpret-smart-code-emulator) on your computer so you don't have to copy it by hand. The interpreter is also useful for debugging, or when your program is slow to execute.
+
+### The flags
+
+On the command line, you have option for compillation (and also option for the emulator).
+
+#### The flags of compiller
+
+```bash
+smart_compiler your_programme.sma      # If you download the packaged version
+python3 main.py your_programme.sma     # If you use the source code
+    --bin                  # Get a binary file (default is hex file)
+    --regroup=number       # Regroup bytes in the output file (for hex file) Set -1 for no regroup.
+    --show-lib-path        # Show the library path
+    --version              # Get version of Smart
+    --help                 # Get help of Smart Compiller
+    --show-licence         # Get the licence of Smart
+    --optimize             # Optimize the binary (find expression who can be computed at compiletime)
+    --advenced-len=number  # Change the length of advanced value (default is 21)
+    --entry-point=0xhex    # Set the entry point (on hexadecimal) of the programme (default is 0x400)
+```
+
+#### The flags of emulator
+
+```bash
+smart_emulator your_program.sma           # If you download the packaged version
+python smart_emulator.py your_program.sma # If you use the source code
+    --hex-entry    # Run hex programme, you will write your hex on the entry
+    --debug        # Run programme on debug mode
+    --console      # Run the emulator on console (no GUI)
+    --version      # Get version of Smart
+    --help         # Get help of Smart Emulator
+    --show-licence # Get the licence of Smart
+```
+
+> Note: with the emulator, you can also run only `smart_emulator` or `python smart_emulator.py` without any arguments for open the GUI (next you can open a Smart file with the GUI).
 
 ## Interpret Smart code (emulator)
 
@@ -1096,17 +1172,18 @@ On a Smarty Kit, execution speed is slow. With the interpreter, you can increase
 ## Information about memory
 
 Smart uses RAM.
-- `0x0300` to `0x0400`: variables
-- `0x0000` to `0x02FF`: Smart system:
+
+- `0x0000` to `0x00FF`: Smart system:
   - `0x0000`: main thread pointer (byte 1) - used only in threading mode
   - `0x0001`: main thread pointer (byte 2) - used only in threading mode
   - `0x0002`: used for math operations (`*` and `/`)
-  - `0x0003` to `0x0017`: SaveStr (string storage, 21 bytes)
-  - `0x0018` to `0x0030`: SaveStrCMP (string comparison storage, 21 bytes)
-  - `0x0031`: SaveAToIndex (index storage for advanced variables)
-  - `0x0047`: second thread pointer (byte 1) - used only in threading mode
-  - `0x0048`: second thread pointer (byte 2) - used only in threading mode
-  - _Other address to `0x02FF` are not used actually._
+  - `0x0003`: SaveAToIndex (index storage for advanced variables)
+  - `0x0019`: second thread pointer (byte 1) - used only in threading mode
+  - `0x001A`: second thread pointer (byte 2) - used only in threading mode
+  - `0x001B`: SaveStr (string storage for advanced values)
+  - `0x001B + advenced length`: SaveStrCMP starts after SaveStr; sized by the advanced value length.
+- `0x100` to `0x200`: stack
+- `0x0300` to `0x0400`: variables
 
 ## Contributors
 
