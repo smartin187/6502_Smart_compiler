@@ -75,7 +75,8 @@ class Test:
             max_op:int=10000,
             no_log:bool=False,
             auto_confirm:bool=False,
-            optimize_mode:bool=False
+            optimize_mode:bool=False,
+            advanced_value_len:int | None = None
         ):
         """
         Set information about test.
@@ -91,6 +92,7 @@ class Test:
         self.no_log = no_log
         self.auto_confirm = auto_confirm
         self.optimize_mode = optimize_mode
+        self.advanced_value_len = advanced_value_len
 
     def show_test(self, start_compilation:bool=True) -> None:
         """Print the detail of test"""
@@ -121,6 +123,9 @@ class Test:
 
         if self.optimize_mode:
             compiller_data_run.optimize_mode = True
+
+        if self.advanced_value_len is not None:
+            compiller_data_run.set_advenced_value_len(self.advanced_value_len)
 
         with open("test/test.sma", "w", encoding="utf-8") as f:
             f.write(self.code)
@@ -2982,6 +2987,23 @@ OK2"""
             output="KO",
             sucess=False
         ),
+        # --- test change advenced value ---
+        Test(
+            "Long advanced value length",
+            code=f"""
+                ~str = "{'A' * 100}";
+
+                print: ~str;
+
+                ~str[0] = 'B';
+                ~str[99] = 'C';
+                ~str[-2] = 'D';
+
+                print: ~str;
+            """,
+            output=f"{'A' * 100}B{'A' * 97}DC",
+            advanced_value_len=100
+        )
     )
 
     THREAD_TEST = (
