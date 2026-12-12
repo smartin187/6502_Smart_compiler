@@ -3000,8 +3000,11 @@ OK2"""
                 ~str[-2] = 'D';
 
                 print: ~str;
+
+                ~str = "{"0" * 100}";
+                print: ~str;
             """,
-            output=f"{'A' * 100}B{'A' * 97}DC",
+            output=f"{'A' * 100}B{'A' * 97}DC{'0' * 100}",
             advanced_value_len=100
         ),
         Test(
@@ -3014,8 +3017,11 @@ OK2"""
                 ~str[-1] = 'C';
 
                 print: ~str;
+
+                ~str = "000";
+                print: ~str;
             """,
-            output="AAABAC",
+            output="AAABAC000",
             advanced_value_len=3
         ),
         Test(
@@ -3027,8 +3033,11 @@ OK2"""
                 print: ~str;
                 ~str[-1] = 'C';
                 print: ~str;
+
+                ~str = "0";
+                print: ~str;
             """,
-            output="ABC",
+            output="ABC0",
             advanced_value_len=1
         )
     )
