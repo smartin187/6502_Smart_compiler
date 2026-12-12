@@ -46,12 +46,12 @@ SMART_HELP = {
 \tCompile your programme: {Colors.MAGENTA}{COMPILE_EXE} your_programme.sma{Colors.RESET}
 
 {Colors.BG_CYAN}FLAGS:{Colors.RESET}
-\tGet a binary file (default is hex file): {Colors.MAGENTA}--bin{Colors.RESET}
-\tRegroup bytes in the output file (for hex file): {Colors.MAGENTA}--regroup=number{Colors.RESET}\t{Colors.YELLOW}Set -1 for no regroup.{Colors.RESET}
-\tShow the library path: {Colors.MAGENTA}--show-lib-path{Colors.RESET}
-\tGet version of Smart: {Colors.MAGENTA}--version{Colors.RESET}
-\tGet help of Smart Compiller: {Colors.MAGENTA}--help{Colors.RESET}
-\tGet the licence of Smart: {Colors.MAGENTA}--show-licence{Colors.RESET}
+\t{Colors.MAGENTA}--bin{Colors.RESET}\t\t\tGet a binary file (default is hex file)
+\t{Colors.MAGENTA}--regroup=number{Colors.RESET}\tRegroup bytes in the output file (for hex file)\t{Colors.YELLOW}Set -1 for no regroup.{Colors.RESET}
+\t{Colors.MAGENTA}--show-lib-path{Colors.RESET}\t\tShow the library path
+\t{Colors.MAGENTA}--version{Colors.RESET}\t\tGet version of Smart
+\t{Colors.MAGENTA}--help{Colors.RESET}\t\t\tGet help of Smart Compiller
+\t{Colors.MAGENTA}--show-licence{Colors.RESET}\t\tGet the licence of Smart
 
 {Colors.BG_CYAN}GitHub:{Colors.RESET} {GIT_HUB_LINK}
 
@@ -66,12 +66,12 @@ You can run and debug your programme with emulator.
 \tRun your programme: {Colors.MAGENTA}{EMULATOR_EXE} your_programme.sma{Colors.RESET}
 
 {Colors.BG_CYAN}FLAGS:{Colors.RESET}
-\tRun hex programme, you will write your hex on the entry: {Colors.MAGENTA}--hex-entry{Colors.RESET}
-\tRun programme on debug mode: {Colors.MAGENTA}--debug{Colors.RESET}
-\tRun the emulator on console (no GUI): {Colors.MAGENTA}--console{Colors.RESET}
-\tGet version of Smart: {Colors.MAGENTA}--version{Colors.RESET}
-\tGet help of Smart Emulator: {Colors.MAGENTA}--help{Colors.RESET}
-\tGet the licence of Smart: {Colors.MAGENTA}--show-licence{Colors.RESET}
+\t{Colors.MAGENTA}--hex-entry{Colors.RESET}\tRun hex programme, you will write your hex on the entry
+\t{Colors.MAGENTA}--debug{Colors.RESET}\t\tRun programme on debug mode
+\t{Colors.MAGENTA}--console{Colors.RESET}\tRun the emulator on console (no GUI)
+\t{Colors.MAGENTA}--version{Colors.RESET}\tGet version of Smart
+\t{Colors.MAGENTA}--help{Colors.RESET}\t\tGet help of Smart Emulator
+\t{Colors.MAGENTA}--show-licence{Colors.RESET}\tGet the licence of Smart
 
 {Colors.BG_CYAN}GitHub:{Colors.RESET} {GIT_HUB_LINK}
 
