@@ -3003,6 +3003,33 @@ OK2"""
             """,
             output=f"{'A' * 100}B{'A' * 97}DC",
             advanced_value_len=100
+        ),
+        Test(
+            "Short advanced value length",
+            code="""
+                ~str = "AAA";
+
+                print: ~str;
+                ~str[0] = 'B';
+                ~str[-1] = 'C';
+
+                print: ~str;
+            """,
+            output="AAABAC",
+            advanced_value_len=3
+        ),
+        Test(
+            "Advanced value with len=1",
+            code="""
+                ~str = "A";
+                print: ~str;
+                ~str[0] = 'B';
+                print: ~str;
+                ~str[-1] = 'C';
+                print: ~str;
+            """,
+            output="ABC",
+            advanced_value_len=1
         )
     )
 
