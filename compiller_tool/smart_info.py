@@ -8,7 +8,7 @@ from compiller_tool.color_tool import Colors
 
 FROZEN = getattr(sys, 'frozen', False)  # if the programme is compiled by PyInstaller
 
-SMART_VERSION = "v0.3.0"
+SMART_VERSION = "v0.4.0"
 
 ONE_LINUX = sys.platform == "linux"
 
