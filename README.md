@@ -317,6 +317,22 @@ If the version is compatible, the compiller show a log info message for confirm 
 
 > It can be helpful on library: you can control if the minimum version for your library is good for compile the code.
 
+##### `compiletime advanced min` and `compiletime advanced max`
+
+You can set a minimum and maximum size for advenced value (see [change the size of advenced value](#change-the-size-of-advenced-value)). It is helpful if you make a library or a programme and you need a minimum size for advenced value.
+
+You can set the minimum size and or the maximum size. If the size is not good, it will make an error during the compilation.
+
+```Smart
+// The default length is 21
+
+compiletime advanced min 10; // It is good
+compiletime advanced max 30; // It is good
+// Error:
+compiletime advanced min 30; // Error
+compiletime advanced max 15; // Error
+```
+
 #### Variables
 
 On Smart, they are 2 variables type: simple and advanced.
