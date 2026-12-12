@@ -21,7 +21,7 @@ Copyright (c) 2026 smartin187 Apache License, Version 2.0. See LICENSE.md file.
 
 import sys
 import traceback
-from smart_compiller import SmartError, CompileError, compile_smart
+from smart_compiller import SmartError, CompileError, compile_smart, configure_log
 from compiller_tool import compiller_data_run
 import logging
 
@@ -37,6 +37,11 @@ elif "--show-lib-path" in sys.argv:
     from compiller_tool.import_tool import show_path_lib
     show_path_lib()
     sys.exit(0)
+
+if "--verbose" in sys.argv:
+    sys.argv.remove("--verbose")
+    configure_log(level=logging.INFO, force=True)
+    logging.info("Run compiller with the verbose mode.")
 
 if "--optimize" in sys.argv:    # the optimize mode find expression who can be computed at compiletime
     sys.argv.remove("--optimize")

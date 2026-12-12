@@ -32,7 +32,7 @@ from compiller_tool import optimize_tool
 
 from compiller_tool.asm_tool import verryfing_adress_conter_no_print, get_adress # use only for debug, not needed for compilation
 
-def configure_log(level:int=logging.INFO, force:bool=False) -> None:
+def configure_log(level:int=logging.WARNING, force:bool=False) -> None:
     logging.basicConfig(
         format="SmartCompiller %(levelname)s: %(message)s",
         level=level,
