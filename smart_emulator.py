@@ -4,7 +4,7 @@
 The Smart emulator (for Apple1/SmartyKit 6502).
 Run Smart code on an emulator.
 
-Copyright (c) 2026 smartin187 Apache License, Version 2.0. See LICENCE file.
+Copyright (c) 2026 smartin187 Apache License, Version 2.0. See LICENSE.md file.
 """
 
 

@@ -1222,7 +1222,7 @@ Copyright (c) 2026 smartin187
 
 **Apache License, Version 2.0**
 
-> See [LICENCE](./LICENCE)
+> See [LICENSE.md](./LICENSE.md)
 
 ## VS Code extension
 
