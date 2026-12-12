@@ -2943,6 +2943,28 @@ OK2"""
             sucess=False
         ),
         Test(
+            "Compiletime max error with changed length",
+            code="""
+                compiletime advanced max 10;
+
+                print: "KO";
+            """,
+            output="KO",
+            advanced_value_len=11,
+            sucess=False
+        ),
+        Test(
+            "Compiletime min error with changed length",
+            code="""
+                compiletime advanced min 10;
+
+                print: "KO";
+            """,
+            output="KO",
+            advanced_value_len=9,
+            sucess=False
+        ),
+        Test(
             "Compiletime advenced syntaxe error 1",
             code="""
                 compiletime advanced;
