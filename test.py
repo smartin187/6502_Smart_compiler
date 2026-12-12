@@ -3039,6 +3039,27 @@ OK2"""
             """,
             output="ABC0",
             advanced_value_len=1
+        ),
+        # --- error ---
+        Test(
+            "Advanced value length too small - 1",
+            code="""
+                ~str = "ERROR";
+                print: ~str;
+            """,
+            output="",
+            advanced_value_len=2,
+            sucess=False
+        ),
+        Test(
+            "Advanced value length too small - 2",
+            code=f"""
+                ~str = "{'ERROR' * 100}";
+                print: ~str;
+            """,
+            output="",
+            advanced_value_len=100,
+            sucess=False
         )
     )
 
