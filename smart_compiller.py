@@ -39,11 +39,11 @@ def configure_log(level:int=logging.WARNING, force:bool=False) -> None:
         force=force
     )
 
-configure_log()
+    for handler in logging.root.handlers:
+        handler.setFormatter(ColoredFormatter('SmartCompiller %(levelname)s: %(message)s'))
+        handler.terminator = ""
 
-for handler in logging.root.handlers:
-    handler.setFormatter(ColoredFormatter('SmartCompiller %(levelname)s: %(message)s'))
-    handler.terminator = ""
+configure_log()
 
 FUNCTION_PATTERN = "^[a-z_][a-z0-9_]*.*:"
 
