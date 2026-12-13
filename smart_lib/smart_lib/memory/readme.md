@@ -30,20 +30,20 @@ write_simple: 0x80, 0x00, 'A'; // write the value 'A' at the address 0x8000
 
 > The address are in big-endian format.
 
-### Module `advenced_memory.sma`
+### Module `advanced_memory.sma`
 
 This module is equivalent of `memory.sma` for advanced value (`str`).
 
 Import the module:
 
 ```Smart
-import "memory/advenced_memory.sma";
+import "memory/advanced_memory.sma";
 ```
 
 Next you can use the functions:
 
 ```Smart
-import "memory/advenced_memory.sma";
+import "memory/advanced_memory.sma";
 
 ~value = "";
 
@@ -53,6 +53,6 @@ print: ~value;
 ```
 
 ```Smart
-import "memory/advenced_memory.sma";
+import "memory/advanced_memory.sma";
 write_advanced: 0x80, 0x00, "HELLO WORLD!";
 ```

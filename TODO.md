@@ -34,7 +34,7 @@ If the task is a bug you can also add an issue on GitHub.
     - Add test for assembly lib
     - Add test for dynamic_run **need a refactor on emulator for run this lib**
     - Add test for memory lib **need to have dynamic_run ok on emulator**
-    - For the module `advenced_operation.sma` of assembly.
+    - For the module `advanced_operation.sma` of assembly.
 - For some library using `asm_entry`, use the assembly lib.
 - For assemnbly lib (simple operation), set a module for get only the OP code on define and not the asm_entry function.
 - Add new runtime error: for recursion error max. Use `Treansfert stack ptr to X` and `Compare X` for check if the stack will be overflowed. Set the runtime error `ER`.

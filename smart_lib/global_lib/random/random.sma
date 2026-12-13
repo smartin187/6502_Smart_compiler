@@ -1,4 +1,4 @@
-import "assembly/advenced_operation.sma";
+import "assembly/advanced_operation.sma";
 import "assembly/simple_operation.sma";
 
 .random_keep_value = 0; // variable were save the value of register for sum.
