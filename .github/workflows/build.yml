@@ -68,7 +68,7 @@ jobs:
         env:
           PYTHONPATH: ${{ github.workspace }}
         run: |
-          from compiller_tool.smart_info import SMART_VERSION
+          from compiler_tool.smart_info import SMART_VERSION
           with open('.github/release-template.md', 'r') as f:
               content = f.read()
           content = content.replace('x.x.x', SMART_VERSION[1:]) # remove 'v'

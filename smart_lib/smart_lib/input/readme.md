@@ -20,19 +20,19 @@ import "input/readkeys.sma";
 
 ~my_string = "";
 
-// read the advenced value lenght (--advenced-len=...) character (len of string):
+// read the advanced value lenght (--advanced-len=...) character (len of string):
 readkeys: ~my_string, False;  // on ~my_string will be the input from keyword.
 
 print: ~my_string;
 
 
-// read while the caracter is not '\r' or advenced value lenght was read:
+// read while the caracter is not '\r' or advanced value lenght was read:
 readkeys: ~my_string, '\r';
 print: ~my_string;
 
 ```
 
-**Note**: the end character is not removed from the string. So if the end is `\r`, you can have a `\r` at the end of the string, or not if the user press the size of advenced value characters.
+**Note**: the end character is not removed from the string. So if the end is `\r`, you can have a `\r` at the end of the string, or not if the user press the size of advanced value characters.
 
 > Carful if you set a character to stop reading. If they are character on string before the readkeys, the character don't be removed when the stop. For exemple:
 
@@ -41,7 +41,7 @@ import "input/readkeys.sma";
 
 ~my_string = "THIS TEXT DONT REMOVE";
 readkeys: ~my_string, '\r';
-print: ~my_string; // if you press \r before the size of advenced value, you see the end of the string.
+print: ~my_string; // if you press \r before the size of advanced value, you see the end of the string.
 ```
 
 For exemple, if you press enter at 5 character, you will see you 5 character and `TEXT DONT REMOVE`

@@ -8,9 +8,9 @@ import sys
 import logging
 from pathlib import Path
 
-from compiller_tool.import_tool import PATH_LIB
-from compiller_tool.string_tool import SMART_KEYWORD
-from compiller_tool.smart_info import SMART_VERSION
+from compiler_tool.import_tool import PATH_LIB
+from compiler_tool.string_tool import SMART_KEYWORD
+from compiler_tool.smart_info import SMART_VERSION
 
 def config_log() -> None:
     """Set the logging.basicConfig"""
@@ -18,14 +18,14 @@ def config_log() -> None:
         sys.argv.remove("--compile-debug")
 
         logging.basicConfig(
-            format="SmartCompiller %(levelname)s: %(message)s",
+            format="SmartCompiler %(levelname)s: %(message)s",
             level=logging.INFO,
             stream=sys.stdout,  # for redirecting the output
             force=True
         )
     else:
         logging.basicConfig(
-            format="SmartCompiller %(levelname)s: %(message)s",
+            format="SmartCompiler %(levelname)s: %(message)s",
             level=logging.WARNING,
             stream=sys.stdout,
             force=True
@@ -34,10 +34,10 @@ def config_log() -> None:
 config_log()
 
 import smart_emulator
-from smart_compiller import compile_smart
-from compiller_tool import compiller_data_run
-from compiller_tool.color_tool import Colors
-from compiller_tool.smart_exception import SmartError
+from smart_compiler import compile_smart
+from compiler_tool import compiler_data_run
+from compiler_tool.color_tool import Colors
+from compiler_tool.smart_exception import SmartError
 
 
 ERASE_PROGRESSBAR = "\033[2K\033[1G"
@@ -119,13 +119,13 @@ class Test:
         """This function is for running the test."""
         global all_ok, error_counter
 
-        compiller_data_run.reset_data()
+        compiler_data_run.reset_data()
 
         if self.optimize_mode:
-            compiller_data_run.optimize_mode = True
+            compiler_data_run.optimize_mode = True
 
         if self.advanced_value_len is not None:
-            compiller_data_run.set_advenced_value_len(self.advanced_value_len)
+            compiler_data_run.set_advanced_value_len(self.advanced_value_len)
 
         with open("test/test.sma", "w", encoding="utf-8") as f:
             f.write(self.code)
@@ -138,7 +138,7 @@ class Test:
 
         if self.no_log:
             logging.basicConfig(
-                format="SmartCompiller %(levelname)s: %(message)s",
+                format="SmartCompiler %(levelname)s: %(message)s",
                 level=logging.CRITICAL,
                 stream=sys.stdout,
                 force=True
@@ -506,7 +506,7 @@ try:
             output="9"
         ),
         Test(
-            "Advenced decrement increment",
+            "Advanced decrement increment",
             code="""
                 .i = 11;
                 .i--;
@@ -518,7 +518,7 @@ try:
             output="9"
         ),
         Test(
-            "Increment / decrement in advenced variable",
+            "Increment / decrement in advanced variable",
             code="""
                 ~str = "AB";
                 ~str[0]++;
@@ -542,7 +542,7 @@ try:
             sucess=False
         ),
         Test(
-            "Increment/decrement advenced value",
+            "Increment/decrement advanced value",
             code="""
                 ~str = "AAAA";
                 ~str--;
@@ -551,7 +551,7 @@ try:
             sucess=False
         ),
         Test(
-            "Increment/decrement advenced value on runtime index", # this test is actually sucess=False because not implemented. Succetible to change if the functionalyty is implemented.
+            "Increment/decrement advanced value on runtime index", # this test is actually sucess=False because not implemented. Succetible to change if the functionalyty is implemented.
             code="""
                 .index = 1;
                 ~str = "AAA";
@@ -868,7 +868,7 @@ try:
         )
     )
 
-    ADVENCED_VALUE_TEST = (
+    ADVANCED_VALUE_TEST = (
         Test(
             "Simple str",
             code="""
@@ -1457,7 +1457,7 @@ try:
             """,
             output="\n\n !\"#$%'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_ABCDEFGHIJKLMNOPQRSTUVWXYZOK"
         ),
-        # ---- advenced value ----
+        # ---- advanced value ----
         Test(
             "Advanced value in for - 1",
             code="""
@@ -1654,7 +1654,7 @@ try:
             code="print: 'Z'/2;", # 90 / 2 = 45 '-'
             output="-"
         ),
-        # advenced test ---
+        # advanced test ---
         Test(
             "Different operation test", # warning: smart do operation in order, not priority
             code="""
@@ -2727,8 +2727,8 @@ OK2"""
             output="STRINGS"
         ),
         Test(
-            f"{compiller_data_run.MAX_VARIABLE_CREATED - 1} variable created",
-            code="".join([f".var_{i} = 0;" for i in range(compiller_data_run.MAX_VARIABLE_CREATED - 1)]),
+            f"{compiler_data_run.MAX_VARIABLE_CREATED - 1} variable created",
+            code="".join([f".var_{i} = 0;" for i in range(compiler_data_run.MAX_VARIABLE_CREATED - 1)]),
             output=""
         ),
         # --- error ---
@@ -2741,12 +2741,12 @@ OK2"""
         ),
         Test(
             "Error max variable created",
-            code="".join([f".var_{i} = 0;" for i in range(compiller_data_run.MAX_VARIABLE_CREATED + 1)]),
+            code="".join([f".var_{i} = 0;" for i in range(compiler_data_run.MAX_VARIABLE_CREATED + 1)]),
             sucess=False
         ),
         Test(
             "Error max variable created with advanced variable",
-            code="".join([f"~str_{i} = \"\";" for i in range(compiller_data_run.MAX_VARIABLE_CREATED // 21)]) + "".join(f".var_{i} = 0;" for i in range(compiller_data_run.MAX_VARIABLE_CREATED % 21 + 1)),
+            code="".join([f"~str_{i} = \"\";" for i in range(compiler_data_run.MAX_VARIABLE_CREATED // 21)]) + "".join(f".var_{i} = 0;" for i in range(compiler_data_run.MAX_VARIABLE_CREATED % 21 + 1)),
             sucess=False
         )
     )
@@ -2904,12 +2904,12 @@ OK2"""
             sucess=False
         )
     )
-    ADVENCED_LENGTH_TEST = (
+    ADVANCED_LENGTH_TEST = (
         # --- compiletime min or max test ---
         Test(
             "Compiletime min max length 1",
             code="""
-                // by default, the advenced length is 21.
+                // by default, the advanced length is 21.
                 compiletime advanced min 10;
                 compiletime advanced min 20;
 
@@ -2923,7 +2923,7 @@ OK2"""
         Test(
             "Compiletime min error",
             code="""
-                // by default, the advenced length is 21.
+                // by default, the advanced length is 21.
                 compiletime advanced min 22;
 
                 print: "KO";
@@ -2934,7 +2934,7 @@ OK2"""
         Test(
             "Compiletime max error",
             code="""
-                // by default, the advenced length is 21.
+                // by default, the advanced length is 21.
                 compiletime advanced max 20;
 
                 print: "KO";
@@ -2965,7 +2965,7 @@ OK2"""
             sucess=False
         ),
         Test(
-            "Compiletime advenced syntaxe error 1",
+            "Compiletime advanced syntaxe error 1",
             code="""
                 compiletime advanced;
                 print: "KO";
@@ -2974,7 +2974,7 @@ OK2"""
             sucess=False
         ),
         Test(
-            "Compiletime advenced syntaxe error 2",
+            "Compiletime advanced syntaxe error 2",
             code="""
                 compiletime advanced min;
                 print: "KO";
@@ -2983,7 +2983,7 @@ OK2"""
             sucess=False
         ),
         Test(
-            "Compiletime advenced syntaxe error 3",
+            "Compiletime advanced syntaxe error 3",
             code="""
                 compiletime advanced max;
                 print: "KO";
@@ -2992,7 +2992,7 @@ OK2"""
             sucess=False
         ),
         Test(
-            "Compiletime advenced syntaxe error 4",
+            "Compiletime advanced syntaxe error 4",
             code="""
                 compiletime advanced min error;
                 print: "KO";
@@ -3001,7 +3001,7 @@ OK2"""
             sucess=False
         ),
         Test(
-            "Compiletime advenced syntaxe error 5",
+            "Compiletime advanced syntaxe error 5",
             code="""
                 compiletime advanced max error;
                 print: "KO";
@@ -3009,7 +3009,7 @@ OK2"""
             output="KO",
             sucess=False
         ),
-        # --- test change advenced value ---
+        # --- test change advanced value ---
         Test(
             "Long advanced value length",
             code=f"""
@@ -3314,7 +3314,7 @@ OK2"""
             output="STRING1STRING2"
         ),
         Test(
-            "Advenced pointer on arg",
+            "Advanced pointer on arg",
             code="""
                 def f: *.arg1, *.arg2, *~str1 {;
                     print: .arg1;
@@ -3432,7 +3432,7 @@ OK2"""
         *BOOLEAN_TEST,
         *TEST_INT_HEX,
         *TEST_CHAR,
-        *ADVENCED_VALUE_TEST,
+        *ADVANCED_VALUE_TEST,
         *REGISTER_TESTS,
         *GOTO_TEST,
         *IF_TEST,
@@ -3454,7 +3454,7 @@ OK2"""
         *PTR_FUNCTION,
         *TEST_OPERATION_ON_INDEX,
         *OPTIMIZE_TEST,
-        *ADVENCED_LENGTH_TEST
+        *ADVANCED_LENGTH_TEST
     )
 
     try:

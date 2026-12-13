@@ -19,7 +19,7 @@ If the task is a bug you can also add an issue on GitHub.
 - Add class object for Smart ?
 - For Smart system variable, use 0 page mode
 - Add for variable: `.x += ...`.
-- Add on increment/decrement on advenced value the index on runtime value: `.x = 1;~str="";~str[.x]++;`
+- Add on increment/decrement on advanced value the index on runtime value: `.x = 1;~str="";~str[.x]++;`
 - Better threading: fix some problems with no shared stack + add some tests
 - On thread, add swith when a print beetween all character + add a swith on the input (the loop of input)
 - On math, add parentheses `(1+2)*3`
@@ -34,13 +34,13 @@ If the task is a bug you can also add an issue on GitHub.
     - Add test for assembly lib
     - Add test for dynamic_run **need a refactor on emulator for run this lib**
     - Add test for memory lib **need to have dynamic_run ok on emulator**
-    - For the module `advenced_operation.sma` of assembly.
+    - For the module `advanced_operation.sma` of assembly.
 - For some library using `asm_entry`, use the assembly lib.
 - For assemnbly lib (simple operation), set a module for get only the OP code on define and not the asm_entry function.
 - Add new runtime error: for recursion error max. Use `Treansfert stack ptr to X` and `Compare X` for check if the stack will be overflowed. Set the runtime error `ER`.
-- Add the documentation for flag on emulator and compiller. Use `--help`
+- Add the documentation for flag on emulator and compiler. Use `--help`
 - Add new flag:
-    - Add a flag for change the lenght of advenced value (actually 21): `--advenced-len=...`
+    - Add a flag for change the lenght of advanced value (actually 21): `--advanced-len=...`
     - Add new optimize for the flag `--optimize`:
         - If `while True`, set infinit loop.
         - If `if True`, not compile `else` and `elif` bloc + remove the condition `True`.

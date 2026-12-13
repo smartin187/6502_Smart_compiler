@@ -17,11 +17,11 @@ from threading import Thread
 import webbrowser
 import traceback
 
-from compiller_tool import smart_info
-from compiller_tool.color_tool import Colors
-from compiller_tool.compiller_data_run import ALLOW_CHAR
+from compiler_tool import smart_info
+from compiler_tool.color_tool import Colors
+from compiler_tool.compiler_data_run import ALLOW_CHAR
 
-from smart_compiller import compile_smart, SmartError, CompileError
+from smart_compiler import compile_smart, SmartError, CompileError
 
 
 if "--show-licence" in sys.argv:
@@ -966,7 +966,7 @@ def run_smart() -> None:
                         ram[adress] = accumulator["A"]
 
                     run_step += 3
-                
+
                 case "8C":     # store Y
                     adress = code[run_step + 2] + code[run_step + 1]
 

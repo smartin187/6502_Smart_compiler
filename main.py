@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 """
-Main module of Smart compiller.
+Main module of Smart compiler.
 
 Copyright (c) 2026 smartin187 Apache License, Version 2.0. See LICENSE.md file.
 """
@@ -21,32 +21,32 @@ Copyright (c) 2026 smartin187 Apache License, Version 2.0. See LICENSE.md file.
 
 import sys
 import traceback
-from smart_compiller import SmartError, CompileError, compile_smart, configure_log
-from compiller_tool import compiller_data_run
+from smart_compiler import SmartError, CompileError, compile_smart, configure_log
+from compiler_tool import compiler_data_run
 import logging
 
-from compiller_tool import smart_info
+from compiler_tool import smart_info
 
 if "--help" in sys.argv:
-    print(smart_info.SMART_HELP["smart_compiller"])
+    print(smart_info.SMART_HELP["smart_compiler"])
     sys.exit(0)
 elif "--version" in sys.argv:
     print(smart_info.SMART_VERSION)
     sys.exit(0)
 elif "--show-lib-path" in sys.argv:
-    from compiller_tool.import_tool import show_path_lib
+    from compiler_tool.import_tool import show_path_lib
     show_path_lib()
     sys.exit(0)
 
 if "--verbose" in sys.argv:
     sys.argv.remove("--verbose")
     configure_log(level=logging.INFO, force=True)
-    logging.info("Run compiller with the verbose mode.")
+    logging.info("Run compiler with the verbose mode.")
 
 if "--optimize" in sys.argv:    # the optimize mode find expression who can be computed at compiletime
     sys.argv.remove("--optimize")
-    compiller_data_run.optimize_mode = True
-    logging.info("Run compiller with the optimize mode.")
+    compiler_data_run.optimize_mode = True
+    logging.info("Run compiler with the optimize mode.")
 
 if "--show-licence" in sys.argv:
     print(smart_info.LICENCE["licence"], smart_info.LICENCE["text"], sep="\n")
@@ -70,20 +70,20 @@ for arg in sys.argv:
         break
 
 for arg in sys.argv:
-    if arg.startswith("--advenced-len="):
+    if arg.startswith("--advanced-len="):
         try:
-            advenced_len = int(arg.split("=")[1])
+            advanced_len = int(arg.split("=")[1])
         except:
             logging.critical("Error: advanced length must be an integer")
             sys.exit(1)
 
-        if advenced_len > 255 or advenced_len < 1:
-            logging.critical("Error: advenced length can't be over 255 or under 1.")
+        if advanced_len > 255 or advanced_len < 1:
+            logging.critical("Error: advanced length can't be over 255 or under 1.")
             sys.exit(1)
 
-        logging.info(f"Set the advenced value lenght to {advenced_len}.")
+        logging.info(f"Set the advanced value lenght to {advanced_len}.")
 
-        compiller_data_run.set_advenced_value_len(advenced_len)
+        compiler_data_run.set_advanced_value_len(advanced_len)
 
         sys.argv.remove(arg)
         break

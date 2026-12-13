@@ -78,7 +78,7 @@ _advanced value (on some bytes):_
 
 ##### `str` (string of `char`) and `list`
 
-This value is saved by default on 21 bytes, so the max length of a `str` of `list` is 21 characters if you don't [change the default value](#change-the-size-of-advenced-value).
+This value is saved by default on 21 bytes, so the max length of a `str` of `list` is 21 characters if you don't [change the default value](#change-the-size-of-advanced-value).
 
 ###### `str` value
 
@@ -86,7 +86,7 @@ It starts and ends with double quotes.
 
 Allowed characters are the same as for [`char`](#char-value).
 
-> **Only on print function**, the `str` can be longer than the size of advenced value **if the string is know at the compile time!**. For other `str`, the max length is 21 by default.
+> **Only on print function**, the `str` can be longer than the size of advanced value **if the string is know at the compile time!**. For other `str`, the max length is 21 by default.
 
 **Escape characters**
 
@@ -110,34 +110,34 @@ F-string start with `F` and have `{}` for add a simple value.
 `list` start with `[` and end with `]`. Inside, you can add simple value separated by `,`.
 
 ```
-[SIMPLE_VALUE,SIMPLE_VALUE] // you can set by default 21 element (simple value) in advenced value.
+[SIMPLE_VALUE,SIMPLE_VALUE] // you can set by default 21 element (simple value) in advanced value.
 ```
 
 ###### Index on `list` or `str`
 
 See the documentation of [advanced variable](#indexing-on-advanced-variable-list-or-str) for indexing on `list` or `str` value.
 
-##### Change the size of advenced value
+##### Change the size of advanced value
 
-You can change the size of advenced value at compile time. All advenced value take the same size (you can't do on the same programme 2 advenced value with different size). For change the size of advenced value, use the flag `--advenced-len=...`. The maximum size is 255. The default size is 21.
+You can change the size of advanced value at compile time. All advanced value take the same size (you can't do on the same programme 2 advanced value with different size). For change the size of advanced value, use the flag `--advanced-len=...`. The maximum size is 255. The default size is 21.
 
 ```bash
 # If you download the packaged version:
-smart_compiler --advenced-len=10 program.sma
+smart_compiler --advanced-len=10 program.sma
 
 # If you use the source code:
-python3 main.py --advenced-len=10 program.sma
+python3 main.py --advanced-len=10 program.sma
 ```
 
 > For the flag, see [the flags](#the-flags).
 
-> The size of advenced value can be 1, but it is not helpful. But it can't be 0.
+> The size of advanced value can be 1, but it is not helpful. But it can't be 0.
 
-> If the size of advenced value is very hight, you can have problems of memory...
+> If the size of advanced value is very hight, you can have problems of memory...
 
 ###### Performance
 
-If you reduce the size of advanced value, the programme began smaller and faster, and it took less memory. So set the minimum size of advenced value for your program.
+If you reduce the size of advanced value, the programme began smaller and faster, and it took less memory. So set the minimum size of advanced value for your program.
 
 #### Using registers
 
@@ -275,10 +275,10 @@ print: .b; // A
 For example, you can't do:
 ```Smart
 .simple_value = 1;
-compiletime realloc .simple_value to ~advenced_value; // ERROR
+compiletime realloc .simple_value to ~advanced_value; // ERROR
 
-~advenced_value = "HELLO";
-compiletime realloc ~advenced_value to .simple_value; // ERROR
+~advanced_value = "HELLO";
+compiletime realloc ~advanced_value to .simple_value; // ERROR
 ```
 
 ##### `compiletime log`
@@ -300,26 +300,26 @@ compiletime log "Library was successfully compiled!";
 
 On the output of compiler, you will have:
 ```log
-SmartCompiller INFO: [Compiletime info]: Library was successfully compiled!
+SmartCompiler INFO: [Compiletime info]: Library was successfully compiled!
 ```
 
 ##### `compiletime checkversion`
 
-This command check if the version of compiller is good for compile the code:
+This command check if the version of compiler is good for compile the code:
 
 ```Smart
 compiletime checkversion 0.0.0;
 ```
 
-If the version of compiller is smaller than the version test, the compiller show a error message and the user can choose to continue or not the compilation (`y/n` question).
+If the version of compiler is smaller than the version test, the compiler show a error message and the user can choose to continue or not the compilation (`y/n` question).
 
-If the version is compatible, the compiller show a log info message for confirm the version is compatible.
+If the version is compatible, the compiler show a log info message for confirm the version is compatible.
 
 > It can be helpful on library: you can control if the minimum version for your library is good for compile the code.
 
 ##### `compiletime advanced min` and `compiletime advanced max`
 
-You can set a minimum and maximum size for advenced value (see [change the size of advenced value](#change-the-size-of-advenced-value)). It is helpful if you make a library or a programme and you need a minimum size for advenced value.
+You can set a minimum and maximum size for advanced value (see [change the size of advanced value](#change-the-size-of-advanced-value)). It is helpful if you make a library or a programme and you need a minimum size for advanced value.
 
 You can set the minimum size and or the maximum size. If the size is not good, it will make an error during the compilation.
 
@@ -370,7 +370,7 @@ To use the value of a variable (for example, in a function), write the variable 
 
 For get a value from an index on advanced variable (`list` or `str`), use: `~var[index]`.
 
-Index need to be a value between `0` and `20`, or `-21` and `-1` (for reverse index) if you don't change the default value. Else the maximum index is the length of advenced value - 1.
+Index need to be a value between `0` and `20`, or `-21` and `-1` (for reverse index) if you don't change the default value. Else the maximum index is the length of advanced value - 1.
 
 You can set a variable for the index, but the index can't be negative. If you need a negative index, you can do: `~var[21-.my_variable]` (or other value if you change the default length).
 
@@ -547,7 +547,7 @@ On `while` loop, you can use [`break`](#break) and [`continue`](#continue) keywo
 
 The for loop repeats a block of code from a start value to an end value with a step, or iterate on an advanced value (`str` or `list`).
 
-> It the loop iterate on advanced value, the loop repeats the size of advenced value times (the default length of advanced value is 21).
+> It the loop iterate on advanced value, the loop repeats the size of advanced value times (the default length of advanced value is 21).
 
 You can get the current value of the loop, or not use the current value of the loop.
 
@@ -769,7 +769,7 @@ asm_entry: "A9 41 20 EF FF 4C @adress+2|"; // make a infinite loop with print 'A
 
 _Address of variable:_
 
-You can get the address of a variable with `@var_adress`. The sequence is `@var_adress:.var|` or `@var_adress:~advenced_var|`.
+You can get the address of a variable with `@var_adress`. The sequence is `@var_adress:.var|` or `@var_adress:~advanced_var|`.
 
 ```Smart
 .a = 'A';
@@ -882,7 +882,7 @@ import "module_name.sma";
 ```
 
 The file "module_name.sma" is searched in 3 paths:
-- The relative path were the compiller is run (the current path)
+- The relative path were the compiler is run (the current path)
 - The path of global library: on Linux: `/usr/lib/Smart-SmartyKit/global_lib/`, on Windows: `C:\users\you\AppData\Local\Smart-SmartyKit\lib\global_lib\`
 - The path of Smart library: on Linux: `/usr/lib/Smart-SmartyKit/smart_lib/`, on Windows: `C:\users\you\AppData\Local\Smart-SmartyKit\lib\smart_lib\`
 
@@ -1105,9 +1105,9 @@ If your program is long, you can also use the [Smart interpreter](#interpret-sma
 
 ### The flags
 
-On the command line, you have option for compillation (and also option for the emulator).
+On the command line, you have option for compilation (and also option for the emulator).
 
-#### The flags of compiller
+#### The flags of compiler
 
 ```bash
 smart_compiler your_programme.sma      # If you download the packaged version
@@ -1116,10 +1116,10 @@ python3 main.py your_programme.sma     # If you use the source code
     --regroup=number       # Regroup bytes in the output file (for hex file) Set -1 for no regroup.
     --show-lib-path        # Show the library path
     --version              # Get version of Smart
-    --help                 # Get help of Smart Compiller
+    --help                 # Get help of Smart Compiler
     --show-licence         # Get the licence of Smart
     --optimize             # Optimize the binary (find expression who can be computed at compiletime)
-    --advenced-len=number  # Change the length of advanced value (default is 21)
+    --advanced-len=number  # Change the length of advanced value (default is 21)
     --entry-point=0xhex    # Set the entry point (on hexadecimal) of the programme (default is 0x400)
     --verbose              # Show all log, else print only WARNING ERROR and CRITICAL log
 ```
@@ -1182,7 +1182,7 @@ Smart uses RAM.
   - `0x0019`: second thread pointer (byte 1) - used only in threading mode
   - `0x001A`: second thread pointer (byte 2) - used only in threading mode
   - `0x001B`: SaveStr (string storage for advanced values)
-  - `0x001B + advenced length`: SaveStrCMP starts after SaveStr; sized by the advanced value length.
+  - `0x001B + advanced length`: SaveStrCMP starts after SaveStr; sized by the advanced value length.
 - `0x100` to `0x200`: stack
 - `0x0300` to `0x0400`: variables
 

@@ -4,25 +4,24 @@
 This module is for the compiletime keyword
 """
 import logging
-from compiller_tool.smart_exception import SmartError
+from compiler_tool.smart_exception import SmartError
 
-from compiller_tool import compiller_data_run
-from compiller_tool import compiller_data_run
-from compiller_tool.string_tool import good_variable_name, get_str
-from compiller_tool.color_tool import Colors
-from compiller_tool.smart_info import SMART_VERSION
-from compiller_tool.assembly_opcodes import Hex
+from compiler_tool import compiler_data_run
+from compiler_tool.string_tool import good_variable_name, get_str
+from compiler_tool.color_tool import Colors
+from compiler_tool.smart_info import SMART_VERSION
+from compiler_tool.assembly_opcodes import Hex
 
 def get_line_debug(line:str) -> str:
     """Return the line for the debug if debug mode is enabled. Return '' if debug mode is disabled."""
-    if compiller_data_run.debug_max:
+    if compiler_data_run.debug_max:
 
         line_debug = []
 
         line = line.upper().strip()
 
         for char in line:
-            if char in compiller_data_run.BASE_ALLOW_CHAR:
+            if char in compiler_data_run.BASE_ALLOW_CHAR:
                 line_debug.append(char)
             else:
                 line_debug.append("?")
@@ -54,19 +53,19 @@ def compiletime_command(line:str, smart_var:dict, thread_mode:list[bool, str, bo
         name = name.strip()
         value = value.strip()
 
-        if name in compiller_data_run.define:
-            logging.warning(f"Redefining compiletime define '{name}' from '{compiller_data_run.define[name]}' to '{value}'.")
+        if name in compiler_data_run.define:
+            logging.warning(f"Redefining compiletime define '{name}' from '{compiler_data_run.define[name]}' to '{value}'.")
 
-        compiller_data_run.define[name] = value
+        compiler_data_run.define[name] = value
 
     elif line.startswith("debug "):  # set the debug mode
         debug_value = line[len("debug "):].strip()
 
         if debug_value in ("True", "1"):
-            compiller_data_run.debug_max = True
+            compiler_data_run.debug_max = True
             logging.info("Debug mode is enabled; All lines will be printed during execution.")
         elif debug_value in ("False", "0"):
-            compiller_data_run.debug_max = False
+            compiler_data_run.debug_max = False
             logging.info("Debug mode is disabled.")
         else:
             raise SmartError("Invalid compiletime command: expected 'True' or 'False' or 1 or 0 after 'debug' keyword.")
@@ -112,7 +111,7 @@ def compiletime_command(line:str, smart_var:dict, thread_mode:list[bool, str, bo
         smart_var[base_name_new] = var_object
         del smart_var[base_name_old]
 
-    elif line.startswith("log "):  # set a log on the compiller log
+    elif line.startswith("log "):  # set a log on the compiler log
         log_str = line[len("log "):].strip()
 
         logging.info(f"{Colors.BOLD}[Compiletime info]{Colors.RESET}: {get_str(log_str)}")
@@ -138,7 +137,7 @@ def compiletime_command(line:str, smart_var:dict, thread_mode:list[bool, str, bo
             if input("Continue ? (y/N): ").replace(" ", "").lower() != "y":
                 raise SmartError(f"Compilation stopped due to version check.")
 
-            logging.warning("Compilation continue, but the version of compiller is not compatible with required version. Please update Smart.")
+            logging.warning("Compilation continue, but the version of compiler is not compatible with required version. Please update Smart.")
 
         else:
             logging.info(f"Compiletime checkversion ok: the current version of Smart ({SMART_VERSION}) is compatible with the required version ({major}.{minor}.{patch}).")
@@ -152,10 +151,10 @@ def compiletime_command(line:str, smart_var:dict, thread_mode:list[bool, str, bo
             except:
                 raise SmartError(f"Invalid syntax after 'advanced max': expected a value, not '{advanced_line}'.")
 
-            if value_max < compiller_data_run.advenced_value_len:
-                raise SmartError(f"compiletime advanced max {value_max}: the advenced value can't be more long than {value_max} bytes: current length of advenced value is {compiller_data_run.advenced_value_len} bytes.")
+            if value_max < compiler_data_run.advanced_value_len:
+                raise SmartError(f"compiletime advanced max {value_max}: the advanced value can't be more long than {value_max} bytes: current length of advanced value is {compiler_data_run.advanced_value_len} bytes.")
 
-            logging.info(f"The advenced value length is good. The maximum is {value_max} bytes, the current length is {compiller_data_run.advenced_value_len} bytes.")
+            logging.info(f"The advanced value length is good. The maximum is {value_max} bytes, the current length is {compiler_data_run.advanced_value_len} bytes.")
 
         elif advanced_line.startswith("min "):
             try:
@@ -163,10 +162,10 @@ def compiletime_command(line:str, smart_var:dict, thread_mode:list[bool, str, bo
             except:
                 raise SmartError(f"Invalid syntax after 'advanced min': expected a value, not '{advanced_line}'.")
 
-            if value_min > compiller_data_run.advenced_value_len:
-                raise SmartError(f"compiletime advanced min {value_min}: the advenced value can't be less long than {value_min} bytes: current length of advenced value is {compiller_data_run.advenced_value_len} bytes.")
+            if value_min > compiler_data_run.advanced_value_len:
+                raise SmartError(f"compiletime advanced min {value_min}: the advanced value can't be less long than {value_min} bytes: current length of advanced value is {compiler_data_run.advanced_value_len} bytes.")
 
-            logging.info(f"The advenced value length is good. The minimum is {value_min} bytes, the current length is {compiller_data_run.advenced_value_len} bytes.")
+            logging.info(f"The advanced value length is good. The minimum is {value_min} bytes, the current length is {compiler_data_run.advanced_value_len} bytes.")
 
         else:
             raise SmartError(f"Invalid syntaxe after 'advanced': expected 'max' or 'min', not '{line}'.")

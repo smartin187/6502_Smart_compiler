@@ -2,13 +2,13 @@
 
 """
 This module is not used for compilation, but to help with debugging.
-You can set the functions of asm_tool on the compiller for debugging.
+You can set the functions of asm_tool on the compiler for debugging.
 
-On the compiller, it is used for warnings.
+On the compiler, it is used for warnings.
 """
 
-from compiller_tool import color_tool
-from compiller_tool.compiller_data_run import SMART_PLACEHOLDER
+from compiler_tool import color_tool
+from compiler_tool.compiler_data_run import SMART_PLACEHOLDER
 
 def get_adress(code_compile:str) -> int:
     """Return the address offset from the start of the programme, from a hex code."""
@@ -21,7 +21,7 @@ def get_adress(code_compile:str) -> int:
 
 def verryfing_adress_conter(adress_conter:int, code_compile:str, not_print:bool=False) -> bool | None:
     """This function is used to verify the adress_conter and the code_compile.
-    Use this function if the adress_conter is not good. Test in the compiller.
+    Use this function if the adress_conter is not good. Test in the compiler.
     Return None if there is a double space in the code.
     """
 

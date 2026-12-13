@@ -22,7 +22,7 @@ mkdir -p build_publish/tmp_deb/usr/bin/
 
 echo -e "Package: smart-compiler-emulator\nVersion: ${VERSION}\nSection: development\nPriority: optional\nArchitecture: ${ARCH}\nDepends:\nMaintainer: smartin187 <smartin187>\nDescription: The Smart Compiler and Smart Emulator\n" > build_publish/tmp_deb/DEBIAN/control
 
-# copy the compiller and emulator
+# copy the compiler and emulator
 
 cp build_publish/linux/${ARCH}/smart_compiler_${TAG} build_publish/tmp_deb/usr/bin/smart_compiler
 cp build_publish/linux/${ARCH}/smart_emulator_${TAG} build_publish/tmp_deb/usr/bin/smart_emulator

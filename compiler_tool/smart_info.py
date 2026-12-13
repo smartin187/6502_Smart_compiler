@@ -4,7 +4,7 @@
 Has the version of Smart and the help.
 """
 import sys
-from compiller_tool.color_tool import Colors
+from compiler_tool.color_tool import Colors
 
 FROZEN = getattr(sys, 'frozen', False)  # if the programme is compiled by PyInstaller
 
@@ -13,7 +13,7 @@ SMART_VERSION = "v0.4.0"
 ONE_LINUX = sys.platform == "linux"
 
 EXECUTABLE = {
-    "compiller":"smart_compiler" if ONE_LINUX else "smart_compiler.exe",
+    "compiler":"smart_compiler" if ONE_LINUX else "smart_compiler.exe",
     "emulator":"smart_emulator" if ONE_LINUX else "smart_emulator.exe"
 }
 
@@ -36,11 +36,11 @@ limitations under the License."""
 
 GIT_HUB_LINK = "https://github.com/smartin187/6502_Smart_compiler"
 
-COMPILE_EXE = EXECUTABLE["compiller"] if FROZEN else "python3 main.py"
+COMPILE_EXE = EXECUTABLE["compiler"] if FROZEN else "python3 main.py"
 EMULATOR_EXE = EXECUTABLE["emulator"] if FROZEN else "python3 smart_emulator.py"
 
 SMART_HELP = {
-    "smart_compiller":f"""\t\t{Colors.BG_BLUE}Welcome to Smart {SMART_VERSION}{Colors.RESET}
+    "smart_compiler":f"""\t\t{Colors.BG_BLUE}Welcome to Smart {SMART_VERSION}{Colors.RESET}
 
 {Colors.BG_CYAN}Help:{Colors.RESET}
 \tCompile your programme: {Colors.MAGENTA}{COMPILE_EXE} your_programme.sma{Colors.RESET}
@@ -50,10 +50,10 @@ SMART_HELP = {
 \t{Colors.MAGENTA}--regroup=number{Colors.RESET}\tRegroup bytes in the output file (for hex file)\t{Colors.YELLOW}Set -1 for no regroup.{Colors.RESET}
 \t{Colors.MAGENTA}--show-lib-path{Colors.RESET}\t\tShow the library path
 \t{Colors.MAGENTA}--version{Colors.RESET}\t\tGet version of Smart
-\t{Colors.MAGENTA}--help{Colors.RESET}\t\t\tGet help of Smart Compiller
+\t{Colors.MAGENTA}--help{Colors.RESET}\t\t\tGet help of Smart Compiler
 \t{Colors.MAGENTA}--show-licence{Colors.RESET}\t\tGet the licence of Smart
 \t{Colors.MAGENTA}--optimize{Colors.RESET}\t\tOptimize the binary (find expression who can be computed at compiletime)
-\t{Colors.MAGENTA}--advenced-len=number{Colors.RESET}\tChange the length of advanced value (default is 21)
+\t{Colors.MAGENTA}--advanced-len=number{Colors.RESET}\tChange the length of advanced value (default is 21)
 \t{Colors.MAGENTA}--entry-point=0xhex{Colors.RESET}\tSet the entry point (on hexadecimal) of the programme (default is 0x400)
 \t{Colors.MAGENTA}--verbose{Colors.RESET}\t\tShow all log, else print only WARNING ERROR and CRITICAL log
 
@@ -79,7 +79,7 @@ You can run and debug your programme with emulator.
 
 {Colors.BG_CYAN}GitHub:{Colors.RESET} {GIT_HUB_LINK}
 
-See also the Smart Compiller: {Colors.MAGENTA}{COMPILE_EXE} --help{Colors.RESET}
+See also the Smart Compiler: {Colors.MAGENTA}{COMPILE_EXE} --help{Colors.RESET}
 
     """
 }

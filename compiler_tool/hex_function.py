@@ -4,10 +4,10 @@
 This module has the function build_asm_entry used by the Smart built-in function asm_entry.
 """
 import logging
-from compiller_tool.smart_exception import SmartError
-from compiller_tool.string_tool import address_for_RAM
-from compiller_tool import compiller_data_run
-from compiller_tool.assembly_opcodes import Hex
+from compiler_tool.smart_exception import SmartError
+from compiler_tool.string_tool import address_for_RAM
+from compiler_tool import compiler_data_run
+from compiler_tool.assembly_opcodes import Hex
 
 set_on_A_value = None
 
@@ -110,7 +110,7 @@ def make_error(error_value:str, try_mode:bool, set_need_error:bool=True, add_to_
 
         code_compile = ""
 
-        compiller_data_run.need_error = set_need_error
+        compiler_data_run.need_error = set_need_error
 
         code_compile += f"{Hex.LDA()} 45 {Hex.JSR()} EF FF "     # print E
         if add_to_adress_conter:

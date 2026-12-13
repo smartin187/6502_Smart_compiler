@@ -10,7 +10,7 @@ Has:
 """
 import logging
 
-from compiller_tool import color_tool
+from compiler_tool import color_tool
 
 # constent -------------------------------
 
@@ -21,12 +21,12 @@ SYS_ADRESS = {
     "SaveAToIndex":"03 00 ",   # SaveAToIndex starts at 0x04 00
     "second_thread_ptr_1": "19 00", # the pointer of second thread operation (used only in thread mode).
     "second_thread_ptr_2": "1A 00", # the second byte of ptr
-    "SaveStr": "1B 00",       # SaveStr starts at 0x1B 00 and have the length of advenced value (--advenced-len=...)
-    "SaveStrCMP": None        # this value is set by set_advenced_value_len()
+    "SaveStr": "1B 00",       # SaveStr starts at 0x1B 00 and have the length of advanced value (--advanced-len=...)
+    "SaveStrCMP": None        # this value is set by set_advanced_value_len()
 }
 
 # The last address of Smart system:
-max_sys_address = None # It is set by set_advenced_value_len()
+max_sys_address = None # It is set by set_advanced_value_len()
 
 SMART_ERRORS = {     # the error codes for Smart
     "Index out of range": "I",
@@ -82,34 +82,34 @@ _NOT_USED_FOR = 0
 
 _NEED_INPUT = False
 
-_PROGRESS_BAR_ADVENCEMENT = 0 # for the log of compiller, the progress bar
+_PROGRESS_BAR_ADVENCEMENT = 0 # for the log of compiler, the progress bar
 
 _DEFINE = {}
 
 _OPTIMIZE_MODE = False
 
-_ADVENCED_VALUE_LEN = 21
+_ADVANCED_VALUE_LEN = 21
 
 # -------------------------------
 
-def set_advenced_value_len(value:int=_ADVENCED_VALUE_LEN) -> None:
-    """Set the size of advenced value."""
-    global advenced_value_len, hex_advenced_value_len, max_sys_address
-    advenced_value_len = value
-    hex_advenced_value_len = hex(advenced_value_len)[2:].upper().zfill(2)
+def set_advanced_value_len(value:int=_ADVANCED_VALUE_LEN) -> None:
+    """Set the size of advanced value."""
+    global advanced_value_len, hex_advanced_value_len, max_sys_address
+    advanced_value_len = value
+    hex_advanced_value_len = hex(advanced_value_len)[2:].upper().zfill(2)
 
     # For the address on Smart system:
-    address_SaveStrCmp = hex(0x1B + advenced_value_len)[2:].upper().zfill(4)
+    address_SaveStrCmp = hex(0x1B + advanced_value_len)[2:].upper().zfill(4)
     SYS_ADRESS["SaveStrCMP"] = f"{address_SaveStrCmp[2:]} {address_SaveStrCmp[:2]}"
-    max_sys_address = 0x1B + 2 * advenced_value_len
+    max_sys_address = 0x1B + 2 * advanced_value_len
 
     if max_sys_address > 0xFF:  # the Smart system overflow on the stack
-        logging.error("Not implemented: the advenced value are too long for be stored on the Smart system. Risk of overflow.\nPlease reduce the advenced value length, or wait the new version of Smart.")
+        logging.error("Not implemented: the advanced value are too long for be stored on the Smart system. Risk of overflow.\nPlease reduce the advanced value length, or wait the new version of Smart.")
         input("Press Enter to continue...")
 
 
-    # For set the compiletime define ADVENCED_LEN:
-    define["ADVENCED_LEN"] = str(advenced_value_len)
+    # For set the compiletime define ADVANCED_LEN:
+    define["ADVANCED_LEN"] = str(advanced_value_len)
 
 def reset_data() -> None:
     """Reset the data.
@@ -131,7 +131,7 @@ def reset_data() -> None:
     # reset value of compiletime keyword
     define = dict(_DEFINE)
 
-    set_advenced_value_len()    # carful: need to reset befor the define and new the advenced value lenght
+    set_advanced_value_len()    # carful: need to reset befor the define and new the advanced value lenght
 
 
 # variable -------------------------------
@@ -158,6 +158,6 @@ define = dict(_DEFINE)
 
 optimize_mode = _OPTIMIZE_MODE
 
-advenced_value_len = _ADVENCED_VALUE_LEN
-hex_advenced_value_len = hex(advenced_value_len)[2:].upper().zfill(2)
-set_advenced_value_len()
+advanced_value_len = _ADVANCED_VALUE_LEN
+hex_advanced_value_len = hex(advanced_value_len)[2:].upper().zfill(2)
+set_advanced_value_len()
