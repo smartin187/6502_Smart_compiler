@@ -4,7 +4,7 @@
 This module has functions for try/except in Smart.
 """
 
-from compiller_tool.smart_exception import SmartError
+from compiler_tool.smart_exception import SmartError
 
 def control_except(after_try_bloc: bool, on_try_bloc: bool, line_counter:int) -> int:
     """

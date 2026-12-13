@@ -4,10 +4,10 @@
 This module has the function build_asm_entry used by the Smart built-in function asm_entry.
 """
 import logging
-from compiller_tool.smart_exception import SmartError
-from compiller_tool.string_tool import address_for_RAM
-from compiller_tool import compiler_data_run
-from compiller_tool.assembly_opcodes import Hex
+from compiler_tool.smart_exception import SmartError
+from compiler_tool.string_tool import address_for_RAM
+from compiler_tool import compiler_data_run
+from compiler_tool.assembly_opcodes import Hex
 
 set_on_A_value = None
 

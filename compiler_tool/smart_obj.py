@@ -8,9 +8,9 @@ This module has the Smart object classes:
 - SmartGoto
 """
 
-from compiller_tool.string_tool import in_code
-from compiller_tool.smart_exception import SmartError
-from compiller_tool import compiler_data_run
+from compiler_tool.string_tool import in_code
+from compiler_tool.smart_exception import SmartError
+from compiler_tool import compiler_data_run
 
 
 class SmartObj:

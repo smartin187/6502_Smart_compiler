@@ -8,9 +8,9 @@ import sys
 import logging
 from pathlib import Path
 
-from compiller_tool.import_tool import PATH_LIB
-from compiller_tool.string_tool import SMART_KEYWORD
-from compiller_tool.smart_info import SMART_VERSION
+from compiler_tool.import_tool import PATH_LIB
+from compiler_tool.string_tool import SMART_KEYWORD
+from compiler_tool.smart_info import SMART_VERSION
 
 def config_log() -> None:
     """Set the logging.basicConfig"""
@@ -35,9 +35,9 @@ config_log()
 
 import smart_emulator
 from smart_compiler import compile_smart
-from compiller_tool import compiler_data_run
-from compiller_tool.color_tool import Colors
-from compiller_tool.smart_exception import SmartError
+from compiler_tool import compiler_data_run
+from compiler_tool.color_tool import Colors
+from compiler_tool.smart_exception import SmartError
 
 
 ERASE_PROGRESSBAR = "\033[2K\033[1G"

@@ -4,7 +4,7 @@
 Has the version of Smart and the help.
 """
 import sys
-from compiller_tool.color_tool import Colors
+from compiler_tool.color_tool import Colors
 
 FROZEN = getattr(sys, 'frozen', False)  # if the programme is compiled by PyInstaller
 

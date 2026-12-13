@@ -4,8 +4,8 @@ import os
 from pathlib import Path
 import sys
 
-from compiller_tool.smart_exception import ModuleError, CompileError
-from compiller_tool.color_tool import Colors
+from compiler_tool.smart_exception import ModuleError, CompileError
+from compiler_tool.color_tool import Colors
 
 compile_smarty = None
 

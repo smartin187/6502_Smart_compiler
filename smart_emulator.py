@@ -17,9 +17,9 @@ from threading import Thread
 import webbrowser
 import traceback
 
-from compiller_tool import smart_info
-from compiller_tool.color_tool import Colors
-from compiller_tool.compiler_data_run import ALLOW_CHAR
+from compiler_tool import smart_info
+from compiler_tool.color_tool import Colors
+from compiler_tool.compiler_data_run import ALLOW_CHAR
 
 from smart_compiler import compile_smart, SmartError, CompileError
 

@@ -22,10 +22,10 @@ Copyright (c) 2026 smartin187 Apache License, Version 2.0. See LICENSE.md file.
 import sys
 import traceback
 from smart_compiler import SmartError, CompileError, compile_smart, configure_log
-from compiller_tool import compiler_data_run
+from compiler_tool import compiler_data_run
 import logging
 
-from compiller_tool import smart_info
+from compiler_tool import smart_info
 
 if "--help" in sys.argv:
     print(smart_info.SMART_HELP["smart_compiller"])
@@ -34,7 +34,7 @@ elif "--version" in sys.argv:
     print(smart_info.SMART_VERSION)
     sys.exit(0)
 elif "--show-lib-path" in sys.argv:
-    from compiller_tool.import_tool import show_path_lib
+    from compiler_tool.import_tool import show_path_lib
     show_path_lib()
     sys.exit(0)
 

@@ -4,13 +4,13 @@
 This module is for the compiletime keyword
 """
 import logging
-from compiller_tool.smart_exception import SmartError
+from compiler_tool.smart_exception import SmartError
 
-from compiller_tool import compiler_data_run
-from compiller_tool.string_tool import good_variable_name, get_str
-from compiller_tool.color_tool import Colors
-from compiller_tool.smart_info import SMART_VERSION
-from compiller_tool.assembly_opcodes import Hex
+from compiler_tool import compiler_data_run
+from compiler_tool.string_tool import good_variable_name, get_str
+from compiler_tool.color_tool import Colors
+from compiler_tool.smart_info import SMART_VERSION
+from compiler_tool.assembly_opcodes import Hex
 
 def get_line_debug(line:str) -> str:
     """Return the line for the debug if debug mode is enabled. Return '' if debug mode is disabled."""

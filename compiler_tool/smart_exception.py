@@ -9,8 +9,8 @@ Has:
 
 
 import logging
-from compiller_tool.color_tool import ColoredFormatter
-from compiller_tool import compiler_data_run
+from compiler_tool.color_tool import ColoredFormatter
+from compiler_tool import compiler_data_run
 
 line_of_instruction = None
 

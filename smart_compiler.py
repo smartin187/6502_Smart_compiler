@@ -15,22 +15,22 @@ import re
 import traceback
 from math import ceil
 
-from compiller_tool.string_tool import split_code, replace_code, in_code, good_variable_name, get_char_from_str, get_bloc, get_int_adress_from_str, get_hex_from_int, address_for_RAM, get_str, get_char, control_hex
-from compiller_tool.color_tool import ColoredFormatter, Colors
-from compiller_tool.smart_exception import CompileError, SmartError, config_exception, confirm_user
-from compiller_tool.smart_info import GIT_HUB_LINK
-from compiller_tool.hex_function import build_asm_entry, config_hex_function, make_error, imediate_value
-from compiller_tool.smart_try_except import control_except
-from compiller_tool.compiler_data_run import PROGRESS_BAR_LEN, PROGRESS_BAR_CHAR
-from compiller_tool.assembly_opcodes import Mode, Hex
-from compiller_tool import compiler_data_run
-from compiller_tool import import_tool
-from compiller_tool import smart_obj
-from compiller_tool import color_tool
-from compiller_tool import compile_command
-from compiller_tool import optimize_tool
+from compiler_tool.string_tool import split_code, replace_code, in_code, good_variable_name, get_char_from_str, get_bloc, get_int_adress_from_str, get_hex_from_int, address_for_RAM, get_str, get_char, control_hex
+from compiler_tool.color_tool import ColoredFormatter, Colors
+from compiler_tool.smart_exception import CompileError, SmartError, config_exception, confirm_user
+from compiler_tool.smart_info import GIT_HUB_LINK
+from compiler_tool.hex_function import build_asm_entry, config_hex_function, make_error, imediate_value
+from compiler_tool.smart_try_except import control_except
+from compiler_tool.compiler_data_run import PROGRESS_BAR_LEN, PROGRESS_BAR_CHAR
+from compiler_tool.assembly_opcodes import Mode, Hex
+from compiler_tool import compiler_data_run
+from compiler_tool import import_tool
+from compiler_tool import smart_obj
+from compiler_tool import color_tool
+from compiler_tool import compile_command
+from compiler_tool import optimize_tool
 
-from compiller_tool.asm_tool import verryfing_adress_conter_no_print, get_adress # use only for debug, not needed for compilation
+from compiler_tool.asm_tool import verryfing_adress_conter_no_print, get_adress # use only for debug, not needed for compilation
 
 def configure_log(level:int=logging.WARNING, force:bool=False) -> None:
     logging.basicConfig(
