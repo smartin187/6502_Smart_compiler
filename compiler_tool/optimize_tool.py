@@ -4,7 +4,7 @@
 This module is used for the optimize mode.
 """
 import logging
-#from compiller_tool.compiler_data_run import BASE_ALLOW_CHAR
+#from compiler_tool.compiler_data_run import BASE_ALLOW_CHAR
 
 MESSAGE_OPTIMIZE = "Try to optimize expression. Do Ctrl+c for cancel."
 

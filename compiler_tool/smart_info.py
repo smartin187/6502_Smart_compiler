@@ -13,7 +13,7 @@ SMART_VERSION = "v0.4.0"
 ONE_LINUX = sys.platform == "linux"
 
 EXECUTABLE = {
-    "compiller":"smart_compiler" if ONE_LINUX else "smart_compiler.exe",
+    "compiler":"smart_compiler" if ONE_LINUX else "smart_compiler.exe",
     "emulator":"smart_emulator" if ONE_LINUX else "smart_emulator.exe"
 }
 
@@ -36,11 +36,11 @@ limitations under the License."""
 
 GIT_HUB_LINK = "https://github.com/smartin187/6502_Smart_compiler"
 
-COMPILE_EXE = EXECUTABLE["compiller"] if FROZEN else "python3 main.py"
+COMPILE_EXE = EXECUTABLE["compiler"] if FROZEN else "python3 main.py"
 EMULATOR_EXE = EXECUTABLE["emulator"] if FROZEN else "python3 smart_emulator.py"
 
 SMART_HELP = {
-    "smart_compiller":f"""\t\t{Colors.BG_BLUE}Welcome to Smart {SMART_VERSION}{Colors.RESET}
+    "smart_compiler":f"""\t\t{Colors.BG_BLUE}Welcome to Smart {SMART_VERSION}{Colors.RESET}
 
 {Colors.BG_CYAN}Help:{Colors.RESET}
 \tCompile your programme: {Colors.MAGENTA}{COMPILE_EXE} your_programme.sma{Colors.RESET}

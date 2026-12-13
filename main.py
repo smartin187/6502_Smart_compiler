@@ -28,7 +28,7 @@ import logging
 from compiler_tool import smart_info
 
 if "--help" in sys.argv:
-    print(smart_info.SMART_HELP["smart_compiller"])
+    print(smart_info.SMART_HELP["smart_compiler"])
     sys.exit(0)
 elif "--version" in sys.argv:
     print(smart_info.SMART_VERSION)
