@@ -20,7 +20,7 @@ import "input/readkeys.sma";
 
 ~my_string = "";
 
-// read the advanced value lenght (--advenced-len=...) character (len of string):
+// read the advanced value lenght (--advanced-len=...) character (len of string):
 readkeys: ~my_string, False;  // on ~my_string will be the input from keyword.
 
 print: ~my_string;

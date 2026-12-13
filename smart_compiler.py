@@ -773,7 +773,7 @@ def compile_smart(
 
 
     def is_a_simple_value(value:str) -> bool:
-        """Return True if the value is a value to set on A (uses 1 byte), False otherwise (if the value is a str, uses more bytes -> --advenced-len=...)."""
+        """Return True if the value is a value to set on A (uses 1 byte), False otherwise (if the value is a str, uses more bytes -> --advanced-len=...)."""
         try:
             set_on_A_value(value, test_value_mode=True, add_adress=False)
             return True

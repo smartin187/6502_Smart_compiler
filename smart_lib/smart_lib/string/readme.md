@@ -52,7 +52,7 @@ print: .in_result + '0';
 
 #### `str_len: ~string`
 
-Return the length of the string or list. On Smart, all advanced value have the same lenght (with `--advenced-len=...`). So this function return the last index of the advanced value how is not a null byte (0). If the string is empty, return 0.
+Return the length of the string or list. On Smart, all advanced value have the same lenght (with `--advanced-len=...`). So this function return the last index of the advanced value how is not a null byte (0). If the string is empty, return 0.
 
 ```Smart
 import "string/string.sma";

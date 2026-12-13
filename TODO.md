@@ -40,7 +40,7 @@ If the task is a bug you can also add an issue on GitHub.
 - Add new runtime error: for recursion error max. Use `Treansfert stack ptr to X` and `Compare X` for check if the stack will be overflowed. Set the runtime error `ER`.
 - Add the documentation for flag on emulator and compiler. Use `--help`
 - Add new flag:
-    - Add a flag for change the lenght of advanced value (actually 21): `--advenced-len=...`
+    - Add a flag for change the lenght of advanced value (actually 21): `--advanced-len=...`
     - Add new optimize for the flag `--optimize`:
         - If `while True`, set infinit loop.
         - If `if True`, not compile `else` and `elif` bloc + remove the condition `True`.

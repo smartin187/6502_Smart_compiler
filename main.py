@@ -70,7 +70,7 @@ for arg in sys.argv:
         break
 
 for arg in sys.argv:
-    if arg.startswith("--advenced-len="):
+    if arg.startswith("--advanced-len="):
         try:
             advenced_len = int(arg.split("=")[1])
         except:

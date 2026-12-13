@@ -119,14 +119,14 @@ See the documentation of [advanced variable](#indexing-on-advanced-variable-list
 
 ##### Change the size of advanced value
 
-You can change the size of advanced value at compile time. All advanced value take the same size (you can't do on the same programme 2 advanced value with different size). For change the size of advanced value, use the flag `--advenced-len=...`. The maximum size is 255. The default size is 21.
+You can change the size of advanced value at compile time. All advanced value take the same size (you can't do on the same programme 2 advanced value with different size). For change the size of advanced value, use the flag `--advanced-len=...`. The maximum size is 255. The default size is 21.
 
 ```bash
 # If you download the packaged version:
-smart_compiler --advenced-len=10 program.sma
+smart_compiler --advanced-len=10 program.sma
 
 # If you use the source code:
-python3 main.py --advenced-len=10 program.sma
+python3 main.py --advanced-len=10 program.sma
 ```
 
 > For the flag, see [the flags](#the-flags).
@@ -1119,7 +1119,7 @@ python3 main.py your_programme.sma     # If you use the source code
     --help                 # Get help of Smart Compiler
     --show-licence         # Get the licence of Smart
     --optimize             # Optimize the binary (find expression who can be computed at compiletime)
-    --advenced-len=number  # Change the length of advanced value (default is 21)
+    --advanced-len=number  # Change the length of advanced value (default is 21)
     --entry-point=0xhex    # Set the entry point (on hexadecimal) of the programme (default is 0x400)
     --verbose              # Show all log, else print only WARNING ERROR and CRITICAL log
 ```

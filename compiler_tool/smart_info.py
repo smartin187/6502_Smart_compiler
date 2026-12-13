@@ -53,7 +53,7 @@ SMART_HELP = {
 \t{Colors.MAGENTA}--help{Colors.RESET}\t\t\tGet help of Smart Compiler
 \t{Colors.MAGENTA}--show-licence{Colors.RESET}\t\tGet the licence of Smart
 \t{Colors.MAGENTA}--optimize{Colors.RESET}\t\tOptimize the binary (find expression who can be computed at compiletime)
-\t{Colors.MAGENTA}--advenced-len=number{Colors.RESET}\tChange the length of advanced value (default is 21)
+\t{Colors.MAGENTA}--advanced-len=number{Colors.RESET}\tChange the length of advanced value (default is 21)
 \t{Colors.MAGENTA}--entry-point=0xhex{Colors.RESET}\tSet the entry point (on hexadecimal) of the programme (default is 0x400)
 \t{Colors.MAGENTA}--verbose{Colors.RESET}\t\tShow all log, else print only WARNING ERROR and CRITICAL log
 

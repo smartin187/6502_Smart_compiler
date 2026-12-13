@@ -21,7 +21,7 @@ SYS_ADRESS = {
     "SaveAToIndex":"03 00 ",   # SaveAToIndex starts at 0x04 00
     "second_thread_ptr_1": "19 00", # the pointer of second thread operation (used only in thread mode).
     "second_thread_ptr_2": "1A 00", # the second byte of ptr
-    "SaveStr": "1B 00",       # SaveStr starts at 0x1B 00 and have the length of advanced value (--advenced-len=...)
+    "SaveStr": "1B 00",       # SaveStr starts at 0x1B 00 and have the length of advanced value (--advanced-len=...)
     "SaveStrCMP": None        # this value is set by set_advenced_value_len()
 }
 
