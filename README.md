@@ -1121,6 +1121,7 @@ python3 main.py your_programme.sma     # If you use the source code
     --optimize             # Optimize the binary (find expression who can be computed at compiletime)
     --advenced-len=number  # Change the length of advanced value (default is 21)
     --entry-point=0xhex    # Set the entry point (on hexadecimal) of the programme (default is 0x400)
+    --verbose              # Show all log, else print only WARNING ERROR and CRITICAL log
 ```
 
 #### The flags of emulator

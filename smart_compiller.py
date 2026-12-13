@@ -32,14 +32,18 @@ from compiller_tool import optimize_tool
 
 from compiller_tool.asm_tool import verryfing_adress_conter_no_print, get_adress # use only for debug, not needed for compilation
 
-logging.basicConfig(
-    format="SmartCompiller %(levelname)s: %(message)s",
-    level=logging.INFO
-)
+def configure_log(level:int=logging.WARNING, force:bool=False) -> None:
+    logging.basicConfig(
+        format="SmartCompiller %(levelname)s: %(message)s",
+        level=level,
+        force=force
+    )
 
-for handler in logging.root.handlers:
-    handler.setFormatter(ColoredFormatter('SmartCompiller %(levelname)s: %(message)s'))
-    handler.terminator = ""
+    for handler in logging.root.handlers:
+        handler.setFormatter(ColoredFormatter('SmartCompiller %(levelname)s: %(message)s'))
+        handler.terminator = ""
+
+configure_log()
 
 FUNCTION_PATTERN = "^[a-z_][a-z0-9_]*.*:"
 
