@@ -184,7 +184,7 @@ def compile_smart(
                 ptr_return = function_arg[i]
 
                 if not ptr_return.startswith(".") and not ptr_return.startswith("~"):
-                    raise SmartError(f"Function {function_name} need a pointer argument. Need a variable name (simple variable or advenced variable), not '{ptr_return}' for this argument.")
+                    raise SmartError(f"Function {function_name} need a pointer argument. Need a variable name (simple variable or advanced variable), not '{ptr_return}' for this argument.")
 
                 var_return = get_variable(ptr_return[1:])
 
@@ -569,7 +569,7 @@ def compile_smart(
                         test_index = f"{Hex.CMP()} {compiler_data_run.hex_advenced_value_len} "    # CMP #0x15
                         counter_adress_value += 2
 
-                        test_index += f"{Hex.BCC()} !smart:len_error_index "     # branch if index > advenced value len
+                        test_index += f"{Hex.BCC()} !smart:len_error_index "     # branch if index > advanced value len
                         counter_adress_value += 2
 
                         error_code, _ = make_error("'I'", try_mode, add_to_adress_conter=False)
@@ -1285,7 +1285,7 @@ def compile_smart(
                         test_index = f"{Hex.CMP()} {compiler_data_run.hex_advenced_value_len} "    # CMP #0x15
                         address_counter += 2
 
-                        test_index += f"{Hex.BCC()} !smart:len_error_index "     # branch if index > advenced value len
+                        test_index += f"{Hex.BCC()} !smart:len_error_index "     # branch if index > advanced value len
                         address_counter += 2
 
                         error_code, _ = make_error("'I'", try_mode, add_to_adress_conter=False)

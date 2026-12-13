@@ -32,7 +32,7 @@ write_simple: 0x80, 0x00, 'A'; // write the value 'A' at the address 0x8000
 
 ### Module `advenced_memory.sma`
 
-This module is equivalent of `memory.sma` for advenced value (`str`).
+This module is equivalent of `memory.sma` for advanced value (`str`).
 
 Import the module:
 
@@ -47,7 +47,7 @@ import "memory/advenced_memory.sma";
 
 ~value = "";
 
-read_advenced: 0x00, 0x00, ~value; // read (the lenght of advenced value) bytes from 0x0000
+read_advenced: 0x00, 0x00, ~value; // read (the lenght of advanced value) bytes from 0x0000
 
 print: ~value;
 ```

@@ -506,7 +506,7 @@ try:
             output="9"
         ),
         Test(
-            "Advenced decrement increment",
+            "Advanced decrement increment",
             code="""
                 .i = 11;
                 .i--;
@@ -518,7 +518,7 @@ try:
             output="9"
         ),
         Test(
-            "Increment / decrement in advenced variable",
+            "Increment / decrement in advanced variable",
             code="""
                 ~str = "AB";
                 ~str[0]++;
@@ -542,7 +542,7 @@ try:
             sucess=False
         ),
         Test(
-            "Increment/decrement advenced value",
+            "Increment/decrement advanced value",
             code="""
                 ~str = "AAAA";
                 ~str--;
@@ -551,7 +551,7 @@ try:
             sucess=False
         ),
         Test(
-            "Increment/decrement advenced value on runtime index", # this test is actually sucess=False because not implemented. Succetible to change if the functionalyty is implemented.
+            "Increment/decrement advanced value on runtime index", # this test is actually sucess=False because not implemented. Succetible to change if the functionalyty is implemented.
             code="""
                 .index = 1;
                 ~str = "AAA";
@@ -1457,7 +1457,7 @@ try:
             """,
             output="\n\n !\"#$%'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_ABCDEFGHIJKLMNOPQRSTUVWXYZOK"
         ),
-        # ---- advenced value ----
+        # ---- advanced value ----
         Test(
             "Advanced value in for - 1",
             code="""
@@ -1654,7 +1654,7 @@ try:
             code="print: 'Z'/2;", # 90 / 2 = 45 '-'
             output="-"
         ),
-        # advenced test ---
+        # advanced test ---
         Test(
             "Different operation test", # warning: smart do operation in order, not priority
             code="""
@@ -2909,7 +2909,7 @@ OK2"""
         Test(
             "Compiletime min max length 1",
             code="""
-                // by default, the advenced length is 21.
+                // by default, the advanced length is 21.
                 compiletime advanced min 10;
                 compiletime advanced min 20;
 
@@ -2923,7 +2923,7 @@ OK2"""
         Test(
             "Compiletime min error",
             code="""
-                // by default, the advenced length is 21.
+                // by default, the advanced length is 21.
                 compiletime advanced min 22;
 
                 print: "KO";
@@ -2934,7 +2934,7 @@ OK2"""
         Test(
             "Compiletime max error",
             code="""
-                // by default, the advenced length is 21.
+                // by default, the advanced length is 21.
                 compiletime advanced max 20;
 
                 print: "KO";
@@ -2965,7 +2965,7 @@ OK2"""
             sucess=False
         ),
         Test(
-            "Compiletime advenced syntaxe error 1",
+            "Compiletime advanced syntaxe error 1",
             code="""
                 compiletime advanced;
                 print: "KO";
@@ -2974,7 +2974,7 @@ OK2"""
             sucess=False
         ),
         Test(
-            "Compiletime advenced syntaxe error 2",
+            "Compiletime advanced syntaxe error 2",
             code="""
                 compiletime advanced min;
                 print: "KO";
@@ -2983,7 +2983,7 @@ OK2"""
             sucess=False
         ),
         Test(
-            "Compiletime advenced syntaxe error 3",
+            "Compiletime advanced syntaxe error 3",
             code="""
                 compiletime advanced max;
                 print: "KO";
@@ -2992,7 +2992,7 @@ OK2"""
             sucess=False
         ),
         Test(
-            "Compiletime advenced syntaxe error 4",
+            "Compiletime advanced syntaxe error 4",
             code="""
                 compiletime advanced min error;
                 print: "KO";
@@ -3001,7 +3001,7 @@ OK2"""
             sucess=False
         ),
         Test(
-            "Compiletime advenced syntaxe error 5",
+            "Compiletime advanced syntaxe error 5",
             code="""
                 compiletime advanced max error;
                 print: "KO";
@@ -3009,7 +3009,7 @@ OK2"""
             output="KO",
             sucess=False
         ),
-        # --- test change advenced value ---
+        # --- test change advanced value ---
         Test(
             "Long advanced value length",
             code=f"""
@@ -3314,7 +3314,7 @@ OK2"""
             output="STRING1STRING2"
         ),
         Test(
-            "Advenced pointer on arg",
+            "Advanced pointer on arg",
             code="""
                 def f: *.arg1, *.arg2, *~str1 {;
                     print: .arg1;

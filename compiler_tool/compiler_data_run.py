@@ -21,7 +21,7 @@ SYS_ADRESS = {
     "SaveAToIndex":"03 00 ",   # SaveAToIndex starts at 0x04 00
     "second_thread_ptr_1": "19 00", # the pointer of second thread operation (used only in thread mode).
     "second_thread_ptr_2": "1A 00", # the second byte of ptr
-    "SaveStr": "1B 00",       # SaveStr starts at 0x1B 00 and have the length of advenced value (--advenced-len=...)
+    "SaveStr": "1B 00",       # SaveStr starts at 0x1B 00 and have the length of advanced value (--advenced-len=...)
     "SaveStrCMP": None        # this value is set by set_advenced_value_len()
 }
 
@@ -93,7 +93,7 @@ _ADVENCED_VALUE_LEN = 21
 # -------------------------------
 
 def set_advenced_value_len(value:int=_ADVENCED_VALUE_LEN) -> None:
-    """Set the size of advenced value."""
+    """Set the size of advanced value."""
     global advenced_value_len, hex_advenced_value_len, max_sys_address
     advenced_value_len = value
     hex_advenced_value_len = hex(advenced_value_len)[2:].upper().zfill(2)
@@ -104,7 +104,7 @@ def set_advenced_value_len(value:int=_ADVENCED_VALUE_LEN) -> None:
     max_sys_address = 0x1B + 2 * advenced_value_len
 
     if max_sys_address > 0xFF:  # the Smart system overflow on the stack
-        logging.error("Not implemented: the advenced value are too long for be stored on the Smart system. Risk of overflow.\nPlease reduce the advenced value length, or wait the new version of Smart.")
+        logging.error("Not implemented: the advanced value are too long for be stored on the Smart system. Risk of overflow.\nPlease reduce the advanced value length, or wait the new version of Smart.")
         input("Press Enter to continue...")
 
 
@@ -131,7 +131,7 @@ def reset_data() -> None:
     # reset value of compiletime keyword
     define = dict(_DEFINE)
 
-    set_advenced_value_len()    # carful: need to reset befor the define and new the advenced value lenght
+    set_advenced_value_len()    # carful: need to reset befor the define and new the advanced value lenght
 
 
 # variable -------------------------------

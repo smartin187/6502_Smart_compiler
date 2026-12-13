@@ -1,4 +1,4 @@
-// Library for read / write advenced value on RAM
+// Library for read / write advanced value on RAM
 
 import "memory/memory.sma";
 

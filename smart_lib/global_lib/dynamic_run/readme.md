@@ -1,6 +1,6 @@
 # Dynamic run library
 
-This library run a programme in op codes on a advenced value at runtime.
+This library run a programme in op codes on a advanced value at runtime.
 
 > **Warning**: this library is not compatible with the Smart Emulator.
 
@@ -12,7 +12,7 @@ Import the library:
 import "dynamic_run/dynamic_run.sma";
 ```
 
-Use the function `dynamic_run` to run a programme on a advenced value:
+Use the function `dynamic_run` to run a advanced value:
 
 ```smart
 import "dynamic_run/dynamic_run.sma";
@@ -24,6 +24,6 @@ dynamic_run: ~code;
 
 This programme load on A `0x41`, and call `echo` of Woz Monitor.
 
-**Warning**: if your programme is less than the size of advenced value (the value with `--advenced-len=...`), **you must** add `0x60` at the end of your programme. If the programme have a lenght of the size of advenced value (the maximum for adcenved value), you don't need to add `0x60` at the end of your programme.
+**Warning**: if your programme is less than the size of advanced value (the value with `--advenced-len=...`), **you must** add `0x60` at the end of your programme. If the programme have a lenght of the size of advanced value (the maximum for advanced value), you don't need to add `0x60` at the end of your programme.
 
 

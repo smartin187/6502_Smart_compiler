@@ -78,10 +78,10 @@ for arg in sys.argv:
             sys.exit(1)
 
         if advenced_len > 255 or advenced_len < 1:
-            logging.critical("Error: advenced length can't be over 255 or under 1.")
+            logging.critical("Error: advanced length can't be over 255 or under 1.")
             sys.exit(1)
 
-        logging.info(f"Set the advenced value lenght to {advenced_len}.")
+        logging.info(f"Set the advanced value lenght to {advenced_len}.")
 
         compiler_data_run.set_advenced_value_len(advenced_len)
 

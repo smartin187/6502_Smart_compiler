@@ -78,7 +78,7 @@ _advanced value (on some bytes):_
 
 ##### `str` (string of `char`) and `list`
 
-This value is saved by default on 21 bytes, so the max length of a `str` of `list` is 21 characters if you don't [change the default value](#change-the-size-of-advenced-value).
+This value is saved by default on 21 bytes, so the max length of a `str` of `list` is 21 characters if you don't [change the default value](#change-the-size-of-advanced-value).
 
 ###### `str` value
 
@@ -86,7 +86,7 @@ It starts and ends with double quotes.
 
 Allowed characters are the same as for [`char`](#char-value).
 
-> **Only on print function**, the `str` can be longer than the size of advenced value **if the string is know at the compile time!**. For other `str`, the max length is 21 by default.
+> **Only on print function**, the `str` can be longer than the size of advanced value **if the string is know at the compile time!**. For other `str`, the max length is 21 by default.
 
 **Escape characters**
 
@@ -110,16 +110,16 @@ F-string start with `F` and have `{}` for add a simple value.
 `list` start with `[` and end with `]`. Inside, you can add simple value separated by `,`.
 
 ```
-[SIMPLE_VALUE,SIMPLE_VALUE] // you can set by default 21 element (simple value) in advenced value.
+[SIMPLE_VALUE,SIMPLE_VALUE] // you can set by default 21 element (simple value) in advanced value.
 ```
 
 ###### Index on `list` or `str`
 
 See the documentation of [advanced variable](#indexing-on-advanced-variable-list-or-str) for indexing on `list` or `str` value.
 
-##### Change the size of advenced value
+##### Change the size of advanced value
 
-You can change the size of advenced value at compile time. All advenced value take the same size (you can't do on the same programme 2 advenced value with different size). For change the size of advenced value, use the flag `--advenced-len=...`. The maximum size is 255. The default size is 21.
+You can change the size of advanced value at compile time. All advanced value take the same size (you can't do on the same programme 2 advanced value with different size). For change the size of advanced value, use the flag `--advenced-len=...`. The maximum size is 255. The default size is 21.
 
 ```bash
 # If you download the packaged version:
@@ -131,13 +131,13 @@ python3 main.py --advenced-len=10 program.sma
 
 > For the flag, see [the flags](#the-flags).
 
-> The size of advenced value can be 1, but it is not helpful. But it can't be 0.
+> The size of advanced value can be 1, but it is not helpful. But it can't be 0.
 
-> If the size of advenced value is very hight, you can have problems of memory...
+> If the size of advanced value is very hight, you can have problems of memory...
 
 ###### Performance
 
-If you reduce the size of advanced value, the programme began smaller and faster, and it took less memory. So set the minimum size of advenced value for your program.
+If you reduce the size of advanced value, the programme began smaller and faster, and it took less memory. So set the minimum size of advanced value for your program.
 
 #### Using registers
 
@@ -319,7 +319,7 @@ If the version is compatible, the compiler show a log info message for confirm t
 
 ##### `compiletime advanced min` and `compiletime advanced max`
 
-You can set a minimum and maximum size for advenced value (see [change the size of advenced value](#change-the-size-of-advenced-value)). It is helpful if you make a library or a programme and you need a minimum size for advenced value.
+You can set a minimum and maximum size for advanced value (see [change the size of advanced value](#change-the-size-of-advanced-value)). It is helpful if you make a library or a programme and you need a minimum size for advanced value.
 
 You can set the minimum size and or the maximum size. If the size is not good, it will make an error during the compilation.
 
@@ -370,7 +370,7 @@ To use the value of a variable (for example, in a function), write the variable 
 
 For get a value from an index on advanced variable (`list` or `str`), use: `~var[index]`.
 
-Index need to be a value between `0` and `20`, or `-21` and `-1` (for reverse index) if you don't change the default value. Else the maximum index is the length of advenced value - 1.
+Index need to be a value between `0` and `20`, or `-21` and `-1` (for reverse index) if you don't change the default value. Else the maximum index is the length of advanced value - 1.
 
 You can set a variable for the index, but the index can't be negative. If you need a negative index, you can do: `~var[21-.my_variable]` (or other value if you change the default length).
 
@@ -547,7 +547,7 @@ On `while` loop, you can use [`break`](#break) and [`continue`](#continue) keywo
 
 The for loop repeats a block of code from a start value to an end value with a step, or iterate on an advanced value (`str` or `list`).
 
-> It the loop iterate on advanced value, the loop repeats the size of advenced value times (the default length of advanced value is 21).
+> It the loop iterate on advanced value, the loop repeats the size of advanced value times (the default length of advanced value is 21).
 
 You can get the current value of the loop, or not use the current value of the loop.
 
@@ -1182,7 +1182,7 @@ Smart uses RAM.
   - `0x0019`: second thread pointer (byte 1) - used only in threading mode
   - `0x001A`: second thread pointer (byte 2) - used only in threading mode
   - `0x001B`: SaveStr (string storage for advanced values)
-  - `0x001B + advenced length`: SaveStrCMP starts after SaveStr; sized by the advanced value length.
+  - `0x001B + advanced length`: SaveStrCMP starts after SaveStr; sized by the advanced value length.
 - `0x100` to `0x200`: stack
 - `0x0300` to `0x0400`: variables
 
