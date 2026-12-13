@@ -10,7 +10,7 @@ Has:
 
 import logging
 from compiller_tool.color_tool import ColoredFormatter
-from compiller_tool import compiller_data_run
+from compiller_tool import compiler_data_run
 
 line_of_instruction = None
 
@@ -67,9 +67,9 @@ class SmartError(CompileError):
 
         nbline, line_error = line_of_instruction(nb_instruction)
 
-        if compiller_data_run.warning_endline[0]:
-            module_name = "* (main_module)" if compiller_data_run.warning_endline[2] == "*" else compiller_data_run.warning_endline[2]
-            text_endline = ColoredFormatter.COLORS["WARNING"] + f"Maybe you forget ';' at {compiller_data_run.warning_endline[1]} line, on {module_name}?"
+        if compiler_data_run.warning_endline[0]:
+            module_name = "* (main_module)" if compiler_data_run.warning_endline[2] == "*" else compiler_data_run.warning_endline[2]
+            text_endline = ColoredFormatter.COLORS["WARNING"] + f"Maybe you forget ';' at {compiler_data_run.warning_endline[1]} line, on {module_name}?"
         else:
             text_endline = ""
 

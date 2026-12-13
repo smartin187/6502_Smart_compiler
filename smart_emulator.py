@@ -19,7 +19,7 @@ import traceback
 
 from compiller_tool import smart_info
 from compiller_tool.color_tool import Colors
-from compiller_tool.compiller_data_run import ALLOW_CHAR
+from compiller_tool.compiler_data_run import ALLOW_CHAR
 
 from smart_compiller import compile_smart, SmartError, CompileError
 
@@ -966,7 +966,7 @@ def run_smart() -> None:
                         ram[adress] = accumulator["A"]
 
                     run_step += 3
-                
+
                 case "8C":     # store Y
                     adress = code[run_step + 2] + code[run_step + 1]
 

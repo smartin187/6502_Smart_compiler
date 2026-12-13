@@ -15,7 +15,7 @@ Content:
 import logging
 from compiller_tool.color_tool import Colors
 from compiller_tool.smart_exception import SmartError
-from compiller_tool.compiller_data_run import EscapeChar
+from compiller_tool.compiler_data_run import EscapeChar
 
 def split_code(
         code:str,

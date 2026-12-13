@@ -21,9 +21,9 @@ from compiller_tool.smart_exception import CompileError, SmartError, config_exce
 from compiller_tool.smart_info import GIT_HUB_LINK
 from compiller_tool.hex_function import build_asm_entry, config_hex_function, make_error, imediate_value
 from compiller_tool.smart_try_except import control_except
-from compiller_tool.compiller_data_run import PROGRESS_BAR_LEN, PROGRESS_BAR_CHAR
+from compiller_tool.compiler_data_run import PROGRESS_BAR_LEN, PROGRESS_BAR_CHAR
 from compiller_tool.assembly_opcodes import Mode, Hex
-from compiller_tool import compiller_data_run
+from compiller_tool import compiler_data_run
 from compiller_tool import import_tool
 from compiller_tool import smart_obj
 from compiller_tool import color_tool
@@ -84,7 +84,7 @@ def compile_smart(
         def smartInput() -> tuple[str, int]:
             """Add an input function. Return a tuple with hex code and length of hex code."""
             #global need_input
-            compiller_data_run.need_input = True
+            compiler_data_run.need_input = True
             return f"{Hex.JSR()} !  smart_input", 3
 
         BUILT_IN_NAME_RETURN = ["input"]
@@ -121,8 +121,8 @@ def compile_smart(
         """Return the hex code for the for loop. The code is used to increment the counter. Return start_loop_for."""
         nonlocal address_counter, code_compile, adress_var, smart_var
         for i in range(3):  # the address for counting
-            compiller_data_run.not_used_for += 1
-            make_variable(smart_obj.ReservedAdress(adress_var), name=f"NotUsedRAMFor{compiller_data_run.not_used_for}")
+            compiler_data_run.not_used_for += 1
+            make_variable(smart_obj.ReservedAdress(adress_var), name=f"NotUsedRAMFor{compiler_data_run.not_used_for}")
 
         adress_start_number = address_for_RAM(adress_var - 1)
         adress_end = address_for_RAM(adress_var - 2)
@@ -221,7 +221,7 @@ def compile_smart(
         set_error_exception = not test_value_mode
 
         # test the optimize mode:
-        if compiller_data_run.optimize_mode:
+        if compiler_data_run.optimize_mode:
 
             optimize_value = optimize_tool.optimize_expression(value)
             if optimize_value is not None:
@@ -265,7 +265,7 @@ def compile_smart(
 
                     # load at SaveStr (smart system) value 1:
 
-                    adress_v_1 = int(compiller_data_run.SYS_ADRESS["SaveStr"].split(" ")[1] + compiller_data_run.SYS_ADRESS["SaveStr"].split(" ")[0], base=16)
+                    adress_v_1 = int(compiler_data_run.SYS_ADRESS["SaveStr"].split(" ")[1] + compiler_data_run.SYS_ADRESS["SaveStr"].split(" ")[0], base=16)
 
                     hex_value_1 = set_on_ram_str(value_1, adress_v_1, add_adress=False)
 
@@ -274,7 +274,7 @@ def compile_smart(
 
                     asm = hex_value_1
 
-                    adress_v_2 = int(compiller_data_run.SYS_ADRESS["SaveStrCMP"].split(" ")[1] + compiller_data_run.SYS_ADRESS["SaveStrCMP"].split(" ")[0], base=16)
+                    adress_v_2 = int(compiler_data_run.SYS_ADRESS["SaveStrCMP"].split(" ")[1] + compiler_data_run.SYS_ADRESS["SaveStrCMP"].split(" ")[0], base=16)
 
                     hex_value_2 = set_on_ram_str(value_2, adress_v_2, add_adress=False)
 
@@ -284,10 +284,10 @@ def compile_smart(
 
 
                     # compare with value 2
-                    for i in range(compiller_data_run.advenced_value_len):
+                    for i in range(compiler_data_run.advenced_value_len):
                         asm += f"{Hex.LDA(Mode.ABS)} {address_for_RAM(adress_v_1 + i)} {Hex.CMP(Mode.ABS)} {address_for_RAM(adress_v_2 + i)} {Hex.BEQ()} 03 {Hex.JMP()} !smart:adress_false "
 
-                    counter_adress_value += 11 * compiller_data_run.advenced_value_len
+                    counter_adress_value += 11 * compiler_data_run.advenced_value_len
 
                     # set A to 1 and goto after LDA #00 if not branch
                     asm += f"{Hex.LDA()} 01 {Hex.JMP()} {address_for_RAM(CODE_ADRESSE + address_counter + counter_adress_value + 7)} "
@@ -323,7 +323,7 @@ def compile_smart(
 
                     hex_value_1 = set_on_A_value(value_1, recursiv_value=True)
 
-                    asm += hex_value_1 + f"{Hex.STA(Mode.ABS)} {compiller_data_run.SYS_ADRESS['MathOP']}{Hex.LDA()} 00 "  # save value 1 on ram and set A to 00.
+                    asm += hex_value_1 + f"{Hex.STA(Mode.ABS)} {compiler_data_run.SYS_ADRESS['MathOP']}{Hex.LDA()} 00 "  # save value 1 on ram and set A to 00.
                     counter_adress_value += 5
 
                     value_2_tmp = set_on_A_value(value_2, recursiv_value=True)
@@ -335,7 +335,7 @@ def compile_smart(
                     asm += f"{Hex.DEX()} "    # decrement X
                     counter_adress_value += 1
 
-                    asm += f"{Hex.CLC()} {Hex.ADC(Mode.ABS)} {compiller_data_run.SYS_ADRESS['MathOP']}"   # add to A hex_value_2
+                    asm += f"{Hex.CLC()} {Hex.ADC(Mode.ABS)} {compiler_data_run.SYS_ADRESS['MathOP']}"   # add to A hex_value_2
                     asm += f"{Hex.CPX()} 00 {Hex.BNE()} F7 "   # continue or not the loop
 
                     counter_adress_value += 8
@@ -357,7 +357,7 @@ def compile_smart(
 
                     hex_value_2 = set_on_A_value(value_2, recursiv_value=True)
 
-                    asm += hex_value_2 + f"{Hex.STA(Mode.ABS)} {compiller_data_run.SYS_ADRESS['MathOP']}"  # save value 2 on ram
+                    asm += hex_value_2 + f"{Hex.STA(Mode.ABS)} {compiler_data_run.SYS_ADRESS['MathOP']}"  # save value 2 on ram
                     counter_adress_value += 3
 
                     # control division by 0
@@ -379,15 +379,15 @@ def compile_smart(
 
                     asm += hex_value_1
 
-                    asm += f"{Hex.CMP(Mode.ABS)} {compiller_data_run.SYS_ADRESS['MathOP']}"
+                    asm += f"{Hex.CMP(Mode.ABS)} {compiler_data_run.SYS_ADRESS['MathOP']}"
                     asm += f"{Hex.BCC()} 0A "
                     counter_adress_value += 5
 
                     asm += f"{Hex.LDX()} 00 {Hex.INX()} "    # set X to 00, and increment X on loop.
                     counter_adress_value += 3
 
-                    asm += f"{Hex.SEC()} {Hex.SBC(Mode.ABS)} {compiller_data_run.SYS_ADRESS['MathOP']}"      # substract to A hex_value_2
-                    asm += f"{Hex.CMP(Mode.ABS)} {compiller_data_run.SYS_ADRESS['MathOP']}{Hex.BCS()} F6 "   # continue or not the loop
+                    asm += f"{Hex.SEC()} {Hex.SBC(Mode.ABS)} {compiler_data_run.SYS_ADRESS['MathOP']}"      # substract to A hex_value_2
+                    asm += f"{Hex.CMP(Mode.ABS)} {compiler_data_run.SYS_ADRESS['MathOP']}{Hex.BCS()} F6 "   # continue or not the loop
 
                     counter_adress_value += 9
 
@@ -412,7 +412,7 @@ def compile_smart(
 
                     hex_value_2 = set_on_A_value(value_2, recursiv_value=True)
 
-                    asm += hex_value_2 + f"{Hex.STA(Mode.ABS)} {compiller_data_run.SYS_ADRESS['MathOP']}"  # save value 2 on ram
+                    asm += hex_value_2 + f"{Hex.STA(Mode.ABS)} {compiler_data_run.SYS_ADRESS['MathOP']}"  # save value 2 on ram
                     counter_adress_value += 3
 
                     # control division by 0
@@ -434,15 +434,15 @@ def compile_smart(
 
                     asm += hex_value_1
 
-                    asm += f"{Hex.CMP(Mode.ABS)} {compiller_data_run.SYS_ADRESS['MathOP']}"
+                    asm += f"{Hex.CMP(Mode.ABS)} {compiler_data_run.SYS_ADRESS['MathOP']}"
                     asm += f"{Hex.BCC()} 0A "
                     counter_adress_value += 5
 
                     asm += f"{Hex.LDX()} 00 {Hex.INX()} "    # set X to 00, and increment X on loop.
                     counter_adress_value += 3
 
-                    asm += f"{Hex.SEC()} {Hex.SBC(Mode.ABS)} {compiller_data_run.SYS_ADRESS['MathOP']}"      # substract to A hex_value_2
-                    asm += f"{Hex.CMP(Mode.ABS)} {compiller_data_run.SYS_ADRESS['MathOP']}{Hex.BCS()} F6 "   # continue or not the loop
+                    asm += f"{Hex.SEC()} {Hex.SBC(Mode.ABS)} {compiler_data_run.SYS_ADRESS['MathOP']}"      # substract to A hex_value_2
+                    asm += f"{Hex.CMP(Mode.ABS)} {compiler_data_run.SYS_ADRESS['MathOP']}{Hex.BCS()} F6 "   # continue or not the loop
 
                     counter_adress_value += 9
 
@@ -555,7 +555,7 @@ def compile_smart(
                     else:
                         index_var = replace_code(index_var, " ", "")
                         # save A at smart sys
-                        asm = f"{Hex.STA(Mode.ABS)} {compiller_data_run.SYS_ADRESS['SaveAToIndex']}"
+                        asm = f"{Hex.STA(Mode.ABS)} {compiler_data_run.SYS_ADRESS['SaveAToIndex']}"
                         counter_adress_value += 3
 
                         asm += set_on_A_value(index_var, recursiv_value=True, test_value_mode=test_value_mode) + f"{Hex.TAX()} "
@@ -566,7 +566,7 @@ def compile_smart(
                         hex_start_adress_var = address_for_RAM(start_adress_var)
 
                         # test index out of range on runtime error
-                        test_index = f"{Hex.CMP()} {compiller_data_run.hex_advenced_value_len} "    # CMP #0x15
+                        test_index = f"{Hex.CMP()} {compiler_data_run.hex_advenced_value_len} "    # CMP #0x15
                         counter_adress_value += 2
 
                         test_index += f"{Hex.BCC()} !smart:len_error_index "     # branch if index > advenced value len
@@ -654,7 +654,7 @@ def compile_smart(
 
             # for return function:
             data_function = value
-            for operator in compiller_data_run.OPERATOR:
+            for operator in compiler_data_run.OPERATOR:
                 data_function = data_function.replace(operator, "+")
 
             parts = data_function.split("+")
@@ -682,8 +682,8 @@ def compile_smart(
 
 
                             # save on RAM value return:
-                            compiller_data_run.not_used_ram += 1
-                            var_obj = smart_obj.SmartVariable(f"!smart_return_value{compiller_data_run.not_used_ram}", adress_var)
+                            compiler_data_run.not_used_ram += 1
+                            var_obj = smart_obj.SmartVariable(f"!smart_return_value{compiler_data_run.not_used_ram}", adress_var)
                             var_adress = var_obj.ram_adress
 
                             make_variable(var_obj)
@@ -746,8 +746,8 @@ def compile_smart(
                         asm_v += hex_code + text_code
 
                         # save on RAM value return:
-                        compiller_data_run.not_used_ram += 1
-                        var_obj = smart_obj.SmartVariable(f"!smart_return_value{compiller_data_run.not_used_ram}", adress_var)
+                        compiler_data_run.not_used_ram += 1
+                        var_obj = smart_obj.SmartVariable(f"!smart_return_value{compiler_data_run.not_used_ram}", adress_var)
                         var_adress = var_obj.ram_adress
 
                         make_variable(var_obj)
@@ -791,11 +791,11 @@ def compile_smart(
 
             code_hex_copy = ""
 
-            for i in range(compiller_data_run.advenced_value_len):
+            for i in range(compiler_data_run.advenced_value_len):
                 code_hex_copy += f"{Hex.LDA(Mode.ABS)} {address_for_RAM(get_variable(var_name).ram_adress + i)} {Hex.STA(Mode.ABS)} {address_for_RAM(start_adress + i)} "
 
             if add_adress:
-                address_counter += 6 * compiller_data_run.advenced_value_len
+                address_counter += 6 * compiler_data_run.advenced_value_len
 
             return code_hex_copy
 
@@ -806,10 +806,10 @@ def compile_smart(
 
             len_str = len(str_value)
 
-            if len_str > compiller_data_run.advenced_value_len:
-                smart_error(f"String too long: '{str_value}', max length is {compiller_data_run.advenced_value_len} for set on RAM (variable).")
+            if len_str > compiler_data_run.advenced_value_len:
+                smart_error(f"String too long: '{str_value}', max length is {compiler_data_run.advenced_value_len} for set on RAM (variable).")
 
-            for i in range(compiller_data_run.advenced_value_len - len_str):
+            for i in range(compiler_data_run.advenced_value_len - len_str):
                 str_value += "\0"
 
             code_str = ""
@@ -823,7 +823,7 @@ def compile_smart(
                 start_adress += 1
 
             if add_adress:
-                address_counter += 5 * compiller_data_run.advenced_value_len
+                address_counter += 5 * compiler_data_run.advenced_value_len
 
             return code_str
 
@@ -866,8 +866,8 @@ def compile_smart(
                 start_adress += 1
                 len_counter += 1
 
-            if len_counter > compiller_data_run.advenced_value_len:
-                smart_error(f"F-string too long: '{str_value}', max length is {compiller_data_run.advenced_value_len}.")
+            if len_counter > compiler_data_run.advenced_value_len:
+                smart_error(f"F-string too long: '{str_value}', max length is {compiler_data_run.advenced_value_len}.")
 
             if add_adress:
                 address_counter += code_str.count(" ")
@@ -883,14 +883,14 @@ def compile_smart(
 
             len_list = len(list_value)
 
-            if len_list > compiller_data_run.advenced_value_len:
-                smart_error(f"List too long: '{string_or_variable}', max length is {compiller_data_run.advenced_value_len}.")
+            if len_list > compiler_data_run.advenced_value_len:
+                smart_error(f"List too long: '{string_or_variable}', max length is {compiler_data_run.advenced_value_len}.")
 
             if len_list == 1 and list_value[0] == "":
                 del list_value[0]
                 len_list = 0
 
-            for i in range(compiller_data_run.advenced_value_len - len_list):
+            for i in range(compiler_data_run.advenced_value_len - len_list):
                 list_value.append("0")
 
             code_list = ""
@@ -902,7 +902,7 @@ def compile_smart(
                 start_adress += 1
 
             if add_adress:
-                address_counter += 3 * compiller_data_run.advenced_value_len
+                address_counter += 3 * compiler_data_run.advenced_value_len
 
             return code_list
 
@@ -944,8 +944,8 @@ def compile_smart(
 
         smart_var[var_name] = var_obj
 
-        if adress_var >= compiller_data_run.MAX_VARIABLE_CREATED + compiller_data_run.START_ADRESS_VAR:
-            smart_error(f"Smart memory is full. You can't make more {compiller_data_run.MAX_VARIABLE_CREATED} bytes for variables.\nThe variable '{var_name}' can't be created...\n{color_tool.Colors.YELLOW}You can use compiletime realloc for reuse space of a variable.{color_tool.Colors.RESET}")
+        if adress_var >= compiler_data_run.MAX_VARIABLE_CREATED + compiler_data_run.START_ADRESS_VAR:
+            smart_error(f"Smart memory is full. You can't make more {compiler_data_run.MAX_VARIABLE_CREATED} bytes for variables.\nThe variable '{var_name}' can't be created...\n{color_tool.Colors.YELLOW}You can use compiletime realloc for reuse space of a variable.{color_tool.Colors.RESET}")
 
 
 
@@ -1038,7 +1038,7 @@ def compile_smart(
     else:
         smart_var = smart_var_module
 
-    adress_var = compiller_data_run.START_ADRESS_VAR + len(smart_var)
+    adress_var = compiler_data_run.START_ADRESS_VAR + len(smart_var)
 
     line_counter = 0
 
@@ -1094,7 +1094,7 @@ def compile_smart(
 
         if not(line_controle == "" or line_controle.endswith(";") or line_controle.endswith("}")):
             i += 1
-            compiller_data_run.warning_endline = (True, i, module_name)
+            compiler_data_run.warning_endline = (True, i, module_name)
 
             logging.warning(f"Syntax warning: at line {i}, can't identify end. Maybe you have forget ';'?")
             break
@@ -1145,7 +1145,7 @@ def compile_smart(
                 smart_error("On function {}, value was return before the end of function.".format(function_mode["smart_func"].name))
 
         if not line.startswith("compiletime"):
-            for define, value in compiller_data_run.define.items():
+            for define, value in compiler_data_run.define.items():
                 line = line.replace(define, value)
 
         line_debug = compile_command.get_line_debug(line)   # if the debug mode is enabled, print the line before running.
@@ -1252,11 +1252,11 @@ def compile_smart(
 
                 make_variable(smart_obj.SmartStr(var_name, adress_var), add_adress_advenced_value=False)
 
-                for i in range(compiller_data_run.advenced_value_len - 1):
-                    compiller_data_run.not_used_ram += 1
-                    make_variable(smart_obj.ReservedAdress(adress_var), name=f"NotUsedRAM{compiller_data_run.not_used_ram}")
+                for i in range(compiler_data_run.advenced_value_len - 1):
+                    compiler_data_run.not_used_ram += 1
+                    make_variable(smart_obj.ReservedAdress(adress_var), name=f"NotUsedRAM{compiler_data_run.not_used_ram}")
 
-                compiller_data_run.not_used_ram += 1
+                compiler_data_run.not_used_ram += 1
 
 
             if not index_mode:  # set a str value on variable
@@ -1282,7 +1282,7 @@ def compile_smart(
                         address_counter += 1
 
                         # -------- control index for runtime error
-                        test_index = f"{Hex.CMP()} {compiller_data_run.hex_advenced_value_len} "    # CMP #0x15
+                        test_index = f"{Hex.CMP()} {compiler_data_run.hex_advenced_value_len} "    # CMP #0x15
                         address_counter += 2
 
                         test_index += f"{Hex.BCC()} !smart:len_error_index "     # branch if index > advenced value len
@@ -1318,11 +1318,11 @@ def compile_smart(
 
             jump_line = bloc_line - line_counter - 1
 
-            compiller_data_run.not_used_call_else += 1
-            make_variable(smart_obj.ReservedAdress(adress_var), name=f"NotUsedRAMCallElse{compiller_data_run.not_used_call_else}")
+            compiler_data_run.not_used_call_else += 1
+            make_variable(smart_obj.ReservedAdress(adress_var), name=f"NotUsedRAMCallElse{compiler_data_run.not_used_call_else}")
 
 
-            call_else_adress = address_for_RAM(get_variable(f"NotUsedRAMCallElse{compiller_data_run.not_used_call_else}", special_name=True).adress) + " "
+            call_else_adress = address_for_RAM(get_variable(f"NotUsedRAMCallElse{compiler_data_run.not_used_call_else}", special_name=True).adress) + " "
 
             adress_var += 1
 
@@ -1532,8 +1532,8 @@ def compile_smart(
             )
 
             # on the main ptr, set a first address
-            code_compile += f"{Hex.LDA()} !smart_adress_main_thread_1 {Hex.STA(Mode.ABS)} {compiller_data_run.SYS_ADRESS['main_thread_ptr_1']} "  # first byte
-            code_compile += f"{Hex.LDA()} !smart_adress_main_thread_2 {Hex.STA(Mode.ABS)} {compiller_data_run.SYS_ADRESS['main_thread_ptr_2']} "  # second byte
+            code_compile += f"{Hex.LDA()} !smart_adress_main_thread_1 {Hex.STA(Mode.ABS)} {compiler_data_run.SYS_ADRESS['main_thread_ptr_1']} "  # first byte
+            code_compile += f"{Hex.LDA()} !smart_adress_main_thread_2 {Hex.STA(Mode.ABS)} {compiler_data_run.SYS_ADRESS['main_thread_ptr_2']} "  # second byte
             address_counter += 10
 
             new_adress = code_thread.count(" ") + code_thread.count("!smart_call_func|") * 3 + code_thread.count("!smart_tmp:goto|") * 3 - code_thread.count("!smart_tmp:goto|")
@@ -1643,7 +1643,7 @@ def compile_smart(
                 except KeyError:
                     smart_error(f"Variable {count[1:]} was not found on for loop.")
 
-                start_loop_for = get_start_end("0", str(compiller_data_run.advenced_value_len), "1", True, adress_iterrator, advenced_value_mode=True)
+                start_loop_for = get_start_end("0", str(compiler_data_run.advenced_value_len), "1", True, adress_iterrator, advenced_value_mode=True)
 
 
                 # set the simple value on the variable
@@ -1748,11 +1748,11 @@ def compile_smart(
                         make_variable(parameter_obj, add_adress_advenced_value=False)
                         parameters_obj.append(parameter_obj)
 
-                        for i in range(compiller_data_run.advenced_value_len - 1):
-                            compiller_data_run.not_used_ram += 1
-                            make_variable(smart_obj.ReservedAdress(adress_var), name=f"NotUsedRAM{compiller_data_run.not_used_ram}")
+                        for i in range(compiler_data_run.advenced_value_len - 1):
+                            compiler_data_run.not_used_ram += 1
+                            make_variable(smart_obj.ReservedAdress(adress_var), name=f"NotUsedRAM{compiler_data_run.not_used_ram}")
 
-                        compiller_data_run.not_used_ram += 1
+                        compiler_data_run.not_used_ram += 1
 
                     else:
                         smart_error(f"Expected a variable name, not '{parameter}'")
@@ -1850,7 +1850,7 @@ def compile_smart(
             for var_name in import_info.variables:
                 smart_var[var_name] = import_info.variables[var_name]
 
-            adress_var = len(import_info.variables) + compiller_data_run.START_ADRESS_VAR
+            adress_var = len(import_info.variables) + compiler_data_run.START_ADRESS_VAR
 
         elif line.lstrip().startswith("compiletime "):  # a compile command
             compile_command.compiletime_command(line, smart_var, thread_mode)
@@ -1897,17 +1897,17 @@ def compile_smart(
 
                 elif not is_a_simple_value(function_arg[0]):    # the value is str
 
-                    string_adress = get_int_adress_from_str(compiller_data_run.SYS_ADRESS["SaveStr"])
+                    string_adress = get_int_adress_from_str(compiler_data_run.SYS_ADRESS["SaveStr"])
 
                     set_ram_str = set_on_ram_str(function_arg[0], string_adress)
 
                     code_compile += set_ram_str
 
-                    for deltal in range(string_adress, string_adress + compiller_data_run.advenced_value_len):
+                    for deltal in range(string_adress, string_adress + compiler_data_run.advenced_value_len):
                         code_compile += f"{Hex.LDA(Mode.ABS)} {address_for_RAM(deltal)} {Hex.JSR()} EF FF "
 
 
-                    address_counter += 6 * compiller_data_run.advenced_value_len
+                    address_counter += 6 * compiler_data_run.advenced_value_len
 
             elif function_name == "quit":
                 if len(function_arg) != 0:
@@ -2010,21 +2010,21 @@ def compile_smart(
             if thread_mode[2]:
                 # save the address of next operation
                 next_operation_adress_1, next_operation_adress_2 = address_for_RAM(CODE_ADRESSE + address_counter + 13).split(" ")
-                code_compile += f"{Hex.LDA()} {next_operation_adress_1} {Hex.STA(Mode.ABS)} {compiller_data_run.SYS_ADRESS['main_thread_ptr_1' if thread_mode[1] == 'main' else 'second_thread_ptr_1']} " # first byte of address
-                code_compile += f"{Hex.LDA()} {next_operation_adress_2} {Hex.STA(Mode.ABS)} {compiller_data_run.SYS_ADRESS['main_thread_ptr_2' if thread_mode[1] == 'main' else 'second_thread_ptr_2']} " # second byte of address
+                code_compile += f"{Hex.LDA()} {next_operation_adress_1} {Hex.STA(Mode.ABS)} {compiler_data_run.SYS_ADRESS['main_thread_ptr_1' if thread_mode[1] == 'main' else 'second_thread_ptr_1']} " # first byte of address
+                code_compile += f"{Hex.LDA()} {next_operation_adress_2} {Hex.STA(Mode.ABS)} {compiler_data_run.SYS_ADRESS['main_thread_ptr_2' if thread_mode[1] == 'main' else 'second_thread_ptr_2']} " # second byte of address
 
                 address_counter += 10
 
                 # go to the other thread
-                code_compile += f"{Hex.JMP(Mode.IND)} {compiller_data_run.SYS_ADRESS['main_thread_ptr_1' if not thread_mode[1] == 'main' else 'second_thread_ptr_1']} "
+                code_compile += f"{Hex.JMP(Mode.IND)} {compiler_data_run.SYS_ADRESS['main_thread_ptr_1' if not thread_mode[1] == 'main' else 'second_thread_ptr_1']} "
                 address_counter += 3
 
             else:
                 thread_mode[2] = True
 
-        if not(compiller_data_run.double_space_error) and not verryfing_adress_conter_no_print(address_counter, code_compile):
+        if not(compiler_data_run.double_space_error) and not verryfing_adress_conter_no_print(address_counter, code_compile):
 
-            compiller_data_run.double_space_error = True
+            compiler_data_run.double_space_error = True
 
             if verryfing_adress_conter_no_print(address_counter, code_compile) is None:
                 logging.error(f"{color_tool.Colors.RED}Error: double space on code_compile.\n\tYou can report to `{GIT_HUB_LINK}`.{color_tool.Colors.RESET}")
@@ -2046,9 +2046,9 @@ def compile_smart(
 
         # progress bar
         if first_call:
-            compiller_data_run.progresse_bar_advencement = int(line_counter / len(code) * PROGRESS_BAR_LEN)
+            compiler_data_run.progresse_bar_advencement = int(line_counter / len(code) * PROGRESS_BAR_LEN)
 
-        print(f"[{PROGRESS_BAR_CHAR['completed'] * compiller_data_run.progresse_bar_advencement}{PROGRESS_BAR_CHAR['not_completed'] * (PROGRESS_BAR_LEN - compiller_data_run.progresse_bar_advencement)}]", end="\r")
+        print(f"[{PROGRESS_BAR_CHAR['completed'] * compiler_data_run.progresse_bar_advencement}{PROGRESS_BAR_CHAR['not_completed'] * (PROGRESS_BAR_LEN - compiler_data_run.progresse_bar_advencement)}]", end="\r")
 
     # ------------------------------- End compile loop ----------------------------------------------
 
@@ -2116,7 +2116,7 @@ def compile_smart(
             if not f.called_function:
                 logging.warning(f"Function '{name}' was never called.")
 
-    if compiller_data_run.need_input and not function_mode["function_mode"] and not module_mode:
+    if compiler_data_run.need_input and not function_mode["function_mode"] and not module_mode:
         input_adress = address_counter + CODE_ADRESSE
 
         code_compile += SmartBuiltIn.input_code
@@ -2138,7 +2138,7 @@ def compile_smart(
 
             code_compile = code_compile.replace(goto, f"{adress[2:]} {adress[:2]} ")
 
-    if compiller_data_run.need_error and not(function_mode["function_mode"]) and not(function_mode["if_mode"]) and not module_mode:
+    if compiler_data_run.need_error and not(function_mode["function_mode"]) and not(function_mode["if_mode"]) and not module_mode:
 
         code_compile = code_compile.replace("!  smart_runtime_error", address_for_RAM(code_compile.count(" ") + CODE_ADRESSE - 1) + " ") # use count instead of address_counter to avoid errors
         code_compile += f"{Hex.JSR()} EF FF {Hex.BRK()} "
@@ -2227,7 +2227,7 @@ def compile_smart(
 
             print(
                 "", # set a empty line
-                memory_page.format("0x000", Colors.BG_MAGENTA, " " * (compiller_data_run.max_sys_address // ZOOM_GRAPHIC), Colors.BG_GREEN, " " * ((256 - compiller_data_run.max_sys_address) // ZOOM_GRAPHIC), Colors.RESET),
+                memory_page.format("0x000", Colors.BG_MAGENTA, " " * (compiler_data_run.max_sys_address // ZOOM_GRAPHIC), Colors.BG_GREEN, " " * ((256 - compiler_data_run.max_sys_address) // ZOOM_GRAPHIC), Colors.RESET),
                 memory_page.format("0x100", Colors.BG_RED, " " * (256 // ZOOM_GRAPHIC), "", "", Colors.RESET),
                 memory_page.format("0x200", Colors.BG_GREEN, " " * (256 // ZOOM_GRAPHIC), "", "", Colors.RESET), # this page is not used
                 memory_page.format("0x300", Colors.BG_YELLOW, " " * (LEN_PAGE_VAR), Colors.BG_GREEN, " " * ((256//10) - LEN_PAGE_VAR), Colors.RESET),

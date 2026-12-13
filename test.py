@@ -35,7 +35,7 @@ config_log()
 
 import smart_emulator
 from smart_compiller import compile_smart
-from compiller_tool import compiller_data_run
+from compiller_tool import compiler_data_run
 from compiller_tool.color_tool import Colors
 from compiller_tool.smart_exception import SmartError
 
@@ -119,13 +119,13 @@ class Test:
         """This function is for running the test."""
         global all_ok, error_counter
 
-        compiller_data_run.reset_data()
+        compiler_data_run.reset_data()
 
         if self.optimize_mode:
-            compiller_data_run.optimize_mode = True
+            compiler_data_run.optimize_mode = True
 
         if self.advanced_value_len is not None:
-            compiller_data_run.set_advenced_value_len(self.advanced_value_len)
+            compiler_data_run.set_advenced_value_len(self.advanced_value_len)
 
         with open("test/test.sma", "w", encoding="utf-8") as f:
             f.write(self.code)
@@ -2727,8 +2727,8 @@ OK2"""
             output="STRINGS"
         ),
         Test(
-            f"{compiller_data_run.MAX_VARIABLE_CREATED - 1} variable created",
-            code="".join([f".var_{i} = 0;" for i in range(compiller_data_run.MAX_VARIABLE_CREATED - 1)]),
+            f"{compiler_data_run.MAX_VARIABLE_CREATED - 1} variable created",
+            code="".join([f".var_{i} = 0;" for i in range(compiler_data_run.MAX_VARIABLE_CREATED - 1)]),
             output=""
         ),
         # --- error ---
@@ -2741,12 +2741,12 @@ OK2"""
         ),
         Test(
             "Error max variable created",
-            code="".join([f".var_{i} = 0;" for i in range(compiller_data_run.MAX_VARIABLE_CREATED + 1)]),
+            code="".join([f".var_{i} = 0;" for i in range(compiler_data_run.MAX_VARIABLE_CREATED + 1)]),
             sucess=False
         ),
         Test(
             "Error max variable created with advanced variable",
-            code="".join([f"~str_{i} = \"\";" for i in range(compiller_data_run.MAX_VARIABLE_CREATED // 21)]) + "".join(f".var_{i} = 0;" for i in range(compiller_data_run.MAX_VARIABLE_CREATED % 21 + 1)),
+            code="".join([f"~str_{i} = \"\";" for i in range(compiler_data_run.MAX_VARIABLE_CREATED // 21)]) + "".join(f".var_{i} = 0;" for i in range(compiler_data_run.MAX_VARIABLE_CREATED % 21 + 1)),
             sucess=False
         )
     )

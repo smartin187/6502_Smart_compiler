@@ -10,7 +10,7 @@ This module has the Smart object classes:
 
 from compiller_tool.string_tool import in_code
 from compiller_tool.smart_exception import SmartError
-from compiller_tool import compiller_data_run
+from compiller_tool import compiler_data_run
 
 
 class SmartObj:
@@ -62,7 +62,7 @@ class AdvancedObj(SmartObj):
         super().__init__(name)
 
         self.ram_adress = adress
-        self.size = compiller_data_run.advenced_value_len if size is None else size
+        self.size = compiler_data_run.advenced_value_len if size is None else size
         self.ptr_function = ptr_function
 
 class SmartStr(AdvancedObj):
@@ -88,14 +88,14 @@ class SmartStr(AdvancedObj):
         except ValueError:
             return False, value
 
-        if index >= compiller_data_run.advenced_value_len:
-            raise SmartError(f"Index out of range for '{line.split('=')[0]}', max index is {compiller_data_run.advenced_value_len - 1}.", set_error=not test_mode)
+        if index >= compiler_data_run.advenced_value_len:
+            raise SmartError(f"Index out of range for '{line.split('=')[0]}', max index is {compiler_data_run.advenced_value_len - 1}.", set_error=not test_mode)
 
-        elif index < -compiller_data_run.advenced_value_len:
-            raise SmartError(f"Index out of range for '{line.split('=')[0]}', min index is {-compiller_data_run.advenced_value_len}.", set_error=not test_mode)
+        elif index < -compiler_data_run.advenced_value_len:
+            raise SmartError(f"Index out of range for '{line.split('=')[0]}', min index is {-compiler_data_run.advenced_value_len}.", set_error=not test_mode)
 
         if index < 0:
-            index = compiller_data_run.advenced_value_len + index
+            index = compiler_data_run.advenced_value_len + index
 
         return True, index
 

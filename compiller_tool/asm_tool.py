@@ -8,7 +8,7 @@ On the compiler, it is used for warnings.
 """
 
 from compiller_tool import color_tool
-from compiller_tool.compiller_data_run import SMART_PLACEHOLDER
+from compiller_tool.compiler_data_run import SMART_PLACEHOLDER
 
 def get_adress(code_compile:str) -> int:
     """Return the address offset from the start of the programme, from a hex code."""

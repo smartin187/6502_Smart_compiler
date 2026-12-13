@@ -22,7 +22,7 @@ Copyright (c) 2026 smartin187 Apache License, Version 2.0. See LICENSE.md file.
 import sys
 import traceback
 from smart_compiller import SmartError, CompileError, compile_smart, configure_log
-from compiller_tool import compiller_data_run
+from compiller_tool import compiler_data_run
 import logging
 
 from compiller_tool import smart_info
@@ -45,7 +45,7 @@ if "--verbose" in sys.argv:
 
 if "--optimize" in sys.argv:    # the optimize mode find expression who can be computed at compiletime
     sys.argv.remove("--optimize")
-    compiller_data_run.optimize_mode = True
+    compiler_data_run.optimize_mode = True
     logging.info("Run compiler with the optimize mode.")
 
 if "--show-licence" in sys.argv:
@@ -83,7 +83,7 @@ for arg in sys.argv:
 
         logging.info(f"Set the advenced value lenght to {advenced_len}.")
 
-        compiller_data_run.set_advenced_value_len(advenced_len)
+        compiler_data_run.set_advenced_value_len(advenced_len)
 
         sys.argv.remove(arg)
         break
