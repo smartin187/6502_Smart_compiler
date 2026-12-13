@@ -62,7 +62,7 @@ class AdvancedObj(SmartObj):
         super().__init__(name)
 
         self.ram_adress = adress
-        self.size = compiler_data_run.advenced_value_len if size is None else size
+        self.size = compiler_data_run.advanced_value_len if size is None else size
         self.ptr_function = ptr_function
 
 class SmartStr(AdvancedObj):
@@ -88,14 +88,14 @@ class SmartStr(AdvancedObj):
         except ValueError:
             return False, value
 
-        if index >= compiler_data_run.advenced_value_len:
-            raise SmartError(f"Index out of range for '{line.split('=')[0]}', max index is {compiler_data_run.advenced_value_len - 1}.", set_error=not test_mode)
+        if index >= compiler_data_run.advanced_value_len:
+            raise SmartError(f"Index out of range for '{line.split('=')[0]}', max index is {compiler_data_run.advanced_value_len - 1}.", set_error=not test_mode)
 
-        elif index < -compiler_data_run.advenced_value_len:
-            raise SmartError(f"Index out of range for '{line.split('=')[0]}', min index is {-compiler_data_run.advenced_value_len}.", set_error=not test_mode)
+        elif index < -compiler_data_run.advanced_value_len:
+            raise SmartError(f"Index out of range for '{line.split('=')[0]}', min index is {-compiler_data_run.advanced_value_len}.", set_error=not test_mode)
 
         if index < 0:
-            index = compiler_data_run.advenced_value_len + index
+            index = compiler_data_run.advanced_value_len + index
 
         return True, index
 

@@ -125,7 +125,7 @@ class Test:
             compiler_data_run.optimize_mode = True
 
         if self.advanced_value_len is not None:
-            compiler_data_run.set_advenced_value_len(self.advanced_value_len)
+            compiler_data_run.set_advanced_value_len(self.advanced_value_len)
 
         with open("test/test.sma", "w", encoding="utf-8") as f:
             f.write(self.code)
@@ -868,7 +868,7 @@ try:
         )
     )
 
-    ADVENCED_VALUE_TEST = (
+    ADVANCED_VALUE_TEST = (
         Test(
             "Simple str",
             code="""
@@ -2904,7 +2904,7 @@ OK2"""
             sucess=False
         )
     )
-    ADVENCED_LENGTH_TEST = (
+    ADVANCED_LENGTH_TEST = (
         # --- compiletime min or max test ---
         Test(
             "Compiletime min max length 1",
@@ -3432,7 +3432,7 @@ OK2"""
         *BOOLEAN_TEST,
         *TEST_INT_HEX,
         *TEST_CHAR,
-        *ADVENCED_VALUE_TEST,
+        *ADVANCED_VALUE_TEST,
         *REGISTER_TESTS,
         *GOTO_TEST,
         *IF_TEST,
@@ -3454,7 +3454,7 @@ OK2"""
         *PTR_FUNCTION,
         *TEST_OPERATION_ON_INDEX,
         *OPTIMIZE_TEST,
-        *ADVENCED_LENGTH_TEST
+        *ADVANCED_LENGTH_TEST
     )
 
     try:

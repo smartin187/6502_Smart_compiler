@@ -47,12 +47,12 @@ import "memory/advenced_memory.sma";
 
 ~value = "";
 
-read_advenced: 0x00, 0x00, ~value; // read (the lenght of advanced value) bytes from 0x0000
+read_advanced: 0x00, 0x00, ~value; // read (the lenght of advanced value) bytes from 0x0000
 
 print: ~value;
 ```
 
 ```Smart
 import "memory/advenced_memory.sma";
-write_advenced: 0x80, 0x00, "HELLO WORLD!";
+write_advanced: 0x80, 0x00, "HELLO WORLD!";
 ```

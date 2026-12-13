@@ -275,10 +275,10 @@ print: .b; // A
 For example, you can't do:
 ```Smart
 .simple_value = 1;
-compiletime realloc .simple_value to ~advenced_value; // ERROR
+compiletime realloc .simple_value to ~advanced_value; // ERROR
 
-~advenced_value = "HELLO";
-compiletime realloc ~advenced_value to .simple_value; // ERROR
+~advanced_value = "HELLO";
+compiletime realloc ~advanced_value to .simple_value; // ERROR
 ```
 
 ##### `compiletime log`
@@ -769,7 +769,7 @@ asm_entry: "A9 41 20 EF FF 4C @adress+2|"; // make a infinite loop with print 'A
 
 _Address of variable:_
 
-You can get the address of a variable with `@var_adress`. The sequence is `@var_adress:.var|` or `@var_adress:~advenced_var|`.
+You can get the address of a variable with `@var_adress`. The sequence is `@var_adress:.var|` or `@var_adress:~advanced_var|`.
 
 ```Smart
 .a = 'A';

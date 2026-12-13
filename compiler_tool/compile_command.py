@@ -151,10 +151,10 @@ def compiletime_command(line:str, smart_var:dict, thread_mode:list[bool, str, bo
             except:
                 raise SmartError(f"Invalid syntax after 'advanced max': expected a value, not '{advanced_line}'.")
 
-            if value_max < compiler_data_run.advenced_value_len:
-                raise SmartError(f"compiletime advanced max {value_max}: the advanced value can't be more long than {value_max} bytes: current length of advanced value is {compiler_data_run.advenced_value_len} bytes.")
+            if value_max < compiler_data_run.advanced_value_len:
+                raise SmartError(f"compiletime advanced max {value_max}: the advanced value can't be more long than {value_max} bytes: current length of advanced value is {compiler_data_run.advanced_value_len} bytes.")
 
-            logging.info(f"The advanced value length is good. The maximum is {value_max} bytes, the current length is {compiler_data_run.advenced_value_len} bytes.")
+            logging.info(f"The advanced value length is good. The maximum is {value_max} bytes, the current length is {compiler_data_run.advanced_value_len} bytes.")
 
         elif advanced_line.startswith("min "):
             try:
@@ -162,10 +162,10 @@ def compiletime_command(line:str, smart_var:dict, thread_mode:list[bool, str, bo
             except:
                 raise SmartError(f"Invalid syntax after 'advanced min': expected a value, not '{advanced_line}'.")
 
-            if value_min > compiler_data_run.advenced_value_len:
-                raise SmartError(f"compiletime advanced min {value_min}: the advanced value can't be less long than {value_min} bytes: current length of advanced value is {compiler_data_run.advenced_value_len} bytes.")
+            if value_min > compiler_data_run.advanced_value_len:
+                raise SmartError(f"compiletime advanced min {value_min}: the advanced value can't be less long than {value_min} bytes: current length of advanced value is {compiler_data_run.advanced_value_len} bytes.")
 
-            logging.info(f"The advanced value length is good. The minimum is {value_min} bytes, the current length is {compiler_data_run.advenced_value_len} bytes.")
+            logging.info(f"The advanced value length is good. The minimum is {value_min} bytes, the current length is {compiler_data_run.advanced_value_len} bytes.")
 
         else:
             raise SmartError(f"Invalid syntaxe after 'advanced': expected 'max' or 'min', not '{line}'.")

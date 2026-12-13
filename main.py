@@ -72,18 +72,18 @@ for arg in sys.argv:
 for arg in sys.argv:
     if arg.startswith("--advanced-len="):
         try:
-            advenced_len = int(arg.split("=")[1])
+            advanced_len = int(arg.split("=")[1])
         except:
             logging.critical("Error: advanced length must be an integer")
             sys.exit(1)
 
-        if advenced_len > 255 or advenced_len < 1:
+        if advanced_len > 255 or advanced_len < 1:
             logging.critical("Error: advanced length can't be over 255 or under 1.")
             sys.exit(1)
 
-        logging.info(f"Set the advanced value lenght to {advenced_len}.")
+        logging.info(f"Set the advanced value lenght to {advanced_len}.")
 
-        compiler_data_run.set_advenced_value_len(advenced_len)
+        compiler_data_run.set_advanced_value_len(advanced_len)
 
         sys.argv.remove(arg)
         break
