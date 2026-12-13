@@ -34,7 +34,7 @@ def config_log() -> None:
 config_log()
 
 import smart_emulator
-from smart_compiller import compile_smart
+from smart_compiler import compile_smart
 from compiller_tool import compiler_data_run
 from compiller_tool.color_tool import Colors
 from compiller_tool.smart_exception import SmartError

@@ -42,7 +42,7 @@ def control_lib() -> None:
 
 
 def config_import(_compile_smarty) -> None:
-    """Get the dependency from smart_compiller.py"""
+    """Get the dependency from smart_compiler.py"""
     global compile_smarty
     compile_smarty = _compile_smarty
 
