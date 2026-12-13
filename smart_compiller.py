@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 """
-The compiller for smart.
+The compiler for smart.
 
 Function: compile_smart to start compiling a smart code.
 
@@ -34,13 +34,13 @@ from compiller_tool.asm_tool import verryfing_adress_conter_no_print, get_adress
 
 def configure_log(level:int=logging.WARNING, force:bool=False) -> None:
     logging.basicConfig(
-        format="SmartCompiller %(levelname)s: %(message)s",
+        format="SmartCompiler %(levelname)s: %(message)s",
         level=level,
         force=force
     )
 
     for handler in logging.root.handlers:
-        handler.setFormatter(ColoredFormatter('SmartCompiller %(levelname)s: %(message)s'))
+        handler.setFormatter(ColoredFormatter('SmartCompiler %(levelname)s: %(message)s'))
         handler.terminator = ""
 
 configure_log()
@@ -67,12 +67,12 @@ def compile_smart(
         first_call:bool=False,
         try_mode:bool=False,
         thread_mode:list[bool, str, bool, bool]=[False, "", False, False],
-        call_test_mode:bool=False  # if true, do not print the graphic at the end of compillation
+        call_test_mode:bool=False  # if true, do not print the graphic at the end of compilation
     ) -> str:
     """Start compiling from a file."""
     global line_of_instruction, code_line
     if first_call:
-        logging.info("Starting compiller...")
+        logging.info("Starting compiler...")
 
     module_mode = module_name != "*"
     class SmartBuiltIn:

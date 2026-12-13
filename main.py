@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 """
-Main module of Smart compiller.
+Main module of Smart compiler.
 
 Copyright (c) 2026 smartin187 Apache License, Version 2.0. See LICENSE.md file.
 """
@@ -41,12 +41,12 @@ elif "--show-lib-path" in sys.argv:
 if "--verbose" in sys.argv:
     sys.argv.remove("--verbose")
     configure_log(level=logging.INFO, force=True)
-    logging.info("Run compiller with the verbose mode.")
+    logging.info("Run compiler with the verbose mode.")
 
 if "--optimize" in sys.argv:    # the optimize mode find expression who can be computed at compiletime
     sys.argv.remove("--optimize")
     compiller_data_run.optimize_mode = True
-    logging.info("Run compiller with the optimize mode.")
+    logging.info("Run compiler with the optimize mode.")
 
 if "--show-licence" in sys.argv:
     print(smart_info.LICENCE["licence"], smart_info.LICENCE["text"], sep="\n")

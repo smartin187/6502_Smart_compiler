@@ -18,14 +18,14 @@ def config_log() -> None:
         sys.argv.remove("--compile-debug")
 
         logging.basicConfig(
-            format="SmartCompiller %(levelname)s: %(message)s",
+            format="SmartCompiler %(levelname)s: %(message)s",
             level=logging.INFO,
             stream=sys.stdout,  # for redirecting the output
             force=True
         )
     else:
         logging.basicConfig(
-            format="SmartCompiller %(levelname)s: %(message)s",
+            format="SmartCompiler %(levelname)s: %(message)s",
             level=logging.WARNING,
             stream=sys.stdout,
             force=True
@@ -138,7 +138,7 @@ class Test:
 
         if self.no_log:
             logging.basicConfig(
-                format="SmartCompiller %(levelname)s: %(message)s",
+                format="SmartCompiler %(levelname)s: %(message)s",
                 level=logging.CRITICAL,
                 stream=sys.stdout,
                 force=True

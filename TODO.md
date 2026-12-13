@@ -38,7 +38,7 @@ If the task is a bug you can also add an issue on GitHub.
 - For some library using `asm_entry`, use the assembly lib.
 - For assemnbly lib (simple operation), set a module for get only the OP code on define and not the asm_entry function.
 - Add new runtime error: for recursion error max. Use `Treansfert stack ptr to X` and `Compare X` for check if the stack will be overflowed. Set the runtime error `ER`.
-- Add the documentation for flag on emulator and compiller. Use `--help`
+- Add the documentation for flag on emulator and compiler. Use `--help`
 - Add new flag:
     - Add a flag for change the lenght of advenced value (actually 21): `--advenced-len=...`
     - Add new optimize for the flag `--optimize`:

@@ -300,20 +300,20 @@ compiletime log "Library was successfully compiled!";
 
 On the output of compiler, you will have:
 ```log
-SmartCompiller INFO: [Compiletime info]: Library was successfully compiled!
+SmartCompiler INFO: [Compiletime info]: Library was successfully compiled!
 ```
 
 ##### `compiletime checkversion`
 
-This command check if the version of compiller is good for compile the code:
+This command check if the version of compiler is good for compile the code:
 
 ```Smart
 compiletime checkversion 0.0.0;
 ```
 
-If the version of compiller is smaller than the version test, the compiller show a error message and the user can choose to continue or not the compilation (`y/n` question).
+If the version of compiler is smaller than the version test, the compiler show a error message and the user can choose to continue or not the compilation (`y/n` question).
 
-If the version is compatible, the compiller show a log info message for confirm the version is compatible.
+If the version is compatible, the compiler show a log info message for confirm the version is compatible.
 
 > It can be helpful on library: you can control if the minimum version for your library is good for compile the code.
 
@@ -882,7 +882,7 @@ import "module_name.sma";
 ```
 
 The file "module_name.sma" is searched in 3 paths:
-- The relative path were the compiller is run (the current path)
+- The relative path were the compiler is run (the current path)
 - The path of global library: on Linux: `/usr/lib/Smart-SmartyKit/global_lib/`, on Windows: `C:\users\you\AppData\Local\Smart-SmartyKit\lib\global_lib\`
 - The path of Smart library: on Linux: `/usr/lib/Smart-SmartyKit/smart_lib/`, on Windows: `C:\users\you\AppData\Local\Smart-SmartyKit\lib\smart_lib\`
 
@@ -1105,9 +1105,9 @@ If your program is long, you can also use the [Smart interpreter](#interpret-sma
 
 ### The flags
 
-On the command line, you have option for compillation (and also option for the emulator).
+On the command line, you have option for compilation (and also option for the emulator).
 
-#### The flags of compiller
+#### The flags of compiler
 
 ```bash
 smart_compiler your_programme.sma      # If you download the packaged version
@@ -1116,7 +1116,7 @@ python3 main.py your_programme.sma     # If you use the source code
     --regroup=number       # Regroup bytes in the output file (for hex file) Set -1 for no regroup.
     --show-lib-path        # Show the library path
     --version              # Get version of Smart
-    --help                 # Get help of Smart Compiller
+    --help                 # Get help of Smart Compiler
     --show-licence         # Get the licence of Smart
     --optimize             # Optimize the binary (find expression who can be computed at compiletime)
     --advenced-len=number  # Change the length of advanced value (default is 21)

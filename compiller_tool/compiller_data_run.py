@@ -82,7 +82,7 @@ _NOT_USED_FOR = 0
 
 _NEED_INPUT = False
 
-_PROGRESS_BAR_ADVENCEMENT = 0 # for the log of compiller, the progress bar
+_PROGRESS_BAR_ADVENCEMENT = 0 # for the log of compiler, the progress bar
 
 _DEFINE = {}
 

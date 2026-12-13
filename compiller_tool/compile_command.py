@@ -112,7 +112,7 @@ def compiletime_command(line:str, smart_var:dict, thread_mode:list[bool, str, bo
         smart_var[base_name_new] = var_object
         del smart_var[base_name_old]
 
-    elif line.startswith("log "):  # set a log on the compiller log
+    elif line.startswith("log "):  # set a log on the compiler log
         log_str = line[len("log "):].strip()
 
         logging.info(f"{Colors.BOLD}[Compiletime info]{Colors.RESET}: {get_str(log_str)}")
@@ -138,7 +138,7 @@ def compiletime_command(line:str, smart_var:dict, thread_mode:list[bool, str, bo
             if input("Continue ? (y/N): ").replace(" ", "").lower() != "y":
                 raise SmartError(f"Compilation stopped due to version check.")
 
-            logging.warning("Compilation continue, but the version of compiller is not compatible with required version. Please update Smart.")
+            logging.warning("Compilation continue, but the version of compiler is not compatible with required version. Please update Smart.")
 
         else:
             logging.info(f"Compiletime checkversion ok: the current version of Smart ({SMART_VERSION}) is compatible with the required version ({major}.{minor}.{patch}).")

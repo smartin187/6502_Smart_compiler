@@ -50,7 +50,7 @@ SMART_HELP = {
 \t{Colors.MAGENTA}--regroup=number{Colors.RESET}\tRegroup bytes in the output file (for hex file)\t{Colors.YELLOW}Set -1 for no regroup.{Colors.RESET}
 \t{Colors.MAGENTA}--show-lib-path{Colors.RESET}\t\tShow the library path
 \t{Colors.MAGENTA}--version{Colors.RESET}\t\tGet version of Smart
-\t{Colors.MAGENTA}--help{Colors.RESET}\t\t\tGet help of Smart Compiller
+\t{Colors.MAGENTA}--help{Colors.RESET}\t\t\tGet help of Smart Compiler
 \t{Colors.MAGENTA}--show-licence{Colors.RESET}\t\tGet the licence of Smart
 \t{Colors.MAGENTA}--optimize{Colors.RESET}\t\tOptimize the binary (find expression who can be computed at compiletime)
 \t{Colors.MAGENTA}--advenced-len=number{Colors.RESET}\tChange the length of advanced value (default is 21)
@@ -79,7 +79,7 @@ You can run and debug your programme with emulator.
 
 {Colors.BG_CYAN}GitHub:{Colors.RESET} {GIT_HUB_LINK}
 
-See also the Smart Compiller: {Colors.MAGENTA}{COMPILE_EXE} --help{Colors.RESET}
+See also the Smart Compiler: {Colors.MAGENTA}{COMPILE_EXE} --help{Colors.RESET}
 
     """
 }
