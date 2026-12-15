@@ -4,6 +4,7 @@
 This module have the class Updater for check if an update is avalable.
 """
 import tkinter as tk
+from tkinter import messagebox
 import webbrowser
 
 class AutoUpdateError(Exception):
@@ -105,5 +106,13 @@ Please visit the GitHub release page for download the latest version.
 
         window_update.grab_set()
         window_update.wait_window()
+
+    def show_not_update(self, graphical: bool = False) -> None:
+        """Show to the user to no updates are avalable. If graphical is False, show in console, else show in a graphical window (tkinter messagebox)."""
+
+        if graphical is None:
+            print("No updates are avalable...")
+        else:
+            messagebox.showinfo("No updates avalable", "No updates are avalable...")
 
 
