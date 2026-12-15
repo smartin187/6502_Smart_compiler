@@ -14,6 +14,12 @@ class Updater:
     """Class for test if update are avalable."""
 
     def __init__(self, version:str):
+        if version.startswith("v."):
+            version = version[2:]
+
+        elif version.startswith("v"):
+            version = version[1:]
+
         self.version = version.split(".")
         self.latest_version = None
 
