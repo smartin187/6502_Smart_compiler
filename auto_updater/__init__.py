@@ -65,6 +65,19 @@ class Updater:
         except requests.exceptions.ConnectionError as e:
             raise AutoUpdateError(f"Unable to connect: {str(e)}")
 
+    def show_update_text(self) -> None:
+        """Show a text to inform the user that an update is avalable."""
+        print(f"""An update is avalable!
+
+        Your current version is {'.'.join(self.version)}.
+        The latest version is {'.'.join(self.latest_version)}.
+        Please visit the GitHub release page for download the latest version.
+        """)
+        open_web = input("Open the release page in your web browser? (Y/n): ").lower()
+
+        if open_web == "y" or open_web == "":
+            webbrowser.open("https://github.com/smartin187/6502_Smart_compiler/releases")
+
     def show_update_graphical(self, master:tk.Tk) -> None:
         """Show a graphical window to inform the user that an update is avalable."""
 
