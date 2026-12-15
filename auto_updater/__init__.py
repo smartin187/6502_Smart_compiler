@@ -1,11 +1,20 @@
+# -*- coding: utf-8 -*-
+
+"""
+This module have the class Updater for check if an update is avalable.
+"""
+import tkinter as tk
+import webbrowser
+
 class AutoUpdateError(Exception):
-    pass
+    """Exception for the auto updater."""
 
 class Updater:
     """Class for test if update are avalable."""
 
     def __init__(self, version:str):
         self.version = version.split(".")
+        self.latest_version = None
 
     def check_for_update(self) -> bool:
         """Return True if update are avalable, False else.
@@ -47,11 +56,41 @@ class Updater:
             if max_version == self.version:  # They are not most recent version
                 return False
 
+            self.latest_version = max_version
+
             return True
 
         except ImportError:
             raise AutoUpdateError("Missing dependencie: requests. Please install it: pip install requests")
         except requests.exceptions.ConnectionError as e:
             raise AutoUpdateError(f"Unable to connect: {str(e)}")
+
+    def show_update_graphical(self, master:tk.Tk) -> None:
+        """Show a graphical window to inform the user that an update is avalable."""
+
+        window_update = tk.Toplevel(master)
+        window_update.title("Update avalable")
+
+        text_update = tk.Label(window_update, text=f"""An update is avalable!
+Your current version is {'.'.join(self.version)}.
+The latest version is {'.'.join(self.latest_version)}.
+
+Please visit the GitHub release page for download the latest version.
+""")
+        text_update.pack(padx=10, pady=10)
+
+        button_update = tk.Button(
+            window_update,
+            text="Go to release page",
+            command=lambda: webbrowser.open("https://github.com/smartin187/6502_Smart_compiler/releases"),
+            font="bold"
+        )
+        button_update.pack(padx=10, pady=10)
+
+        button_exit = tk.Button(window_update, text="Close", command=window_update.destroy)
+        button_exit.pack(padx=10, pady=10)
+
+        window_update.grab_set()
+        window_update.wait_window()
 
 
