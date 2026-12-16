@@ -76,9 +76,10 @@ class Updater:
         """Show a text to inform the user that an update is avalable."""
         print(f"""An update is avalable!
 
-        Your current version is {'.'.join(self.version)}.
-        The latest version is {'.'.join(self.latest_version)}.
-        Please visit the GitHub release page for download the latest version.
+\tYour current version is {'.'.join(self.version)}.
+\tThe latest version is {'.'.join(self.latest_version)}.
+\tPlease visit the GitHub release page for download the latest version.
+\t\thttps://github.com/smartin187/6502_Smart_compiler/releases
         """)
         open_web = input("Open the release page in your web browser? (Y/n): ").lower()
 

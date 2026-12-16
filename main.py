@@ -38,6 +38,25 @@ elif "--show-lib-path" in sys.argv:
     show_path_lib()
     sys.exit(0)
 
+if "--show-update" in sys.argv:
+    import auto_updater
+
+    try:
+        update = auto_updater.Updater(smart_info.SMART_VERSION)
+        if update.check_for_update():
+            update.show_update_text()
+            sys.exit(0)
+
+        else:
+            update.show_not_update()
+            sys.exit(1)
+    except auto_updater.AutoUpdateError as e:
+        logging.critical(f"Error during update check: {e}")
+        sys.exit(1)
+    except Exception as e:
+        logging.critical(f"Unexpected error during update check: {e}")
+        sys.exit(1)
+
 if "--verbose" in sys.argv:
     sys.argv.remove("--verbose")
     configure_log(level=logging.INFO, force=True)
