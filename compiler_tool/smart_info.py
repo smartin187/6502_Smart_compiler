@@ -56,6 +56,7 @@ SMART_HELP = {
 \t{Colors.MAGENTA}--advanced-len=number{Colors.RESET}\tChange the length of advanced value (default is 21)
 \t{Colors.MAGENTA}--entry-point=0xhex{Colors.RESET}\tSet the entry point (on hexadecimal) of the programme (default is 0x400)
 \t{Colors.MAGENTA}--verbose{Colors.RESET}\t\tShow all log, else print only WARNING ERROR and CRITICAL log
+\t{Colors.MAGENTA}--show-update{Colors.RESET}\t\tCheck for updates
 
 {Colors.BG_CYAN}GitHub:{Colors.RESET} {GIT_HUB_LINK}
 
