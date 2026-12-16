@@ -49,10 +49,15 @@ if "--show-update" in sys.argv:
 
         else:
             update.show_not_update()
-            sys.exit(1)
+            sys.exit(0)
     except auto_updater.AutoUpdateError as e:
         logging.critical(f"Error during update check: {e}")
         sys.exit(1)
+
+    except KeyboardInterrupt:
+        logging.critical(f"User keyboard interrupt during update check.")
+        sys.exit(1)
+
     except Exception as e:
         logging.critical(f"Unexpected error during update check: {e}")
         sys.exit(1)
