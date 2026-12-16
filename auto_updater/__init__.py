@@ -116,9 +116,8 @@ Please visit the GitHub release page for download the latest version.
     def show_not_update(self, graphical: bool = False) -> None:
         """Show to the user to no updates are avalable. If graphical is False, show in console, else show in a graphical window (tkinter messagebox)."""
 
-        if graphical is None:
-            print("No updates are avalable...")
-        else:
+        if graphical:
             messagebox.showinfo("No updates avalable", "No updates are avalable...")
-
+        else:
+            print("No updates are avalable...")
 
