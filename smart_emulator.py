@@ -227,6 +227,8 @@ if __name__ == "__main__":
             try:
                 update = auto_updater.Updater(smart_info.SMART_VERSION)
 
+                window_start.update()  # for reduce the time of window frozen
+
                 if update.check_for_update():
                     update.show_update_graphical(window_start)
                 else:
