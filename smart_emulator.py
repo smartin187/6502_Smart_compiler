@@ -21,6 +21,8 @@ from compiler_tool import smart_info
 from compiler_tool.color_tool import Colors
 from compiler_tool.compiler_data_run import ALLOW_CHAR
 
+import auto_updater
+
 from smart_compiler import compile_smart, SmartError, CompileError
 
 
@@ -218,6 +220,27 @@ if __name__ == "__main__":
 
         button_about = tk.Button(window_start, text="About Smart emulator", command=about_smart)
         button_about.pack()
+
+        # check updates:
+        def check_updates() -> None:
+            """Check if updates are avalable."""
+            try:
+                update = auto_updater.Updater(smart_info.SMART_VERSION)
+
+                window_start.update()  # for reduce the time of window frozen
+
+                if update.check_for_update():
+                    update.show_update_graphical(window_start)
+                else:
+                    update.show_not_update(graphical=True)
+
+            except auto_updater.AutoUpdateError as e:
+                MessageUser.show_error("Error", "Error during check for updates.", detail=f"Detail: {str(e)}")
+            except Exception as e:
+                MessageUser.show_error("Error", "Unexpected error during check for updates.", detail=f"Detail: {str(e)}\n{traceback.format_exc()}")
+
+        button_updates = tk.Button(window_start, text="Shearch for updates", command=check_updates)
+        button_updates.pack()
 
         window_start.mainloop()
 

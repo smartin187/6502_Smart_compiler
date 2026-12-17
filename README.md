@@ -1122,6 +1122,7 @@ python3 main.py your_programme.sma     # If you use the source code
     --advanced-len=number  # Change the length of advanced value (default is 21)
     --entry-point=0xhex    # Set the entry point (on hexadecimal) of the programme (default is 0x400)
     --verbose              # Show all log, else print only WARNING ERROR and CRITICAL log
+    --show-update          # Check for updates (show the newest version if it is not your current version)
 ```
 
 #### The flags of emulator
