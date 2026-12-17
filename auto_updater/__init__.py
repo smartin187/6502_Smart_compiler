@@ -14,14 +14,20 @@ class Updater:
     """Class for test if update are avalable."""
 
     def __init__(self, version:str):
+        version = self.parse_version(version)
+
+        self.version = version.split(".")
+        self.latest_version = None
+
+    def parse_version(self, version: str) -> str:
+        """Take the version on string and return the version without "v"."""
         if version.startswith("v."):
             version = version[2:]
 
         elif version.startswith("v"):
             version = version[1:]
 
-        self.version = version.split(".")
-        self.latest_version = None
+        return version
 
     def check_for_update(self) -> bool:
         """Return True if update are avalable, False else.
@@ -37,12 +43,9 @@ class Updater:
             version_avalable = []
 
             for tag in response.json():
-                base_version = tag["name"]
-                if base_version.startswith("v."):
-                    base_version = base_version[2:]
-                elif base_version.startswith("v"):
-                    base_version = base_version[1:]
-                else:       # uknow format
+                base_version = self.parse_version(tag["name"])
+
+                if not base_version[0].isdigit():  # uknow format, for exemple beta-1.0.0
                     continue
 
                 version = base_version.split(".")
