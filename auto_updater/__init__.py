@@ -55,9 +55,7 @@ class Updater:
                 if base_version is None:  # uknow format, for exemple beta-1.0.0
                     continue
 
-                version = base_version
-
-                version_avalable.append(version)
+                version_avalable.append(base_version)
 
             max_version = self.version
             for version in version_avalable:
