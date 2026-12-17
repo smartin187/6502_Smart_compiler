@@ -14,20 +14,27 @@ class Updater:
     """Class for test if update are avalable."""
 
     def __init__(self, version:str):
-        version = self.parse_version(version)
-
-        self.version = version.split(".")
+        self.version = self.parse_version(version)
         self.latest_version = None
 
-    def parse_version(self, version: str) -> str:
-        """Take the version on string and return the version without "v"."""
+    def parse_version(self, version: str) -> list[int] | None:
+        """Take the version on string and return a list of int of the version or None if the version is not valid."""
         if version.startswith("v."):
             version = version[2:]
 
         elif version.startswith("v"):
             version = version[1:]
 
-        return version
+        version_list = version.split(".")
+        if len(version_list) != 3:
+            return
+
+        try:
+            version_list = [int(i) for i in version_list]
+        except ValueError:
+            return
+
+        return version_list
 
     def check_for_update(self) -> bool:
         """Return True if update are avalable, False else.
@@ -45,16 +52,10 @@ class Updater:
             for tag in response.json():
                 base_version = self.parse_version(tag["name"])
 
-                if not base_version[0].isdigit():  # uknow format, for exemple beta-1.0.0
+                if base_version is None:  # uknow format, for exemple beta-1.0.0
                     continue
 
-                version = base_version.split(".")
-
-                if len(version) != 3:
-                    continue
-
-                elif not(version[0].isdigit() and version[1].isdigit() and version[2].isdigit()):
-                    continue
+                version = base_version
 
                 version_avalable.append(version)
 
@@ -79,8 +80,8 @@ class Updater:
         """Show a text to inform the user that an update is avalable."""
         print(f"""An update is avalable!
 
-\tYour current version is {'.'.join(self.version)}.
-\tThe latest version is {'.'.join(self.latest_version)}.
+\tYour current version is {'.'.join(map(str, self.version))}.
+\tThe latest version is {'.'.join(map(str, self.latest_version))}.
 \tPlease visit the GitHub release page for download the latest version.
 \t\thttps://github.com/smartin187/6502_Smart_compiler/releases
         """)
@@ -96,8 +97,8 @@ class Updater:
         window_update.title("Update avalable")
 
         text_update = tk.Label(window_update, text=f"""An update is avalable!
-Your current version is {'.'.join(self.version)}.
-The latest version is {'.'.join(self.latest_version)}.
+Your current version is {'.'.join(map(str, self.version))}.
+The latest version is {'.'.join(map(str, self.latest_version))}.
 
 Please visit the GitHub release page for download the latest version.
 """)
