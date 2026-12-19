@@ -1,7 +1,9 @@
 
-// 1 01011110 11000000000000000000000
+// 1     01011110 11000000000000000000000
 // signe exponent mantissa
+
 // 10101111 01100000 00000000 00000000
+// byte 0   byte 1   byte 2   byte 3
 
 compiletime define MANTISSA_LEN to 23;
 compiletime define MANTISSA_MAX to 22; // MANTISSA_LEN - 1
