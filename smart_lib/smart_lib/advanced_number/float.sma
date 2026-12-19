@@ -81,11 +81,12 @@ def get_mantissa: ~float_mantissa, *~result_mantissa {; // mettre le 1 caché ??
 def shift_right_mantissa: ~bool_float_mantissa, .shift_count, *~result_mantissa_shift {;
     .bits_counter = .shift_count;
 
+    ~result_mantissa_shift = []; // reset mantissa
+
     while .bits_counter < 23 {;
         ~result_mantissa_shift[.bits_counter] = ~bool_float_mantissa[.bits_counter - .shift_count];
         .bits_counter++;
     }
-
 }
 
 //def add_mantissa:
