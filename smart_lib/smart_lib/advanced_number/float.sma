@@ -111,11 +111,11 @@ def add_float: ~add_float_1, ~add_float_2, *~add_float_result {;
     if .exponent_1 > .exponent_2 {; // error here
         .exponent = .exponent_1;
         .exponent_diff = .exponent_1 - .exponent_2;
-        shift_right_mantissa: ~mantissa_1, .exponent_diff, ~mantissa_1;
+        shift_right_mantissa: ~mantissa_2, .exponent_diff, ~mantissa_2;
     } else {;
         .exponent = .exponent_2;
         .exponent_diff = .exponent_2 - .exponent_1;
-        shift_right_mantissa: ~mantissa_2, .exponent_diff, ~mantissa_2;
+        shift_right_mantissa: ~mantissa_1, .exponent_diff, ~mantissa_1;
     }
 
     // add the mantissa
