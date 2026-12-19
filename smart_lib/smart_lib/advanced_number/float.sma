@@ -89,7 +89,25 @@ def shift_right_mantissa: ~bool_float_mantissa, .shift_count, *~result_mantissa_
     }
 }
 
-//def add_mantissa:
+def add_mantissa: ~add_mantissa_1, ~add_mantissa_2, *~add_mantissa_result {;
+    // sum the 2 mantissa.
+    // return 1 if need to increment exponent.
+
+    .bits_counter = 0;
+
+    .carry = 0;
+
+    while .bits_counter < 23 {;
+        .current_sum = .carry + ~add_mantissa_1[22 - .bits_counter] + ~add_mantissa_2[22 - .bits_counter];
+        ~add_mantissa_result[22 - .bits_counter] = .current_sum % 2;
+
+        .carry = .current_sum >= 2;
+
+        .bits_counter++;
+    }
+
+    return .carry; // return 1 if need to increment exponent.
+}
 
 
 def add_float: ~add_float_1, ~add_float_2, *~add_float_result {;
@@ -124,8 +142,65 @@ def add_float: ~add_float_1, ~add_float_2, *~add_float_result {;
     // add the mantissa
     // To add later: the sign of float
 
-    // not implemented yet
+    .increment_exponent = add_mantissa: ~mantissa_1, ~mantissa_2, ~add_mantissa_result;
 
+    .exponent = .exponent + .increment_exponent;
+
+    // convert the list of boolean to the float with IEEE 754 32 bits
+
+    ~add_float_result = []; // reset the float result
+
+    // byte 0 (signe and 7/8 exponent)
+
+    .sign = 0; // not implemented yet
+
+    .result_byte_0 = 0;
+    .result_byte_0 = 128 * .sign;  // set the sign in the bit 0
+
+    .exponent_temp = .exponent / 2;   // take only the 7/8 bit of exponent
+    .result_byte_0 = .result_byte_0 + .exponent_temp;
+
+    // byte 1 (the rest of the exponent and the 7/23 bit of mantissa)
+
+    .result_byte_1 = 0;
+
+    .bit_counter = 0;
+    while .bit_counter < 8 {; // mettre 7 au lieu de 8 ???  // set the 7/23 bit of mantissa in the byte 1
+        .result_byte_1 = .result_byte_1 * 2;
+        .result_byte_1 = .result_byte_1 + ~add_mantissa_result[.bit_counter];
+        .bit_counter++;
+    }
+
+    .exponent_temp = .exponent % 2; // take the last bit of exponent
+    .exponent_temp = .exponent_temp * 128; // set the last bit of exponent in the bit 0
+
+    .result_byte_1 = .result_byte_1 + .exponent_temp; // set the last bit of exponent in the bit 0
+
+    // byte 2 (8/23 bit of mantissa)
+    .result_byte_2 = 0;
+
+    .bit_counter = 0;
+    while .bit_counter < 8 {;  // set the 8/23 bit of mantissa in the byte 2
+        .result_byte_2 = .result_byte_2 * 2;
+        .result_byte_2 = .result_byte_2 + ~add_mantissa_result[.bit_counter];
+        .bit_counter++;
+    }
+
+    // byte 3 (15/23 bit of mantissa)
+    .result_byte_3 = 0;
+
+    .bit_counter = 0;
+    while .bit_counter < 8 {;  // set 8/23 bit (the last bit) of mantissa in the byte 3
+        .result_byte_3 = .result_byte_3 * 2;
+        .result_byte_3 = .result_byte_3 + ~add_mantissa_result[.bit_counter];
+        .bit_counter++;
+    }
+
+    // put the result in the float result
+    ~add_float_result[0] = .result_byte_0;
+    ~add_float_result[1] = .result_byte_1;
+    ~add_float_result[2] = .result_byte_2;
+    ~add_float_result[3] = .result_byte_3;
 }
 
 
