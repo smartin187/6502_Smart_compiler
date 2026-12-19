@@ -3,6 +3,9 @@
 // signe exponent mantissa
 // 10101111 01100000 00000000 00000000
 
+compiletime define MANTISSA_LEN to 23;
+compiletime define MANTISSA_MAX to 22; // MANTISSA_LEN - 1
+
 def get_bits_from_simple: .simple_value, *~result_bits {;
     // get an advanced value of boolean with the bits of simple value (for exemple: 0b10101010 -> [true, false, true, false, true, false, true, false])
     .bits_counter = 0;
@@ -83,7 +86,7 @@ def shift_right_mantissa: ~bool_float_mantissa, .shift_count, *~result_mantissa_
 
     ~result_mantissa_shift = []; // reset mantissa
 
-    while .bits_counter < 23 {;
+    while .bits_counter < MANTISSA_LEN {;
         ~result_mantissa_shift[.bits_counter] = ~bool_float_mantissa[.bits_counter - .shift_count];
         .bits_counter++;
     }
@@ -97,9 +100,9 @@ def add_mantissa: ~add_mantissa_1, ~add_mantissa_2, *~add_mantissa_result {;
 
     .carry = 0;
 
-    while .bits_counter < 23 {;
-        .current_sum = .carry + ~add_mantissa_1[22 - .bits_counter] + ~add_mantissa_2[22 - .bits_counter];
-        ~add_mantissa_result[22 - .bits_counter] = .current_sum % 2;
+    while .bits_counter < MANTISSA_LEN {;
+        .current_sum = .carry + ~add_mantissa_1[MANTISSA_MAX - .bits_counter] + ~add_mantissa_2[MANTISSA_MAX - .bits_counter];
+        ~add_mantissa_result[MANTISSA_MAX - .bits_counter] = .current_sum % 2;
 
         .carry = .current_sum >= 2;
 
