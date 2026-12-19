@@ -185,7 +185,7 @@ def add_float: ~add_float_1, ~add_float_2, *~add_float_result {;
     .result_byte_2 = 0;
 
     .bit_counter = 7;
-    while .bit_counter < 14 {;  // set the 8/23 bit of mantissa in the byte 2
+    while .bit_counter < 15 {;  // set the 8/23 bit of mantissa in the byte 2
         .result_byte_2 = .result_byte_2 * 2;
         .result_byte_2 = .result_byte_2 + ~add_mantissa_result[.bit_counter];
         .bit_counter++;
