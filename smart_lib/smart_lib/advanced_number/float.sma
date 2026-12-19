@@ -5,20 +5,22 @@
 // 10101111 01100000 00000000 00000000
 // byte 0   byte 1   byte 2   byte 3
 
+//compiletime debug True;
+
 compiletime define MANTISSA_LEN to 23;
 compiletime define MANTISSA_MAX to 22; // MANTISSA_LEN - 1
 
 def get_bits_from_simple: .simple_value, *~result_bits {;
     // get an advanced value of boolean with the bits of simple value (for exemple: 0b10101010 -> [true, false, true, false, true, false, true, false])
     .bits_counter = 0;
+    ~result_bits = [];
 
-    while .simple_value != 0 {;
+    while .bits_counter < 8 {;
         .bit = .simple_value % 2;
         .simple_value = .simple_value / 2;
-        ~result_bits[.bits_counter] = .bit; //== 1;
+        ~result_bits[.bits_counter] = .bit;
         .bits_counter++;
     }
-
 }
 
 // this byte variable can be used by some function...
