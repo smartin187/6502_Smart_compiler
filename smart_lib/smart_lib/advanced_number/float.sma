@@ -69,20 +69,21 @@ def get_mantissa: ~float_mantissa, *~result_mantissa {; // mettre le 1 caché ??
     get_bits_from_simple: ~float_mantissa[3], ~byte_2;
 
     // set the bit of first byte
+    ~result_mantissa[0] = True; // set the hidden 1
+
     .bits_counter = 1;
     while .bits_counter < 8 {;
-        ~result_mantissa[.bits_counter-1] = ~byte_0[.bits_counter];
+        ~result_mantissa[.bits_counter] = ~byte_0[.bits_counter];
         .bits_counter++;
     }
 
     // set the bit of second and third byte
     .bits_counter = 0;
     while .bits_counter < 8 {;
-        ~result_mantissa[7 + .bits_counter] = ~byte_1[.bits_counter];
-        ~result_mantissa[15 + .bits_counter] = ~byte_2[.bits_counter];
+        ~result_mantissa[8 + .bits_counter] = ~byte_1[.bits_counter];
+        ~result_mantissa[16 + .bits_counter] = ~byte_2[.bits_counter];
         .bits_counter++;
     }
-
 }
 
 def shift_right_mantissa: ~bool_float_mantissa, .shift_count, *~result_mantissa_shift {;
