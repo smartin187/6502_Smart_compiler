@@ -11,14 +11,14 @@ compiletime define MANTISSA_LEN to 23;
 compiletime define MANTISSA_MAX to 22; // MANTISSA_LEN - 1
 
 def get_bits_from_simple: .simple_value, *~result_bits {;
-    // get an advanced value of boolean with the bits of simple value (for exemple: 0b10101010 -> [true, false, true, false, true, false, true, false])
+    // get an advanced value of boolean with the bits of simple value (for exemple: 0b10101010 -> [True, False, True, False, True, False, True, False])
     .bits_counter = 0;
     ~result_bits = [];
 
     while .bits_counter < 8 {;
         .bit = .simple_value % 2;
         .simple_value = .simple_value / 2;
-        ~result_bits[.bits_counter] = .bit;
+        ~result_bits[7 - .bits_counter] = .bit;
         .bits_counter++;
     }
 }
