@@ -175,7 +175,7 @@ def add_float: ~add_float_1, ~add_float_2, *~add_float_result {;
     .bit_counter = 0;
     while .bit_counter < 7 {; // mettre 7 au lieu de 8 ???  // set the 7/23 bit of mantissa in the byte 1
         .result_byte_1 = .result_byte_1 * 2;
-        .result_byte_1 = .result_byte_1 + ~add_mantissa_result[.bit_counter];
+        .result_byte_1 = .result_byte_1 + ~add_mantissa_result[.bit_counter + 1]; // skip the hidden 1
         .bit_counter++;
     }
 
@@ -190,7 +190,7 @@ def add_float: ~add_float_1, ~add_float_2, *~add_float_result {;
     .bit_counter = 7;
     while .bit_counter < 15 {;  // set the 8/23 bit of mantissa in the byte 2
         .result_byte_2 = .result_byte_2 * 2;
-        .result_byte_2 = .result_byte_2 + ~add_mantissa_result[.bit_counter];
+        .result_byte_2 = .result_byte_2 + ~add_mantissa_result[.bit_counter + 1];
         .bit_counter++;
     }
 
@@ -198,9 +198,9 @@ def add_float: ~add_float_1, ~add_float_2, *~add_float_result {;
     .result_byte_3 = 0;
 
     .bit_counter = 15;
-    while .bit_counter < MANTISSA_LEN {;  // set 8/23 bit (the last bit) of mantissa in the byte 3
+    while .bit_counter < MANTISSA_MAX {;  // set 8/23 bit (the last bit) of mantissa in the byte 3
         .result_byte_3 = .result_byte_3 * 2;
-        .result_byte_3 = .result_byte_3 + ~add_mantissa_result[.bit_counter];
+        .result_byte_3 = .result_byte_3 + ~add_mantissa_result[.bit_counter + 1];
         .bit_counter++;
     }
 
