@@ -152,7 +152,12 @@ def add_float: ~add_float_1, ~add_float_2, *~add_float_result {;
 
     .increment_exponent = add_mantissa: ~mantissa_1, ~mantissa_2, ~add_mantissa_result;
 
-    .exponent = .exponent + .increment_exponent;
+    if .increment_exponent {;
+        shift_right_mantissa: ~add_mantissa_result, 1, ~add_mantissa_result; // shift right the mantissa result
+        ~add_mantissa_result[0] = True; // set the hidden 1
+        .exponent++;
+    }
+    //.exponent = .exponent + .increment_exponent;
 
     // convert the list of boolean to the float with IEEE 754 32 bits
 
