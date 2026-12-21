@@ -741,7 +741,8 @@ if GUI_MODE:        # set the button for ram and code
         """Open a window for the emulator settings"""
         def close_setting() -> None:
             """Destroy the window and set setting."""
-            global normal_speed
+            global normal_speed, ONLY_ALLOW_CHAR
+            ONLY_ALLOW_CHAR = var_display.get()
             normal_speed = var_speed.get()
 
             window_setting.destroy()
@@ -749,16 +750,31 @@ if GUI_MODE:        # set the button for ram and code
         window_setting = tk.Toplevel(window_emulator)
         window_setting.title("Emulator settings")
 
+
+        # speed:
         var_speed = tk.StringVar(window_setting, value=normal_speed)
 
-        radio_speed_mos = tk.Radiobutton(window_setting, text="Run with a speed of 1Mhz\n(speed of MOS 6502)", variable=var_speed, value="1Mhz")
+        frame_speed = tk.LabelFrame(window_setting, text="Speed of the emulator")
+        frame_speed.pack()
+
+        radio_speed_mos = tk.Radiobutton(frame_speed, text="Run with a speed of 1Mhz\n(speed of MOS 6502)", variable=var_speed, value="1Mhz")
         radio_speed_mos.pack()
 
-        radio_debug = tk.Radiobutton(window_setting, text="Run for debug", variable=var_speed, value="Debug")
+        radio_debug = tk.Radiobutton(frame_speed, text="Run for debug", variable=var_speed, value="Debug")
         radio_debug.pack()
 
-        radio_normal = tk.Radiobutton(window_setting, text="Run with max speed", variable=var_speed, value="Normal")
+        radio_normal = tk.Radiobutton(frame_speed, text="Run with max speed", variable=var_speed, value="Normal")
         radio_normal.pack()
+
+        # display:
+        frame_display = tk.LabelFrame(window_setting, text="Printable character")
+        frame_display.pack()
+
+        var_display = tk.BooleanVar(window_setting, value=ONLY_ALLOW_CHAR)
+        check_display = tk.Checkbutton(frame_display, text="Show only the printable character of Apple 1", variable=var_display)
+        check_display.pack()
+
+        # -----
 
         button_validate = tk.Button(window_setting, text="Validate", command=close_setting)
         button_validate.pack()
