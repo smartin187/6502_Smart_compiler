@@ -303,6 +303,8 @@ if GUI_MODE:
     frame_option = tk.Frame(window_emulator)
     frame_option.pack()
 
+ONLY_ALLOW_CHAR = True   # if the emulator show only the allow character of apple 1, else show all character of ASCII on 8 bits.
+
 def print_on_text(text:str, sys_message:bool=False, error:bool=False) -> None:
     """Insert the text into the scrolledtext.
     If error = True, use a tag to set the text to red."""
@@ -311,9 +313,10 @@ def print_on_text(text:str, sys_message:bool=False, error:bool=False) -> None:
 
 
     if not sys_message:
-        text = text.upper()
-        if text not in ALLOW_CHAR:      # forbiden char
-            return
+        if ONLY_ALLOW_CHAR:           
+            text = text.upper()
+            if text not in ALLOW_CHAR:      # forbiden char
+                return
 
     if GUI_MODE:
         if error:
