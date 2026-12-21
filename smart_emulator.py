@@ -48,6 +48,12 @@ if __name__ == "__main__":
 else:
     GUI_MODE = False
 
+if "--print-all" in sys.argv:
+    sys.argv.remove("--print-all")
+    print_all_option = True
+else:
+    print_all_option = False
+
 if GUI_MODE:
 
     if "--debug" in sys.argv:
@@ -303,8 +309,12 @@ if GUI_MODE:
     frame_option = tk.Frame(window_emulator)
     frame_option.pack()
 
-only_allow_char = True   # if the emulator show only the allow character of apple 1, else show all character of ASCII on 8 bits.
-print_all = False        # show the unprintable character as ⁰¹²³⁴⁵⁶⁷⁸⁹
+if not print_all_option:
+    only_allow_char = True   # if the emulator show only the allow character of apple 1, else show all character of ASCII on 8 bits.
+    print_all = False        # show the unprintable character as ⁰¹²³⁴⁵⁶⁷⁸⁹
+else:
+    only_allow_char = False
+    print_all = True
 
 def print_on_text(text:str, sys_message:bool=False, error:bool=False) -> None:
     """Insert the text into the scrolledtext.

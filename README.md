@@ -1136,6 +1136,7 @@ python smart_emulator.py your_program.sma # If you use the source code
     --version      # Get version of Smart
     --help         # Get help of Smart Emulator
     --show-licence # Get the licence of Smart
+    --print-all    # Show all character printable and the 0 to 9 unprintable character as ⁰¹²³⁴⁵⁶⁷⁸⁹. Default is to show only the printable character of Apple 1
 ```
 
 > Note: with the emulator, you can also run only `smart_emulator` or `python smart_emulator.py` without any arguments for open the GUI (next you can open a Smart file with the GUI).
