@@ -303,7 +303,8 @@ if GUI_MODE:
     frame_option = tk.Frame(window_emulator)
     frame_option.pack()
 
-ONLY_ALLOW_CHAR = True   # if the emulator show only the allow character of apple 1, else show all character of ASCII on 8 bits.
+only_allow_char = True   # if the emulator show only the allow character of apple 1, else show all character of ASCII on 8 bits.
+print_all = False        # show the unprintable character as ⁰¹²³⁴⁵⁶⁷⁸⁹
 
 def print_on_text(text:str, sys_message:bool=False, error:bool=False) -> None:
     """Insert the text into the scrolledtext.
@@ -311,9 +312,11 @@ def print_on_text(text:str, sys_message:bool=False, error:bool=False) -> None:
     global output_test
     text = text.replace("\r", "\n")
 
+    if print_all:
+        text = text.replace("\x00", "⁰").replace("\x01", "¹").replace("\x02", "²").replace("\x03", "³").replace("\x04", "⁴").replace("\x05", "⁵").replace("\x06", "⁶").replace("\x07", "⁷").replace("\x08", "⁸").replace("\x09", "⁹")
 
     if not sys_message:
-        if ONLY_ALLOW_CHAR:           
+        if only_allow_char:           
             text = text.upper()
             if text not in ALLOW_CHAR:      # forbiden char
                 return
@@ -741,9 +744,18 @@ if GUI_MODE:        # set the button for ram and code
         """Open a window for the emulator settings"""
         def close_setting() -> None:
             """Destroy the window and set setting."""
-            global normal_speed, ONLY_ALLOW_CHAR
-            ONLY_ALLOW_CHAR = var_display.get()
+            global normal_speed, only_allow_char, print_all
+            print_all = var_unprintable.get()
+            only_allow_char = var_display.get()
             normal_speed = var_speed.get()
+
+            if only_allow_char and print_all:
+                MessageUser.show_info(
+                    "Character settings",
+                    "You chose to show the unprintable character beetween 0 and 9 as ⁰¹²³⁴⁵⁶⁷⁸⁹, but you choose also 'Show only the printable character of Apple 1'.",
+                    "WARNING: The option 'Show only the printable character of Apple 1' will be ignored..."
+                )
+                only_allow_char = False
 
             window_setting.destroy()
 
@@ -770,9 +782,13 @@ if GUI_MODE:        # set the button for ram and code
         frame_display = tk.LabelFrame(window_setting, text="Printable character")
         frame_display.pack()
 
-        var_display = tk.BooleanVar(window_setting, value=ONLY_ALLOW_CHAR)
+        var_display = tk.BooleanVar(window_setting, value=only_allow_char)
         check_display = tk.Checkbutton(frame_display, text="Show only the printable character of Apple 1", variable=var_display)
         check_display.pack()
+
+        var_unprintable = tk.BooleanVar(window_setting, value=print_all)
+        check_unprintable = tk.Checkbutton(frame_display, text="Show the unprintable character: the character with ASCII beetween 0 to 9, printed as ⁰¹²³⁴⁵⁶⁷⁸⁹", variable=var_unprintable)
+        check_unprintable.pack()
 
         # -----
 
