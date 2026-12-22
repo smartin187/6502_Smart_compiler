@@ -1,7 +1,7 @@
 import "assembly/advanced_operation.sma";
 import "assembly/simple_operation.sma";
 
-def add_long_int: ~long_int_1, ~long_int_2, ~result_long_int {;
+def add_long_int: ~long_int_1, ~long_int_2, *~result_long_int {;
     // sum long_int_1 to long_int_2
 
     .byte_counter = ADVANCED_LEN - 1;
