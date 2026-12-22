@@ -780,6 +780,8 @@ def compile_smart(
         except SmartError:
             return False
 
+    MAX_LONG_INT_SIGNED = (2**(compiler_data_run.advanced_value_len * 8))/2 - 1
+
     def set_on_ram_str(string_or_variable:str, start_adress:int, add_adress:bool=True) -> str:
         """Return the hex code to set a string in RAM."""
         nonlocal address_counter
@@ -874,7 +876,6 @@ def compile_smart(
 
             return code_str
 
-
         elif string_or_variable.startswith("["):    # list
             if not string_or_variable.endswith("]"):
                 smart_error(f"Syntax error: on '{string_or_variable}', bracket '[' was never closed")
@@ -905,6 +906,38 @@ def compile_smart(
                 address_counter += 3 * compiler_data_run.advanced_value_len
 
             return code_list
+        
+        elif string_or_variable.startswith("l"):    # long int signed
+            long_int = string_or_variable[1:]
+
+            if not long_int.isdigit():
+                smart_error(f"Invalid long int value: '{string_or_variable}'.")
+
+            long_int_value = int(long_int)
+
+            if long_int_value > MAX_LONG_INT_SIGNED or long_int_value < -MAX_LONG_INT_SIGNED - 1:
+                smart_error(f"Long int value too big: '{string_or_variable}', max value is {MAX_LONG_INT_SIGNED}.")
+            
+            hex_long_int = hex(long_int_value)[2:].upper()
+
+            byte_long_int = [hex_long_int[i:i+2] for i in range(0, len(hex_long_int), 2)]
+
+            byte_long_int = ["00"] * (compiler_data_run.advanced_value_len - len(byte_long_int)) + byte_long_int
+
+            code_long_int = ""
+
+            for byte_int in byte_long_int:
+                code_long_int += f"{Hex.LDA()} {byte_int} {Hex.STA(Mode.ABS)} {address_for_RAM(start_adress)} "
+
+                start_adress += 1
+
+            if add_adress:
+                address_counter += 5 * compiler_data_run.advanced_value_len
+
+            return code_long_int
+
+        if compiler_data_run.plugin_in:
+            ... # not implemented yet: for sum, sub... long int value
 
         logging.critical(f"Error with set_on_ram_str: '{string_or_variable}'.")
         smart_error(f"Unknown string or variable: '{string_or_variable}'.")
@@ -1611,7 +1644,7 @@ def compile_smart(
                 if not good_variable_name(var_name[1:]):
                     smart_error(f"Invalid name for variable: '{var_name}'")
 
-                if len(smart_var) >= 256: # to replace
+                if len(smart_var) >= 256:#*2: # to replace
                     smart_error("Memory error : maximum variable are 256.")
 
                 var_name = var_name[1:]

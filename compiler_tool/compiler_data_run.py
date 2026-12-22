@@ -44,9 +44,9 @@ BASE_ALLOW_CHAR = "!\"#$%'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\
 
 ALLOW_CHAR = BASE_ALLOW_CHAR + "\n\r"
 
-MAX_VARIABLE_CREATED = 256  # the maximum number of bytes for variables.
+MAX_VARIABLE_CREATED = 256#256*2  # the maximum number of bytes for variables.
 
-START_ADRESS_VAR = 0x300
+START_ADRESS_VAR = 0x300#0x200
 
 OPERATOR = ("+", "-", "*", "/", "==", "!=", ">", "<", "<=", ">=")
 
@@ -90,6 +90,8 @@ _OPTIMIZE_MODE = False
 
 _ADVANCED_VALUE_LEN = 21
 
+_PLUGIN_INT = False
+
 # -------------------------------
 
 def set_advanced_value_len(value:int=_ADVANCED_VALUE_LEN) -> None:
@@ -114,7 +116,7 @@ def set_advanced_value_len(value:int=_ADVANCED_VALUE_LEN) -> None:
 def reset_data() -> None:
     """Reset the data.
     Used for test.py (because tests are run one after the other)."""
-    global warning_endline, not_used_ram, need_error, double_space_error, not_used_call_else, debug_max, not_used_for, need_input, progresse_bar_advencement, define, optimize_mode
+    global warning_endline, not_used_ram, need_error, double_space_error, not_used_call_else, debug_max, not_used_for, need_input, progresse_bar_advencement, define, optimize_mode, plugin_int
     warning_endline = _WARNING_ENDLINE
     not_used_ram = _NOT_USED_RAM
     need_error = _NEED_ERROR
@@ -125,7 +127,7 @@ def reset_data() -> None:
     need_input = _NEED_INPUT
     progresse_bar_advencement = _PROGRESS_BAR_ADVENCEMENT
     optimize_mode = _OPTIMIZE_MODE
-
+    plugin_int = _PLUGIN_INT
 
 
     # reset value of compiletime keyword
@@ -161,3 +163,5 @@ optimize_mode = _OPTIMIZE_MODE
 advanced_value_len = _ADVANCED_VALUE_LEN
 hex_advanced_value_len = hex(advanced_value_len)[2:].upper().zfill(2)
 set_advanced_value_len()
+
+plugin_int = _PLUGIN_INT

@@ -6,6 +6,7 @@ import sys
 
 from compiler_tool.smart_exception import ModuleError, CompileError
 from compiler_tool.color_tool import Colors
+from compiler_tool import compiler_data_run
 
 compile_smarty = None
 
@@ -58,6 +59,9 @@ def get_module(path:str, start_adress:int, var_module:dict) -> ModuleInfo:
         )
 
         module_info.binary = module_info.binary.split(":")[1].lstrip()
+
+        if path == "advanced_number/long_int.sma":   # adtive the int advanced value
+            compiler_data_run.plugin_int = True
 
         return module_info
 

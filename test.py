@@ -472,6 +472,25 @@ try:
                 """,
                 compile_only=True,
                 compile_output="0400: A9 00 8D 00 03 A9 00 8D 01 03 20 51 04 8D 03 03 AD 03 03 8D 02 03 AD 02 03 20 EF FF 00 8E 00 03 6D 00 03 8C 00 03 6D 00 03 BA 8E 00 03 6D 00 03 8D 01 03 AD 01 03 60 8E 00 03 ED 00 03 8C 00 03 ED 00 03 BA 8E 00 03 ED 00 03 8D 01 03 AD 01 03 60 E8 AD 11 D0 10 FA 8E 00 03 AD 00 03 60 "
+            ),
+            # --- advanced number lib ---
+            Test(
+                "Test long int library",
+                """
+                    import "advanced_number/long_int.sma";
+
+                    ~advanced_int_1 = l200100;
+                    ~advanced_int_2 = l300004;
+
+                    ~result_long_int = [];
+
+                    add_long_int: ~advanced_int_1, ~advanced_int_2, ~result_long_int;
+
+                    if ~result_long_int == l500104 {;
+                        print: "OK";
+                    }
+                """,
+                output="OK"
             )
         )
     else:
