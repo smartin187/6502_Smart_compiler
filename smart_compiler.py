@@ -517,7 +517,7 @@ def compile_smart(
                 return set_branch(value, ">=", Hex.BCC())
 
             elif in_code("<", value):
-                return set_branch(value, "<", Hex.BPL())
+                return set_branch(value, "<", Hex.BCS())
 
             elif value.startswith(".."):   # a value from return function
                 adress_return = address_for_RAM(int(value[2:-1]))
@@ -910,6 +910,12 @@ def compile_smart(
         elif string_or_variable.startswith("l"):    # long int signed
             long_int = string_or_variable[1:]
 
+            if long_int.startswith("-"):
+                long_int = long_int[1:]
+                negative = True
+            else:
+                negative = False
+
             if not long_int.isdigit():
                 smart_error(f"Invalid long int value: '{string_or_variable}'.")
 
@@ -917,6 +923,17 @@ def compile_smart(
 
             if long_int_value > MAX_LONG_INT_SIGNED or long_int_value < -MAX_LONG_INT_SIGNED - 1:
                 smart_error(f"Long int value too big: '{string_or_variable}', max value is {MAX_LONG_INT_SIGNED}.")
+            
+            #if negative:  # two complement
+            #    long_int_value = (-long_int_value) & ((1 << (compiler_data_run.advanced_value_len * 8)) - 1)
+            # tow complement:
+            if negative:
+                bin_long_int = bin(long_int_value)[2:].zfill(compiler_data_run.advanced_value_len * 8)
+                bin_long_int = bin_long_int.replace("0", "2") # temporary replace
+                bin_long_int = bin_long_int.replace("1", "0")
+                bin_long_int = bin_long_int.replace("2", "1")
+                long_int_value = int(bin_long_int, 2) + 1
+
             
             hex_long_int = hex(long_int_value)[2:].upper()
 
