@@ -295,6 +295,7 @@ if GUI_MODE:
     monitor.focus_force()
     monitor.tag_configure("error", foreground="#FF0000")
     monitor.tag_configure("sys_message", foreground="#00FF00")
+    monitor.tag_configure("unprintable", foreground="#FF8000")
 
     def disable_edit(event:tk.Event) -> str:
         return "break"
@@ -316,14 +317,27 @@ else:
     only_allow_char = False
     print_all = True
 
+def number_on_small(number:int) -> str:
+    """Return the number on Small number: ₀₁₂₃₄₅₆₇₈₉"""
+    number_str = str(number)
+    small_numbers = "₀₁₂₃₄₅₆₇₈₉"
+    return "".join(small_numbers[int(c)] for c in number_str)
+
 def print_on_text(text:str, sys_message:bool=False, error:bool=False) -> None:
     """Insert the text into the scrolledtext.
     If error = True, use a tag to set the text to red."""
     global output_test
     text = text.replace("\r", "\n")
 
+    unprintable_char = False
+
     if print_all:
-        text = text.replace("\x00", "⁰").replace("\x01", "¹").replace("\x02", "²").replace("\x03", "³").replace("\x04", "⁴").replace("\x05", "⁵").replace("\x06", "⁶").replace("\x07", "⁷").replace("\x08", "⁸").replace("\x09", "⁹")
+        if not sys_message and ord(text) < 32:
+            unprintable_char = True
+            text = text.replace("\x00", "⁰").replace("\x01", "¹").replace("\x02", "²").replace("\x03", "³").replace("\x04", "⁴").replace("\x05", "⁵").replace("\x06", "⁶").replace("\x07", "⁷").replace("\x08", "⁸").replace("\x09", "⁹")
+
+        if not sys_message and ord(text) < 32:   # other unprintable char
+            text = f"▪{number_on_small(ord(text))}▪"
 
     if not sys_message:
         if only_allow_char:           
@@ -336,12 +350,16 @@ def print_on_text(text:str, sys_message:bool=False, error:bool=False) -> None:
             monitor.insert(tk.END, text, "error")
         elif sys_message:
             monitor.insert(tk.END, text, "sys_message")
+        elif unprintable_char:
+            monitor.insert(tk.END, text, "unprintable")
         else:
             monitor.insert(tk.END, text)
         monitor.see(tk.END)
     elif on_test:
         output_test += text
     else:
+        if unprintable_char:
+            text = f"{Colors.RED}{text}{Colors.RESET}"
         print(text, end="\n" if sys_message else "")
 
 if GUI_MODE:        # set the button for ram and code
@@ -797,7 +815,7 @@ if GUI_MODE:        # set the button for ram and code
         check_display.pack()
 
         var_unprintable = tk.BooleanVar(window_setting, value=print_all)
-        check_unprintable = tk.Checkbutton(frame_display, text="Show the unprintable character: the character with ASCII beetween 0 to 9, printed as ⁰¹²³⁴⁵⁶⁷⁸⁹", variable=var_unprintable)
+        check_unprintable = tk.Checkbutton(frame_display, text="Show the unprintable character: the character with ASCII beetween 0 to 9, printed as ⁰¹²³⁴⁵⁶⁷⁸⁹, and print other unprintable characters as ASCII code write by ▪₀₁₂₃₄₅₆₇₈₉▪", variable=var_unprintable)
         check_unprintable.pack()
 
         # -----
