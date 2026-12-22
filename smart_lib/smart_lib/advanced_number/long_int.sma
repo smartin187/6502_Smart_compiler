@@ -8,6 +8,7 @@ def add_long_int: ~long_int_1, ~long_int_2, *~result_long_int {;
     .carry = 0;
 
     while .byte_counter != 255 {;
+        .old_carry = .carry;
 
         .byte_1 = ~long_int_1[.byte_counter];
         .byte_2 = ~long_int_2[.byte_counter];
@@ -15,6 +16,15 @@ def add_long_int: ~long_int_1, ~long_int_2, *~result_long_int {;
         ~result_long_int[.byte_counter] = .result;
 
         .carry = 0;
+        // special case:
+        if .byte_1 == 0xFF {;
+            if .byte_2 == 0xFF {;
+                if .old_carry == 1 {;
+                    .carry = 1;
+                }
+            }
+        }
+        
 
         if .result < .byte_1 {;
             .carry = 1;

@@ -506,6 +506,22 @@ try:
                     }
                 """,
                 output="OK"
+            ),
+            Test(
+                "Test special case with long int",
+                code="""
+                    import "advanced_number/long_int.sma";
+                    ~long_int_1 = l65535;
+                    ~long_int_2 = l65281;
+                    ~result = [];
+                    
+                    add_long_int: ~long_int_1, ~long_int_2, ~result;
+
+                    if ~result == l130816 {;
+                        print: "OK";
+                    }
+                """,
+                output="OK"
             )
         )
     else:
