@@ -11,17 +11,18 @@ def add_long_int: ~long_int_1, ~long_int_2, ~result_long_int {;
 
         .byte_1 = ~long_int_1[.byte_counter];
         .byte_2 = ~long_int_2[.byte_counter];
-        ~result_long_int[.byte_counter] = .byte_1 + .byte_2 + .carry;
+        .result = .byte_1 + .byte_2 + .carry;
+        ~result_long_int[.byte_counter] = .result;
 
-        if ~result_long_int[.byte_counter] < .byte_1 {;
+        .carry = 0;
+
+        if .result < .byte_1 {;
             .carry = 1;
         }
-        elif ~result_long_int[.byte_counter] < .byte_2 {;
+        if .result < .byte_2 {;
             .carry = 1;
         }
-        else {;
-            .carry = 0;
-        }
+
         .byte_counter--;
     }
 }
