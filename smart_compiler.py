@@ -937,6 +937,9 @@ def compile_smart(
             
             hex_long_int = hex(long_int_value)[2:].upper()
 
+            if len(hex_long_int) % 2 != 0:
+                hex_long_int = "0" + hex_long_int
+
             byte_long_int = [hex_long_int[i:i+2] for i in range(0, len(hex_long_int), 2)]
 
             byte_long_int = ["00"] * (compiler_data_run.advanced_value_len - len(byte_long_int)) + byte_long_int

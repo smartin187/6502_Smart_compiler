@@ -491,6 +491,21 @@ try:
                     }
                 """,
                 output="OK"
+            ),
+            Test(
+                "Test long int library with negative",
+                code="""
+                    import "advanced_number/long_int.sma";
+
+                    ~advanced_int_1 = l-200100;
+                    ~advanced_int_2 = l300004;
+                    ~result_long_int = [];
+                    add_long_int: ~advanced_int_1, ~advanced_int_2, ~result_long_int;
+                    if ~result_long_int == l99904 {;
+                        print: "OK";
+                    }
+                """,
+                output="OK"
             )
         )
     else:
