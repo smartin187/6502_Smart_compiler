@@ -679,8 +679,14 @@ try:
 
                 .comparator = .c < 3;
                 print: .comparator + '0';
+
+                .comparator = 1 < 230;
+                print: .comparator + '0';
+
+                .comparator = 230 < 1;
+                print: .comparator + '0';
             """,
-            output="1000"
+            output="100010"
         ),
         Test(
             "!= test",
