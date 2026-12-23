@@ -791,8 +791,6 @@ def compile_smart(
         if compiler_data_run.plugin_int:
             if in_code("l+", string_or_variable):   # add 2 long int
                 long_int_1, long_int_2 = split_code(string_or_variable, "l+", max_split=1)
-                print("long_int_1", long_int_1)
-                print("long_int_2", long_int_2)
 
                 code_hex_sum_long = ""
                 add_adress_sum = 0
@@ -827,10 +825,12 @@ def compile_smart(
                 advanced_obj_res = smart_obj.SmartStr(var_name_variable_res, adress_var)
                 make_variable(advanced_obj_res, var_name_variable_res, True)
 
+                FUNCTION_ARG = [f"~{var_name_variable_tmp_1}", f"~{var_name_variable_tmp_2}", f"~{var_name_variable_res}"]
+
                 code_hex_sum_long += hex_parameters(
                     function_name_usr,
                     "add_long_int",
-                    [f"~{var_name_variable_tmp_1}", f"~{var_name_variable_tmp_2}", f"~{var_name_variable_res}"],
+                    FUNCTION_ARG
                 )
                 text_code_call = f"!smart_call_func|{"add_long_int"}"
                 add_adress_sum += 3
@@ -840,7 +840,7 @@ def compile_smart(
 
                 hex_code_ptr_func, adress_delta = code_ptr_func(
                     "add_long_int",
-                    [f"~{var_name_variable_tmp_1}", f"~{var_name_variable_tmp_2}", f"~{var_name_variable_res}"]
+                    FUNCTION_ARG
                 )
                 code_hex_sum_long += hex_code_ptr_func
                 add_adress_sum += adress_delta
