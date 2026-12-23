@@ -788,6 +788,75 @@ def compile_smart(
 
         string_or_variable = replace_code(string_or_variable, " ", "")
 
+        if compiler_data_run.plugin_int:
+            if in_code("l+", string_or_variable):   # add 2 long int
+                long_int_1, long_int_2 = split_code(string_or_variable, "l+", max_split=1)
+                print("long_int_1", long_int_1)
+                print("long_int_2", long_int_2)
+
+                code_hex_sum_long = ""
+                add_adress_sum = 0
+
+                var_name_variable_tmp_1 = f"smart_long_int_{compiler_data_run.not_used_ram}_smart_sys_add_long_int_value_plugin_int_1"
+                compiler_data_run.not_used_ram += 1
+
+                advanced_obj_1 = smart_obj.SmartStr(var_name_variable_tmp_1, adress_var)
+
+                make_variable(advanced_obj_1, var_name_variable_tmp_1, True)
+
+                # ajouter l'adresse des set_on_ram_str
+
+                hex_long_int_1 = set_on_ram_str(long_int_1, advanced_obj_1.ram_adress, add_adress=False)
+                code_hex_sum_long += hex_long_int_1
+                add_adress_sum += hex_long_int_1.count(" ")
+
+                var_name_variable_tmp_2 = f"smart_long_int_{compiler_data_run.not_used_ram}_smart_sys_add_long_int_value_plugin_int_2"
+                compiler_data_run.not_used_ram += 1
+
+                advanced_obj_2 = smart_obj.SmartStr(var_name_variable_tmp_2, adress_var)
+
+                make_variable(advanced_obj_2, var_name_variable_tmp_2, True)
+
+                hex_long_int_2 = set_on_ram_str(long_int_2, advanced_obj_2.ram_adress, add_adress=False)
+                code_hex_sum_long += hex_long_int_2
+                add_adress_sum += hex_long_int_2.count(" ")
+
+                var_name_variable_res = f"smart_long_int_{compiler_data_run.not_used_ram}_smart_sys_add_long_int_value_plugin_int_res"
+                compiler_data_run.not_used_ram += 1
+
+                advanced_obj_res = smart_obj.SmartStr(var_name_variable_res, adress_var)
+                make_variable(advanced_obj_res, var_name_variable_res, True)
+
+                code_hex_sum_long += hex_parameters(
+                    function_name_usr,
+                    "add_long_int",
+                    [f"~{var_name_variable_tmp_1}", f"~{var_name_variable_tmp_2}", f"~{var_name_variable_res}"],
+                )
+                text_code_call = f"!smart_call_func|{"add_long_int"}"
+                add_adress_sum += 3
+
+                function_replace.append(text_code_call)
+                code_hex_sum_long += text_code_call
+
+                hex_code_ptr_func, adress_delta = code_ptr_func(
+                    "add_long_int",
+                    [f"~{var_name_variable_tmp_1}", f"~{var_name_variable_tmp_2}", f"~{var_name_variable_res}"]
+                )
+                code_hex_sum_long += hex_code_ptr_func
+                add_adress_sum += adress_delta
+
+                # the result is on ~{var_name_variable_res}
+                for i in range(compiler_data_run.advanced_value_len):
+                    code_hex_sum_long += f"{Hex.LDA(Mode.ABS)} {address_for_RAM(get_variable(var_name_variable_res).ram_adress + i)} {Hex.STA(Mode.ABS)} {address_for_RAM(start_adress + i)} "
+                
+                add_adress_sum += 6 * compiler_data_run.advanced_value_len
+
+                if add_adress:
+                    address_counter += add_adress_sum
+
+                return code_hex_sum_long
+
+
         if string_or_variable.startswith("~"):   # advanced variable
             var_name = string_or_variable[1:]
 
@@ -923,9 +992,7 @@ def compile_smart(
 
             if long_int_value > MAX_LONG_INT_SIGNED or long_int_value < -MAX_LONG_INT_SIGNED - 1:
                 smart_error(f"Long int value too big: '{string_or_variable}', max value is {MAX_LONG_INT_SIGNED}.")
-            
-            #if negative:  # two complement
-            #    long_int_value = (-long_int_value) & ((1 << (compiler_data_run.advanced_value_len * 8)) - 1)
+
             # tow complement:
             if negative:
                 bin_long_int = bin(long_int_value)[2:].zfill(compiler_data_run.advanced_value_len * 8)
@@ -956,8 +1023,6 @@ def compile_smart(
 
             return code_long_int
 
-        if compiler_data_run.plugin_in:
-            ... # not implemented yet: for sum, sub... long int value
 
         logging.critical(f"Error with set_on_ram_str: '{string_or_variable}'.")
         smart_error(f"Unknown string or variable: '{string_or_variable}'.")

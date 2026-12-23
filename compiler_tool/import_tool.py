@@ -60,7 +60,7 @@ def get_module(path:str, start_adress:int, var_module:dict) -> ModuleInfo:
 
         module_info.binary = module_info.binary.split(":")[1].lstrip()
 
-        if path == "advanced_number/long_int.sma":   # adtive the int advanced value
+        if path.endswith("advanced_number/long_int.sma"):   # adtive the int advanced value
             compiler_data_run.plugin_int = True
 
         return module_info
