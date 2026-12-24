@@ -780,7 +780,7 @@ def compile_smart(
         except SmartError:
             return False
 
-    MAX_LONG_INT_SIGNED = (2**(compiler_data_run.advanced_value_len * 8))/2 - 1
+    MAX_LONG_INT_SIGNED = (2**(compiler_data_run.advanced_value_len * 8 - 1)) - 1
 
     def set_on_ram_str(string_or_variable:str, start_adress:int, add_adress:bool=True) -> str:
         """Return the hex code to set a string in RAM."""
@@ -990,9 +990,9 @@ def compile_smart(
 
             long_int_value = int(long_int)
 
-            if long_int_value > MAX_LONG_INT_SIGNED or long_int_value < -MAX_LONG_INT_SIGNED - 1:
+            signed_value = (-1 if negative else 1) * long_int_value
+            if signed_value > MAX_LONG_INT_SIGNED or signed_value < -MAX_LONG_INT_SIGNED - 1:
                 smart_error(f"Long int value too big: '{string_or_variable}', max value is {MAX_LONG_INT_SIGNED}.")
-
             # tow complement:
             if negative:
                 bin_long_int = bin(long_int_value)[2:].zfill(compiler_data_run.advanced_value_len * 8)

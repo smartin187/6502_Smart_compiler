@@ -522,6 +522,54 @@ try:
                     }
                 """,
                 output="OK"
+            ),
+            Test(
+                "Operator l+",
+                code="""
+                    import "advanced_number/long_int.sma";
+
+                    ~long_int_1 = l2000;
+                    ~long_int_2 = l1000;
+
+                    ~result_long_int = ~long_int_1 l+ ~long_int_2;
+
+                    if ~result_long_int == l3000 {;
+                        print: "OK";
+                    }
+                    if ~result_long_int == l6546546 {;
+                        print: "ERROR";
+                    }
+                """,
+                output="OK"
+            ),
+            Test(
+                "operator l+ without lib",
+                code="""
+                    ~long_int_1 = l2000;
+                    ~long_int_2 = l1000;
+                    ~result_long_int = ~long_int_1 l+ ~long_int_2;
+                    if ~result_long_int == l3000 {;
+                        print: "OK";
+                    }
+                """,
+                output="OK",
+                sucess=False
+            ),
+            Test(
+                "Overflow long int",
+                code=f"""
+                    import "advanced_number/long_int.sma";
+                    ~long_int_1 = l{2**(21*8-1) - 1};
+                    ~long_int_2 = l1;
+                    ~result_long_int = ~long_int_1 l+ ~long_int_2;
+
+                    ~comparator = l-{2**(21*8-1)};
+
+                    if ~result_long_int == ~comparator [;
+                        print: "OK";
+                    ]
+                """.replace("[", "{").replace("]", "}"),
+                output="OK"
             )
         )
     else:
