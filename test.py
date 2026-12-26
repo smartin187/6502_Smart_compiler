@@ -570,6 +570,33 @@ try:
                     ]
                 """.replace("[", "{").replace("]", "}"),
                 output="OK"
+            ),
+            Test(
+                "Overflow long int with comparator",
+                code=f"""
+                    import "advanced_number/long_int.sma";
+                    ~long_int_1 = l{2**(21*8-1) - 1};
+                    ~long_int_2 = l1;
+                    ~result_long_int = ~long_int_1 l+ ~long_int_2;
+
+                    if ~result_long_int == l-{2**(21*8-1)} [;
+                        print: "OK";
+                    ]
+                """.replace("[", "{").replace("]", "}"),
+                output="OK"
+            ),
+            Test(
+                "Direct value for long int +",
+                code="""
+                    import "advanced_number/long_int.sma";
+
+                    ~result_long_int = l2000 l+ l1000;
+
+                    if ~result_long_int == l3000 {;
+                        print: "OK";
+                    }
+                """,
+                output="OK"
             )
         )
     else:
