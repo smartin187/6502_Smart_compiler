@@ -11,6 +11,7 @@ from pathlib import Path
 from compiler_tool.import_tool import PATH_LIB
 from compiler_tool.string_tool import SMART_KEYWORD
 from compiler_tool.smart_info import SMART_VERSION
+from compiler_tool.compiler_data_run import START_ADRESS_VAR
 
 def config_log() -> None:
     """Set the logging.basicConfig"""
@@ -34,7 +35,7 @@ def config_log() -> None:
 config_log()
 
 import smart_emulator
-from smart_compiler import compile_smart
+from smart_compiler import compile_smart, address_for_RAM
 from compiler_tool import compiler_data_run
 from compiler_tool.color_tool import Colors
 from compiler_tool.smart_exception import SmartError
@@ -60,6 +61,10 @@ class StopTest(TestError):
 class OutputError(TestError):
     """If the output of programme are not good."""
     pass
+
+def address_for_var(var_address_offset:int) -> str:
+    """return the address on litel byte format for the address of a variable using the start adresse of START_ADRESS_VAR"""
+    return address_for_RAM(START_ADRESS_VAR + var_address_offset)
 
 class Test:
     """This class is for testing all functionalities of smart."""
@@ -471,7 +476,7 @@ try:
                     print: .random_value;
                 """,
                 compile_only=True,
-                compile_output=f"0400: A9 00 8D {'00 03'} A9 00 8D {'01 03'} 20 {'51 04'} 8D {'03 03'} AD {'03 03'} 8D {'02 03'} AD {'02 03'} 20 {'EF FF'} 00 8E {'00 03'} 6D {'00 03'} 8C {'00 03'} 6D {'00 03'} BA 8E {'00 03'} 6D {'00 03'} 8D {'01 03'} AD {'01 03'} 60 8E {'00 03'} ED {'00 03'} 8C {'00 03'} ED {'00 03'} BA 8E {'00 03'} ED {'00 03'} 8D {'01 03'} AD {'01 03'} 60 E8 AD {'11 D0'} 10 FA 8E {'00 03'} AD {'00 03'} 60 "
+                compile_output=f"0400: A9 00 8D {address_for_var(0x00)} A9 00 8D {address_for_var(0x01)} 20 {'51 04'} 8D {address_for_var(0x03)} AD {address_for_var(0x03)} 8D {address_for_var(0x02)} AD {address_for_var(0x02)} 20 {'EF FF'} 00 8E {address_for_var(0x00)} 6D {address_for_var(0x00)} 8C {address_for_var(0x00)} 6D {address_for_var(0x00)} BA 8E {address_for_var(0x00)} 6D {address_for_var(0x00)} 8D {address_for_var(0x01)} AD {address_for_var(0x01)} 60 8E {address_for_var(0x00)} ED {address_for_var(0x00)} 8C {address_for_var(0x00)} ED {address_for_var(0x00)} BA 8E {address_for_var(0x00)} ED {address_for_var(0x00)} 8D {address_for_var(0x01)} AD {address_for_var(0x01)} 60 E8 AD {'11 D0'} 10 FA 8E {address_for_var(0x00)} AD {address_for_var(0x00)} 60 "
             ),
             # --- advanced number lib ---
             Test(
