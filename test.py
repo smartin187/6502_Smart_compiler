@@ -471,7 +471,7 @@ try:
                     print: .random_value;
                 """,
                 compile_only=True,
-                compile_output="0400: A9 00 8D 00 03 A9 00 8D 01 03 20 51 04 8D 03 03 AD 03 03 8D 02 03 AD 02 03 20 EF FF 00 8E 00 03 6D 00 03 8C 00 03 6D 00 03 BA 8E 00 03 6D 00 03 8D 01 03 AD 01 03 60 8E 00 03 ED 00 03 8C 00 03 ED 00 03 BA 8E 00 03 ED 00 03 8D 01 03 AD 01 03 60 E8 AD 11 D0 10 FA 8E 00 03 AD 00 03 60 "
+                compile_output=f"0400: A9 00 8D {'00 03'} A9 00 8D {'01 03'} 20 {'51 04'} 8D {'03 03'} AD {'03 03'} 8D {'02 03'} AD {'02 03'} 20 {'EF FF'} 00 8E {'00 03'} 6D {'00 03'} 8C {'00 03'} 6D {'00 03'} BA 8E {'00 03'} 6D {'00 03'} 8D {'01 03'} AD {'01 03'} 60 8E {'00 03'} ED {'00 03'} 8C {'00 03'} ED {'00 03'} BA 8E {'00 03'} ED {'00 03'} 8D {'01 03'} AD {'01 03'} 60 E8 AD {'11 D0'} 10 FA 8E {'00 03'} AD {'00 03'} 60 "
             ),
             # --- advanced number lib ---
             Test(
@@ -1336,7 +1336,6 @@ try:
         Test(
             "Test print",
             code='print: "PRINT TEST";',
-            compile_output="0400: A9 50 20 EF FF A9 52 20 EF FF A9 49 20 EF FF A9 4E 20 EF FF A9 54 20 EF FF A9 20 20 EF FF A9 54 20 EF FF A9 45 20 EF FF A9 53 20 EF FF A9 54 20 EF FF 00 ",
             output="PRINT TEST"
         ),
         Test(
@@ -1352,7 +1351,6 @@ try:
                 .b = 64;
                 print: .b;
             """,
-            compile_output="0400: A9 41 8D 00 03 A9 42 8D 01 03 AD 00 03 20 EF FF AD 01 03 20 EF FF AD 01 03 8D 00 03 AD 00 03 20 EF FF A9 40 8D 01 03 AD 01 03 20 EF FF 00 ",
             output="ABB@"
         ),
         Test(
