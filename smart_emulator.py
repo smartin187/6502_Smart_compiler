@@ -257,6 +257,8 @@ if __name__ == "__main__":
     if file_name == "--hex-entry":
         code = input("Enter the hex code : ")
 
+        print("\n")
+
     elif open_from_asm:pass
 
     else:
