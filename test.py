@@ -167,6 +167,18 @@ class Test:
             if "  " in self.code_compile:
                 raise OutputError(f"{Colors.RED}Double space on output. Risk of error with address counting...{Colors.RESET}")
 
+            # control invalid characters on output:
+            if any(c not in "0123456789ABCDEF " for c in self.code_compile[len("0400: "):]):  # control if a character is not a hex or space
+                invalid_char = ""
+                
+                for char in self.code_compile[len("0400: "):]:
+                    if char not in "0123456789ABCDEF ":
+                        invalid_char = char
+                        break
+
+                print("Bad compile output:", self.code_compile.replace(invalid_char, f"{Colors.RED}{Colors.BOLD}{invalid_char}{Colors.RESET}"), sep="\n")
+                raise OutputError(f"{Colors.RED}Invalid characters on output. The caracter on the hex program are not 0 to F or space. First bad character find: {invalid_char}{Colors.RESET}")
+
             if self.code_compile != self.compile_output:
                 if self.compile_only:
                     raise OutputError(f"The output of compilation is not good:\n{self.code_compile}")
