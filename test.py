@@ -597,6 +597,77 @@ try:
                     }
                 """,
                 output="OK"
+            ),
+            # --- advanced 2d lib ---
+            Test(
+                "Advanced 2D",
+                code="""
+                    import "advanced_2D/advanced_2D.sma";
+
+                    ~_2d_list = [];
+
+                    set_advanced_2d_base: ~_2d_list, 0, ['0', '1'];
+                    set_advanced_2d_base: ~_2d_list, 1, ['2', '3'];
+                    set_advanced_2d_base: ~_2d_list, 2, ['4', '5'];
+                    set_advanced_2d_base: ~_2d_list, 3, ['6', '7'];
+
+                    .my_value = get_advanced_2d: ~_2d_list, 2, 0;
+                    print: .my_value;
+
+                    .my_value = get_advanced_2d: ~_2d_list, 3, 1;
+                    print: .my_value;
+                """,
+                advanced_value_len=22,
+                output="47"
+            ),
+            Test(
+                "List of string with advanced 2D",
+                code="""
+                    import "advanced_2D/advanced_2D.sma";
+
+                    ~list_of_str = [];
+
+                    set_advanced_2d_base: ~list_of_str, 0, "AB";
+                    set_advanced_2d_base: ~list_of_str, 1, "CD";
+                    set_advanced_2d_base: ~list_of_str, 2, "EF";
+
+                    .my_value = get_advanced_2d: ~list_of_str, 0, 1;
+                    print: .my_value;
+
+                    .my_value = get_advanced_2d: ~list_of_str, 2, 0;
+                    print: .my_value;
+
+                    // get the string:
+                    ~my_string = "";
+                    get_advanced_2d_base: ~list_of_str, 0, ~my_string;
+                    print: ~my_string;
+
+                    get_advanced_2d_base: ~list_of_str, 1, ~my_string;
+                    print: ~my_string;
+
+                    set_advanced_2d: ~list_of_str, 1, 0, '1';
+                    .my_value = get_advanced_2d: ~list_of_str, 1, 0;
+                    print: .my_value;
+                """,
+                output="BCABCD1",
+                advanced_value_len=22
+            ),
+            Test(
+                "set_advanced_2d function test",
+                code="""
+                    import "advanced_2D/advanced_2D.sma";
+
+                    ~list_2d = [];
+                    set_advanced_2d: ~list_2d, 0, 0, 'A';
+                    set_advanced_2d: ~list_2d, 0, 1, 'B';
+
+                    .my_value = get_advanced_2d: ~list_2d, 0, 0;
+                    print: .my_value;
+                    .my_value = get_advanced_2d: ~list_2d, 0, 1;
+                    print: .my_value;
+                """,
+                output="AB",
+                advanced_value_len=22
             )
         )
     else:
