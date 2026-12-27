@@ -170,7 +170,7 @@ class Test:
             # control invalid characters on output:
             if any(c not in "0123456789ABCDEF " for c in self.code_compile[len("0400: "):]):  # control if a character is not a hex or space
                 invalid_char = ""
-                
+
                 for char in self.code_compile[len("0400: "):]:
                     if char not in "0123456789ABCDEF ":
                         invalid_char = char
@@ -531,7 +531,7 @@ try:
                     ~long_int_1 = l65535;
                     ~long_int_2 = l65281;
                     ~result = [];
-                    
+
                     add_long_int: ~long_int_1, ~long_int_2, ~result;
 
                     if ~result == l130816 {;
@@ -1848,6 +1848,12 @@ try:
             "char substraction test",
             code="print: 'A'-1;",
             output="@"
+        ),
+        Test(
+            "Substraction with multiple ignored signs",
+            code='print: --65-1;print: "ERROR";',
+            output="",
+            sucess=False
         ),
         # multiplication test ---
         Test(

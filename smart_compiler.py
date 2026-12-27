@@ -536,7 +536,7 @@ def compile_smart(
                             split_index += first_index
                             break
 
-                        split_index += len(removed_part) # problème : plusieurs signe ignorée fausseront le prochaine index
+                        split_index = len(removed_part) # problème : plusieurs signe ignorée fausseront le prochaine index
 
                     try:
                         value_1 = value[:split_index]
