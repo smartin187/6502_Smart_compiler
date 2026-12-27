@@ -15,7 +15,7 @@ import re
 import traceback
 from math import ceil
 
-from compiler_tool.string_tool import split_code, replace_code, in_code, good_variable_name, get_char_from_str, get_bloc, get_int_adress_from_str, get_hex_from_int, address_for_RAM, get_str, get_char, control_hex
+from compiler_tool.string_tool import split_code, replace_code, in_code, good_variable_name, get_char_from_str, get_bloc, get_int_adress_from_str, get_hex_from_int, address_for_RAM, get_str, get_char, control_hex, find_code
 from compiler_tool.color_tool import ColoredFormatter, Colors
 from compiler_tool.smart_exception import CompileError, SmartError, config_exception, confirm_user
 from compiler_tool.smart_info import GIT_HUB_LINK
@@ -229,6 +229,32 @@ def compile_smart(
                 logging.info(f'Optimize an expression: {Colors.RED}"{value}"{Colors.RESET} {Colors.BOLD}->{Colors.RESET} {Colors.GREEN}"{optimize_value}"{Colors.RESET}.')
 
                 value = optimize_value
+
+        def is_substraction(value:str) -> bool:
+            """Return True if the expression is a substraction, False else. If the expression have an long int (signed) value with negative sign (l-100), not consider to it is a substraction."""
+            stop_flag = True
+
+            while stop_flag:
+                first_negate = find_code("-", value)
+
+                if first_negate == -1:
+                    return False
+
+                else:
+                    if first_negate == 0:
+                        logging.warning(f"The character '-' was found in the start of expression. Maybe you forget a part of expression?")
+                        value = value[1:]
+                        continue
+
+                    elif value[first_negate-1] == "l" or value[first_negate-1] == "f":  # this "-" is not a substraction # f- is not implemented yet but suseptible to change
+                        value = value[first_negate+1:]
+                        continue
+                    else:
+                        return True
+
+            return False
+
+
 
         def control_math() -> None:
             """If forbiden_math is True, raise SmartError if there is math in the value."""
@@ -482,10 +508,41 @@ def compile_smart(
                 except:
                     smart_error(f"Error with math '+' : '{value}'", set_error=set_error_exception)
 
-            elif in_code("-", value):    # subtraction
+            elif is_substraction(value):    # subtraction
                 control_math()
                 try:
-                    value_1, value_2 = split_code(value, "-", max_split=1)
+                    # split the value, and not split the negative sign of long int (ex: l-2)
+                    split_index = 0
+                    value_split = value
+                    removed_part = ""
+                    while split_index < len(value):
+                        first_index = find_code("-", value_split)
+
+                        if first_index == -1:
+                            logging.warning("The character '-' was not found on the expression.")
+                            break
+
+                        elif first_index == 0:
+                            logging.warning("The character '-' was found at the start of expression of substraction.")
+                            value_split = value_split[1:]
+                            removed_part += "-"
+
+                        elif value_split[first_index-1] == "l" or value_split[first_index-1] == "f":  # this "-" is not a substraction # f- is not implemented yet but suseptible to change
+                            removed_part += value_split[:first_index+1]
+                            value_split = value_split[first_index+1:]
+
+
+                        else:  # the substraction '-' was found
+                            split_index += first_index
+                            break
+
+                        split_index += len(removed_part) # problème : plusieurs signe ignorée fausseront le prochaine index
+
+                    try:
+                        value_1 = value[:split_index]
+                        value_2 = value[split_index+1:]
+                    except IndexError:
+                        smart_error(f"Error: impossible to split the 2 part of expression '{value}'. Maybe a part of expression is missing?")
 
                     hex_value_1 = set_on_A_value(value_1, recursiv_value=True)
 
@@ -848,7 +905,7 @@ def compile_smart(
                 # the result is on ~{var_name_variable_res}
                 for i in range(compiler_data_run.advanced_value_len):
                     code_hex_sum_long += f"{Hex.LDA(Mode.ABS)} {address_for_RAM(get_variable(var_name_variable_res).ram_adress + i)} {Hex.STA(Mode.ABS)} {address_for_RAM(start_adress + i)} "
-                
+
                 add_adress_sum += 6 * compiler_data_run.advanced_value_len
 
                 if add_adress:
@@ -975,7 +1032,7 @@ def compile_smart(
                 address_counter += 3 * compiler_data_run.advanced_value_len
 
             return code_list
-        
+
         elif string_or_variable.startswith("l"):    # long int signed
             long_int = string_or_variable[1:]
 
@@ -1001,7 +1058,7 @@ def compile_smart(
                 bin_long_int = bin_long_int.replace("2", "1")
                 long_int_value = int(bin_long_int, 2) + 1
 
-            
+
             hex_long_int = hex(long_int_value)[2:].upper()
 
             if len(hex_long_int) % 2 != 0:
