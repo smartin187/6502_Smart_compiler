@@ -6,6 +6,7 @@ Function:
 - split_code
 - replace_code
 - in_code
+- find_code
 - good_variable_name
 - EscapeChar
 
@@ -198,6 +199,46 @@ def in_code(
             i += 1
 
     return False
+
+
+
+def find_code(
+        substring: str,
+        code: str,
+        string: tuple[tuple[str, str], ...] = (("'", "'"), ('"', '"'), ("[", "]"))
+    ) -> int:
+    """Find substring in code, but ignore if it is in a str or char Smart Value as in_code.
+    Returns the index of the first occurrence outside strings, or -1 if not found."""
+
+    if code == "" or substring == "":
+        return -1
+
+    on_str = False
+    open_str = ""
+    i = 0
+
+    while i < len(code):
+        char = code[i]
+
+        if not on_str:
+            for open_quote, close_quote in string:
+                if char == open_quote:
+                    on_str = True
+                    open_str = close_quote
+                    i += 1
+                    break
+            else:
+                if code[i:i+len(substring)] == substring:
+                    return i
+                i += 1
+        else:
+            if char == open_str:
+                on_str = False
+
+            i += 1
+
+    return -1
+
 
 counter_adress_value = 0        # the relative address used by set_one_A_value. Be careful with this value.
 
