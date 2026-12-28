@@ -757,13 +757,13 @@ try:
                 output="OKOK"
             ),
             Test(
-                "Operator l-",
+                "Operator l_",
                 code="""
                     import "advanced_number/long_int.sma";
 
                     ~long_int_1 = l2000;
                     ~long_int_2 = l1000;
-                    ~result_long_int = ~long_int_1 l- ~long_int_2;
+                    ~result_long_int = ~long_int_1 l_ ~long_int_2;
 
                     if ~result_long_int == l1000 {;
                         print: "OK";
@@ -778,7 +778,7 @@ try:
                 code="""
                     import "advanced_number/long_int.sma";
 
-                    ~result_long_int = l2000 l- l3000;
+                    ~result_long_int = l2000 l_ l3000;
 
                     if ~result_long_int == l-1000 {;
                         print: "OK";
@@ -789,25 +789,25 @@ try:
                 output="OK"
             ),
             Test(
-                "Operator l- with negative numbers",
+                "Operator l_ with negative numbers",
                 code="""
                     import "advanced_number/long_int.sma";
 
-                    ~result = l-1000 l- l500;
+                    ~result = l-1000 l_ l500;
                     if ~result == l-1500 {;
                         print: "OK";
                     } else {;
                         print: "KO";
                     }
 
-                    ~result = l1000 l- l-500;
+                    ~result = l1000 l_ l-500;
                     if ~result == l1500 {;
                         print: "OK";
                     } else {;
                         print: "KO";
                     }
 
-                    ~result = l-1000 l- l-500;
+                    ~result = l-1000 l_ l-500;
                     if ~result == l-500 {;
                         print: "OK";
                     } else {;
@@ -817,21 +817,21 @@ try:
                 output="OKOKOK"
             ),
             Test(
-                "Overflow long int with l-",
+                "Overflow long int with l_",
                 code=f"""
                     import "advanced_number/long_int.sma";
 
                     ~max_value = l{2**(21*8-1) - 1};
                     ~min_value = l-{2**(21*8-1)};
 
-                    ~result = ~max_value l- l-1;
+                    ~result = ~max_value l_ l-1;
                     if ~result == ~min_value [;
                         print: "OK";
                     }} else {{;
                         print: "KO";
                     }}
 
-                    ~result = ~min_value l- l1;
+                    ~result = ~min_value l_ l1;
                     if ~result == ~max_value [;
                         print: "OK";
                     }} else {{;
@@ -841,11 +841,11 @@ try:
                 output="OKOK"
             ),
             Test(
-                "operator l- without lib",
+                "operator l_ without lib",
                 code="""
                     ~long_int_1 = l2000;
                     ~long_int_2 = l1000;
-                    ~result_long_int = ~long_int_1 l- ~long_int_2;
+                    ~result_long_int = ~long_int_1 l_ ~long_int_2;
                 """,
                 sucess=False
             ),
