@@ -62,6 +62,10 @@ class EscapeChar:
     DOUBLE_SLASH = "\\\\"
     PLACE_HOLDER_SLASH = "`smart_double_slash"                  # set ` because this character is not used in str / char value.
 
+class FunctionAdvancedNumber:
+    """The name of function for the advanced number operator (l+, l-)."""
+    LONG_OPERATOR = {"add": "l+", "sub": "l-"}
+    LONG_INT_SIGNED = {"l+": "add_long_int", "l-": "sub_long_int"}
 
 # base value -------------------------------
 

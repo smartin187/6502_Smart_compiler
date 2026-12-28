@@ -846,9 +846,9 @@ def compile_smart(
         string_or_variable = replace_code(string_or_variable, " ", "")
 
         if compiler_data_run.plugin_int:
-            if in_code("l+", string_or_variable) or in_code("l-", string_or_variable):   # operation with 2 long int
+            if in_code(compiler_data_run.FunctionAdvancedNumber.LONG_OPERATOR["add"], string_or_variable) or in_code(compiler_data_run.FunctionAdvancedNumber.LONG_OPERATOR["sub"], string_or_variable):   # operation with 2 long int
 
-                for operator in ("l+", "l-"):
+                for operator in (compiler_data_run.FunctionAdvancedNumber.LONG_OPERATOR["add"], compiler_data_run.FunctionAdvancedNumber.LONG_OPERATOR["sub"]):
                     if in_code(operator, string_or_variable):
                         operator_long_int = operator
                         function_operator = compiler_data_run.FunctionAdvancedNumber.LONG_INT_SIGNED[operator]
