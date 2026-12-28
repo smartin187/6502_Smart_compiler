@@ -38,15 +38,23 @@ Smart comments use two slashes: `//`. Everything that follows on the same line i
 
 #### Value types
 
-There are currently two value types: a hexadecimal value and a char (a single character).
+On Smart, they are 2 value types: simple and advanced.
+- The simple value are saved on 1 byte, it can be and boolean, integer beetween 0 and 255, or a character.
+- The advanced value are saved on some bytes, by default 21 bytes (can be changed, **but changer for all advanced values**). It can be used for string, list of simple value, or long int number (signed).
 
-_Simple value (on 1 byte):_
+> The 2 value types have different representation:
+> - For the simple value, they are boolean, integer, character
+> - For the advanced value, they are string, list of simple value, long int number (signed).
 
-##### `bool` value
+> **But it is the same value type**. You can set on a variable for simple value `'A'` and next `1`, or you can do `'A' + 1 + True`.
+
+##### Simple value (on 1 byte):
+
+###### `bool` value
 
 Can be `True` or `False` (upper case in first character).
 
-##### `hex` value
+###### `hex` value
 
 This value is a 1-byte hexadecimal number, ranging from `00` to `FF`.
 
@@ -54,12 +62,12 @@ This value is a 1-byte hexadecimal number, ranging from `00` to `FF`.
 - `0x00`
 - `0x41`
 
-##### `int` value
+###### `int` value
 
 This value is between 0 and 255.
 
 
-##### `char` value
+###### `char` value
 
 This value is a 1-byte character. Here is the list of allowed characters:
 
@@ -74,11 +82,9 @@ Examples:
 
 ---
 
-_advanced value (on some bytes):_
+##### Advanced value (on some bytes):
 
-##### `str` (string of `char`) and `list`
-
-This value is saved by default on 21 bytes, so the max length of a `str` of `list` is 21 characters if you don't [change the default value](#change-the-size-of-advanced-value).
+This value is saved by default on 21 bytes, so the max length of an advanced value is 21 characters if you don't [change the default value](#change-the-size-of-advanced-value).
 
 ###### `str` value
 
@@ -1232,5 +1238,3 @@ Copyright (c) 2026 smartin187
 An extension for VS Code set a coloration for Smart language.
 
 Go to the repository: [smart_smartykit_vscode_extension-cpmpr](https://github.com/smartin187/smart_smartykit_vscode_extension-cpmpr).
-
-
