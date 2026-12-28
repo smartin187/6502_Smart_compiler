@@ -756,6 +756,99 @@ try:
                 """,
                 output="OKOK"
             ),
+            Test(
+                "Operator l-",
+                code="""
+                    import "advanced_number/long_int.sma";
+
+                    ~long_int_1 = l2000;
+                    ~long_int_2 = l1000;
+                    ~result_long_int = ~long_int_1 l- ~long_int_2;
+
+                    if ~result_long_int == l1000 {;
+                        print: "OK";
+                    } else {;
+                        print: "KO";
+                    }
+                """,
+                output="OK"
+            ),
+            Test(
+                "Direct values for long int -",
+                code="""
+                    import "advanced_number/long_int.sma";
+
+                    ~result_long_int = l2000 l- l3000;
+
+                    if ~result_long_int == l-1000 {;
+                        print: "OK";
+                    } else {;
+                        print: "KO";
+                    }
+                """,
+                output="OK"
+            ),
+            Test(
+                "Operator l- with negative numbers",
+                code="""
+                    import "advanced_number/long_int.sma";
+
+                    ~result = l-1000 l- l500;
+                    if ~result == l-1500 {;
+                        print: "OK";
+                    } else {;
+                        print: "KO";
+                    }
+
+                    ~result = l1000 l- l-500;
+                    if ~result == l1500 {;
+                        print: "OK";
+                    } else {;
+                        print: "KO";
+                    }
+
+                    ~result = l-1000 l- l-500;
+                    if ~result == l-500 {;
+                        print: "OK";
+                    } else {;
+                        print: "KO";
+                    }
+                """,
+                output="OKOKOK"
+            ),
+            Test(
+                "Overflow long int with l-",
+                code=f"""
+                    import "advanced_number/long_int.sma";
+
+                    ~max_value = l{2**(21*8-1) - 1};
+                    ~min_value = l-{2**(21*8-1)};
+
+                    ~result = ~max_value l- l-1;
+                    if ~result == ~min_value [;
+                        print: "OK";
+                    }} else {{;
+                        print: "KO";
+                    }}
+
+                    ~result = ~min_value l- l1;
+                    if ~result == ~max_value [;
+                        print: "OK";
+                    }} else {{;
+                        print: "KO";
+                    }}
+                """.replace("[", "{").replace("]", "}"),
+                output="OKOK"
+            ),
+            Test(
+                "operator l- without lib",
+                code="""
+                    ~long_int_1 = l2000;
+                    ~long_int_2 = l1000;
+                    ~result_long_int = ~long_int_1 l- ~long_int_2;
+                """,
+                sucess=False
+            ),
             # --- advanced 2d lib ---
             Test(
                 "Advanced 2D",

@@ -846,8 +846,15 @@ def compile_smart(
         string_or_variable = replace_code(string_or_variable, " ", "")
 
         if compiler_data_run.plugin_int:
-            if in_code("l+", string_or_variable):   # add 2 long int
-                long_int_1, long_int_2 = split_code(string_or_variable, "l+", max_split=1)
+            if in_code("l+", string_or_variable) or in_code("l-", string_or_variable):   # operation with 2 long int
+
+                for operator in ("l+", "l-"):
+                    if in_code(operator, string_or_variable):
+                        operator_long_int = operator
+                        function_operator = compiler_data_run.FunctionAdvancedNumber.LONG_INT_SIGNED[operator]
+                        break
+
+                long_int_1, long_int_2 = split_code(string_or_variable, operator_long_int, max_split=1)
 
                 code_hex_sum_long = ""
                 add_adress_sum = 0
@@ -886,17 +893,17 @@ def compile_smart(
 
                 code_hex_sum_long += hex_parameters(
                     function_name_usr,
-                    "add_long_int",
+                    function_operator,
                     FUNCTION_ARG
                 )
-                text_code_call = f"!smart_call_func|{"add_long_int"}"
+                text_code_call = f"!smart_call_func|{function_operator}"
                 add_adress_sum += 3
 
                 function_replace.append(text_code_call)
                 code_hex_sum_long += text_code_call
 
                 hex_code_ptr_func, adress_delta = code_ptr_func(
-                    "add_long_int",
+                    function_operator,
                     FUNCTION_ARG
                 )
                 code_hex_sum_long += hex_code_ptr_func
