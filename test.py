@@ -615,6 +615,91 @@ try:
                 """,
                 output="OK"
             ),
+            Test(
+                "Tow complement of 1",
+                code="""
+                    import "advanced_number/long_int.sma";
+
+                    ~source = l1;
+                    ~result = [];
+                    twos_complement_long_int: ~source, ~result;
+
+                    if ~result == l-1 {;
+                        print: "OK";
+                    } else {;
+                        print: "ERROR";
+                    }
+                """,
+                output="OK"
+            ),
+            Test(
+                "Tow complement of -1",
+                code="""
+                    import "advanced_number/long_int.sma";
+
+                    ~source = l-1;
+                    ~result = [];
+                    twos_complement_long_int: ~source, ~result;
+
+                    if ~result == l1 {;
+                        print: "OK";
+                    } else {;
+                        print: "ERROR";
+                    }
+                """,
+                output="OK"
+            ),
+            Test(
+                "Tow complement of 0",
+                code="""
+                    import "advanced_number/long_int.sma";
+
+                    ~source = l0;
+                    ~result = [];
+                    twos_complement_long_int: ~source, ~result;
+
+                    if ~result == l0 {;
+                        print: "OK";
+                    } else {;
+                        print: "ERROR";
+                    }
+                """,
+                output="OK"
+            ),
+            Test(
+                "Tow complement function test",
+                code="""
+                    import "advanced_number/long_int.sma";
+
+                    ~source = l65536;
+                    ~result = [];
+                    twos_complement_long_int: ~source, ~result;
+
+                    if ~result == l-65536 {;
+                        print: "OK";
+                    } else {;
+                        print: "ERROR";
+                    }
+                """,
+                output="OK"
+            ),
+            Test(
+                "Tow complement of a multi-byte negative number",
+                code="""
+                    import "advanced_number/long_int.sma";
+
+                    ~source = l-65536;
+                    ~result = [];
+                    twos_complement_long_int: ~source, ~result;
+
+                    if ~result == l65536 {;
+                        print: "OK";
+                    } else {;
+                        print: "ERROR";
+                    }
+                """,
+                output="OK"
+            ),
             # --- advanced 2d lib ---
             Test(
                 "Advanced 2D",

@@ -21,13 +21,35 @@ def add_long_int: ~long_int_1, ~long_int_2, *~result_long_int {;
                 }
             }
         }
-        
+
 
         if .result < .byte_1 {;
             .carry = 1;
         }
         if .result < .byte_2 {;
             .carry = 1;
+        }
+
+        .byte_counter--;
+    }
+}
+
+def twos_complement_long_int: ~long_int, *~result_long_int_tow_complement {;
+    .byte_counter = ADVANCED_LEN - 1;
+    .carry = 1;
+
+    while .byte_counter != 255 {;
+        .byte_value = ~long_int[.byte_counter];
+
+        if .carry == 1 {;
+            if .byte_value == 0 {;
+                ~result_long_int_tow_complement[.byte_counter] = 0;
+            } else {;
+                ~result_long_int_tow_complement[.byte_counter] = 255 - .byte_value + 1;
+                .carry = 0;
+            }
+        } else {;
+            ~result_long_int_tow_complement[.byte_counter] = 255 - .byte_value;
         }
 
         .byte_counter--;
