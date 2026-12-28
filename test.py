@@ -1700,6 +1700,15 @@ try:
                 print: 'A' + 1 + True;
             """,
             output="C"
+        ),
+        Test(
+            "Compare simple and advanced value error",
+            code="""
+                .bool = 1 == "STRING";
+                .bool = l10 == 10;
+                print: "ERROR";
+            """,
+            sucess=False
         )
     )
 
