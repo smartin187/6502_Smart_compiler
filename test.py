@@ -700,6 +700,62 @@ try:
                 """,
                 output="OK"
             ),
+            Test(
+                "Substraction of 2 long int",
+                code="""
+                    import "advanced_number/long_int.sma";
+
+                    ~my_long_int_1 = l1000;
+                    ~my_long_int_2 = l500;
+
+                    ~result = l0;
+
+                    sub_long_int: ~my_long_int_1, ~my_long_int_2, ~result;
+
+                    if ~result == l500 {;
+                        print: "OK";
+                    } else {;
+                        print: "KO";
+                    }
+
+                    ~my_long_int_1 = l6546846;
+                    ~my_long_int_2 = l9879135468;
+
+                    ~result = l0;
+
+                    sub_long_int: ~my_long_int_1, ~my_long_int_2, ~result;
+
+                    if ~result == l-9872588622 {;
+                        print: "OK";
+                    } else {;
+                        print: "KO";
+                    }
+                """,
+                output="OKOK"
+            ),
+            Test(
+                "Substraction with negative numbers",
+                code="""
+                    import "advanced_number/long_int.sma";
+
+                    ~result = l0;
+                    sub_long_int: l-1000, l500, ~result;
+                    if ~result == l-1500 {;
+                        print: "OK";
+                    } else {;
+                        print: "KO";
+                    }
+
+                    ~result = l0;
+                    sub_long_int: l-6546546, l-23168767659, ~result;
+                    if ~result == l23162221113 {;
+                        print: "OK";
+                    } else {;
+                        print: "KO";
+                    }
+                """,
+                output="OKOK"
+            ),
             # --- advanced 2d lib ---
             Test(
                 "Advanced 2D",

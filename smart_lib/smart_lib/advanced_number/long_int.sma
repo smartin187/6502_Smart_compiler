@@ -55,3 +55,16 @@ def twos_complement_long_int: ~long_int, *~result_long_int_tow_complement {;
         .byte_counter--;
     }
 }
+
+def sub_long_int: ~long_int_1_sub, ~long_int_2_sub, *~result_long_int_sub {;
+    // subtract long_int_2 from long_int_1
+
+    // for substract, do: x + (-y):
+    // long_int_1 + (twos complement of long_int_2)
+
+    ~twos_complement_long_int_res = l0;
+
+    twos_complement_long_int: ~long_int_2_sub, ~twos_complement_long_int_res;
+
+    add_long_int: ~long_int_1_sub, ~twos_complement_long_int_res, ~result_long_int_sub;
+}
