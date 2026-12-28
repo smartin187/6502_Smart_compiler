@@ -1693,6 +1693,13 @@ try:
             print: 'E';
         """,
         output="OK"
+        ),
+        Test(
+            "Different representation of simple value",
+            code="""
+                print: 'A' + 1 + True;
+            """,
+            output="C"
         )
     )
 
