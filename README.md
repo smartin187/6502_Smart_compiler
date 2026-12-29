@@ -417,6 +417,11 @@ You can also change value of an index on advanced variable:
 ~var[index] = 'A';
 ```
 
+> **Carful**: on Smart, advanced value can be used for string (`str`), `list`, but also for long int number. If an advanced variable have a long int number, you can change the value of an index, **so you edit the number**.
+> For exemple, for the long int `l16549`, the advanced value is `[0x00 ... 0x00, 0x40, 0xA5]` as `list` value. So if you do `~var[-1] = 0xA6`, the long int number is changed to `l16550`.
+> **Please** don't change the value of an index for the long int number.
+> Only, you can do `.x = ~long_int[-1]` if you like to convert the long int value to a simple value **AND** to the long int value is smaller than 256 (else the simple value will be a truncated version of the long int).
+
 #### Increment and decrement variable
 
 You can set `++` or `--` after a variable for increment or decrement the variable.
@@ -460,39 +465,80 @@ Operator are the mathematical operator and logic operator.
 
 They are operator for simple value or for advanced value. Only `==` exist for simple and advanced value, but you can't compare a simple value with an advanced value.
 
-##### Addition `+`
+##### Operator for simple value
+
+###### Addition `+`
 
 Add tow value.
 
 > Note: if the result exceeds 255, the carry flag is set to 1.
 
-##### Substraction `-`
+###### Substraction `-`
 
 Substract tow values.
 
-##### Multiplication `*`
+###### Multiplication `*`
 
 Multiply tow values
 
-##### Division `/`
+###### Division `/`
 
 Division integer of 2 values. The result is round for a integer result.
 
 Set a [runtime error](#runtime-error) if division by 0.
 
-##### modulo `%`
+###### modulo `%`
 
 Return the modulo of 2 values.
 
 Set a [runtime error](#runtime-error) if modulo by 0.
 
-##### equality `==`
+##### Operator for advanced value
+
+**Careful**: some operator for advanced value are not totally native for Smart. For the long int operator, you need to import a library for this operator:
+```Smart
+import "advanced_number/long_int.sma";
+```
+
+###### Long int addition `l+`
+
+Add 2 long int value. You need to import the long int library first.
+
+> If the result exceed the max of min value of long int, the long int value return to the min or max value:
+
+```Smart
+import "advanced_number/long_int.sma";
+~result = l20000 l+ l1000;
+if ~result == l21000{;
+    print: "THE RESULT IS GOOD!";
+}
+```
+
+###### Long int subtraction `l_`
+
+Subtract 2 long int value. You need to import the long int library first.
+
+> If the result exceed the max of min value of long int, the long int value return to the min or max value:
+
+```Smart
+import "advanced_number/long_int.sma";
+~result = l20000 l_ l1000;
+if ~result == l19000{;
+    print: "THE RESULT IS GOOD!";
+}
+```
+
+> Note: the operator is `l_` and not `l-`.
+
+##### Operator for advanced value or simple value
+
+###### equality `==`
 
 Compare 2 value, return True if value are equal False else.
 
 > This value can be an advanced value. If it is the case, the advanced value can't be compared to an other value type.
 
-###### Example
+####### Example
 
 ```Smart
 .a = "ABC" == "ABC";

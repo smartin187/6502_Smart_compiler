@@ -1709,6 +1709,57 @@ try:
                 print: "ERROR";
             """,
             sucess=False
+        ),
+        Test(
+            "Long int test",
+            code="""
+                ~my_long_int = l98794612316549;
+                if ~my_long_int == l98794612316549 {;
+                    print: "THE LONG INT IS GOOD!";
+                }
+            """,
+            output="THE LONG INT IS GOOD!"
+        ),
+        Test(
+            "Simple comparator",
+            code="""
+                .a = "ABC" == "ABC";
+                print: .a + '0';
+                .b = l1649 == l1649;
+                print: .b + '0';
+                .c = 10 == 10;
+                print: .c + '0';
+                .d = 'A' == 65;
+                print: .d + '0';
+            """,
+            output="1111"
+        ),
+        Test(
+            "Long int addition",
+            code="""
+                import "advanced_number/long_int.sma";
+                ~result = l20000 l+ l1000;
+                if ~result == l21000{;
+                    print: "THE RESULT IS GOOD!";
+                }
+            """,
+            output="THE RESULT IS GOOD!"
+        ),
+        Test(
+            "Import advanced number lib long int",
+            code='import "advanced_number/long_int.sma";print: "OK";',
+            output="OK"
+        ),
+        Test(
+            "Long int substraction",
+            code="""
+                import "advanced_number/long_int.sma";
+                ~result = l20000 l_ l1000;
+                if ~result == l19000{;
+                    print: "THE RESULT IS GOOD!";
+                }
+            """,
+            output="THE RESULT IS GOOD!"
         )
     )
 
