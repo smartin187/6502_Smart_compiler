@@ -62,10 +62,11 @@ This value is a 1-byte hexadecimal number, ranging from `00` to `FF`.
 - `0x00`
 - `0x41`
 
+If work as `int` value.
+
 ###### `int` value
 
 This value is between 0 and 255.
-
 
 ###### `char` value
 
@@ -121,7 +122,7 @@ F-string start with `F` and have `{}` for add a simple value.
 
 **Index on advanced value:**
 
-See the documentation of [advanced variable](#indexing-on-advanced-variable-list-or-str) for indexing on advanced value (`list` or `str` value).
+See the documentation of [advanced variable](#indexing-on-advanced-variable-list-or-str) for indexing on advanced value (`list` or `str`).
 
 ###### `long int` value
 
@@ -375,11 +376,11 @@ compiletime advanced max 15; // Error
 
 On Smart, they are 2 variables type: simple and advanced.
 
-Simple variable can be used for [`bool` value](#bool-value), [`hex` value](#hex-value), [`int` value](#int-value), and [`char` value](#char-value).
+Simple variable can be used for simple value ([`bool` value](#bool-value), [`hex` value](#hex-value), [`int` value](#int-value), and [`char` value](#char-value)).
 
-Advanced value can be used for [`str` value](#str-string-of-char).
+Advanced variable can be used for advanced value ([`str` value](#str-value), [`list` value](#list-value), and [`long int` value](#long-int-value)).
 
->Careful: advanced value need a lot of memory!
+> **Careful**: advanced value need a lot of memory!
 
 ##### Simple variable
 
@@ -432,7 +433,7 @@ You can set `++` or `--` after a variable for increment or decrement the variabl
 .my_variable--; // decrement .my_variable to 1
 ```
 
-You can increment or decrement on a simple variable or on an index of advanced variable (`list` or `str`).
+You can increment or decrement on a simple variable or on an index of advanced variable.
 
 > **Actually, the runtime value for index for increment or decrement is not implemented...**
 
@@ -629,7 +630,7 @@ On `while` loop, you can use [`break`](#break) and [`continue`](#continue) keywo
 
 ##### `for` loop
 
-The for loop repeats a block of code from a start value to an end value with a step, or iterate on an advanced value (`str` or `list`).
+The for loop repeats a block of code from a start value to an end value with a step, or iterate on an advanced value.
 
 > It the loop iterate on advanced value, the loop repeats the size of advanced value times (the default length of advanced value is 21).
 
@@ -772,7 +773,7 @@ They are return-function and function. If the function is a return-function, you
 
 This function prints a character to the screen.
 
-The value can be a `char`. It can also be a `hex` or `int` (in which case the ASCII code is used), and you can also use a `str`.
+The value can be a `char`. It can also be a `int` (in which case the ASCII code is used), and you can also use an advanced value (`str` recommended). If you print an advanced value, it prints all byte of advanced value as ASCII code, so if the advanced value is a `str`, it prints the characters.
 
 **Example**
 
@@ -911,7 +912,7 @@ def f: .arg1, .arg2{;
 f: 1, 2;
 ```
 
-A parameter of a function can also be a advanced value (`str` or `list`):
+A parameter of a function can also be a advanced value:
 
 ```
 def f: ~arg1, ~arg2{;
