@@ -111,7 +111,7 @@ F-string start with `F` and have `{}` for add a simple value.
 
 ###### `list` value
 
-`list` value is an other representation of `str` value.
+`list` value is an other representation of advanced value value.
 
 `list` start with `[` and end with `]`. Inside, you can add simple value separated by `,`.
 
@@ -119,9 +119,41 @@ F-string start with `F` and have `{}` for add a simple value.
 [SIMPLE_VALUE,SIMPLE_VALUE] // you can set by default 21 element (simple value) in advanced value.
 ```
 
-###### Index on `list` or `str`
+**Index on advanced value:**
 
-See the documentation of [advanced variable](#indexing-on-advanced-variable-list-or-str) for indexing on `list` or `str` value.
+See the documentation of [advanced variable](#indexing-on-advanced-variable-list-or-str) for indexing on advanced value (`list` or `str` value).
+
+###### `long int` value
+
+The long int value is an integer, signed.
+
+**Syntax:** the long int signed start with `l`, next the number. The number can be negative.
+```Smart
+l1;
+l-5;
+l999999999;
+```
+
+> The operator for long int are not the same as simple value operator. See [operator](#operator) for more information.
+
+**The value can be beetween:**
+- By default, with 21 for advanced value:
+
+  Minimum: `-(2^(21 * 8 - 1)) = -187072209578355573530071658587684226515959365500928`
+  Maximum: `2^(21 * 8 - 1) - 1 = 187072209578355573530071658587684226515959365500927`
+
+- If you change the size of advanced value, the minimum and maximum change. `L` is the length of advanced value in bytes:
+
+  Minimum: `-(2^(L * 8 - 1))`
+  Maximum: `2^(L * 8 - 1) - 1`
+
+**Exemple:**
+```Smart
+~my_long_int = l98794612316549;
+if ~my_long_int == l98794612316549 {;
+    print: "THE LONG INT IS GOOD!";
+}
+```
 
 ##### Change the size of advanced value
 
@@ -426,50 +458,50 @@ You can then use [`goto`](#goto).
 
 Operator are the mathematical operator and logic operator.
 
-For all operator, all value are accepted. If the value is a char, the value used is the ASCII code.
+They are operator for simple value or for advanced value. Only `==` exist for simple and advanced value, but you can't compare a simple value with an advanced value.
 
-**Warning**: `str` value are not accepted, except for `==` operator.
-
-##### `+`
+##### Addition `+`
 
 Add tow value.
 
->Note: if the result exceeds 255, the carry flag is set to 1.
+> Note: if the result exceeds 255, the carry flag is set to 1.
 
-##### `-`
+##### Substraction `-`
 
 Substract tow values.
 
-##### `*`
+##### Multiplication `*`
 
 Multiply tow values
 
-##### `/`
+##### Division `/`
 
 Division integer of 2 values. The result is round for a integer result.
 
 Set a [runtime error](#runtime-error) if division by 0.
 
-##### `%` (modulo)
+##### modulo `%`
 
 Return the modulo of 2 values.
 
 Set a [runtime error](#runtime-error) if modulo by 0.
 
-##### `==` (equality)
+##### equality `==`
 
 Compare 2 value, return True if value are equal False else.
 
->This value can be `str`. If it is the case, the `str` can't be compared to an other value type.
+> This value can be an advanced value. If it is the case, the advanced value can't be compared to an other value type.
 
-##### Example
+###### Example
 
 ```Smart
-.x = 1 + 1;
+.a = "ABC" == "ABC";
 
-.y = 10 == 10;
+.b = l1649 == l1649;
 
-.z = 'A' == 65
+.c = 10 == 10;
+
+.d = 'A' == 65;
 ```
 
 #### Condition
