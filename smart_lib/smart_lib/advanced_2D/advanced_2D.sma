@@ -3,10 +3,12 @@
 // ["AA", "BB"] // list of string
 // [l1000, l2000] // list of long int
 
+// ~~~~~~~~ Change this 2 lines if you need another length of advanced value ~~~~~~~~
 compiletime define ADVANCED_INTERNAL_LEN to 2;
 compiletime advanced min 22;    // ADVANCED_INTERNAL_LEN * advanced length if need the same length of x and y (the same length of advanced value and of the value on the advanced value)
                                 // If you need to have a different length of x and y, you can change this value.
                                 // Default: 22, so the x and y have different length.
+// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .first_index = 0;
 
@@ -52,4 +54,3 @@ def set_advanced_2d_base: *~advanced_2d_set_base, .advanced_2d_x_set_base, ~valu
         .counter++;
     }
 }
-
