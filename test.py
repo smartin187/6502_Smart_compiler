@@ -582,10 +582,10 @@ try:
 
                     ~comparator = l-{2**(21*8-1)};
 
-                    if ~result_long_int == ~comparator [;
+                    if ~result_long_int == ~comparator {{;
                         print: "OK";
-                    ]
-                """.replace("[", "{").replace("]", "}"),
+                    }}
+                """,
                 output="OK"
             ),
             Test(
@@ -596,10 +596,10 @@ try:
                     ~long_int_2 = l1;
                     ~result_long_int = ~long_int_1 l+ ~long_int_2;
 
-                    if ~result_long_int == l-{2**(21*8-1)} [;
+                    if ~result_long_int == l-{2**(21*8-1)} {{;
                         print: "OK";
-                    ]
-                """.replace("[", "{").replace("]", "}"),
+                    }}
+                """,
                 output="OK"
             ),
             Test(
@@ -825,19 +825,19 @@ try:
                     ~min_value = l-{2**(21*8-1)};
 
                     ~result = ~max_value l_ l-1;
-                    if ~result == ~min_value [;
+                    if ~result == ~min_value {{;
                         print: "OK";
                     }} else {{;
                         print: "KO";
                     }}
 
                     ~result = ~min_value l_ l1;
-                    if ~result == ~max_value [;
+                    if ~result == ~max_value {{;
                         print: "OK";
                     }} else {{;
                         print: "KO";
                     }}
-                """.replace("[", "{").replace("]", "}"),
+                """,
                 output="OKOK"
             ),
             Test(
