@@ -848,255 +848,258 @@ def compile_smart(
             for operator in compiler_data_run.FunctionAdvancedNumber.LONG_OPERATOR.values():
                 if in_code(operator, string_or_variable):
                     logging.warning(f"You use the operator '{operator}' on an advanced value expression, but the module 'long_int.sma' was not imported.")
-                    message += f"\nMaybe you forget to import the module 'long_int.sma' for use the operator '{operator}'?"
+                    message += f"\n{Colors.YELLOW}Maybe you forget to import the module 'long_int.sma' for use the operator '{operator}'?{Colors.RESET}"
             smart_error(message)
 
-        string_or_variable = replace_code(string_or_variable, " ", "")
+        try:
+            string_or_variable = replace_code(string_or_variable, " ", "")
 
-        if compiler_data_run.plugin_int:
-            if in_code(compiler_data_run.FunctionAdvancedNumber.LONG_OPERATOR["add"], string_or_variable) or in_code(compiler_data_run.FunctionAdvancedNumber.LONG_OPERATOR["sub"], string_or_variable):   # operation with 2 long int
+            if compiler_data_run.plugin_int:
+                if in_code(compiler_data_run.FunctionAdvancedNumber.LONG_OPERATOR["add"], string_or_variable) or in_code(compiler_data_run.FunctionAdvancedNumber.LONG_OPERATOR["sub"], string_or_variable):   # operation with 2 long int
 
-                for operator in (compiler_data_run.FunctionAdvancedNumber.LONG_OPERATOR["add"], compiler_data_run.FunctionAdvancedNumber.LONG_OPERATOR["sub"]):
-                    if in_code(operator, string_or_variable):
-                        operator_long_int = operator
-                        function_operator = compiler_data_run.FunctionAdvancedNumber.LONG_INT_SIGNED[operator]
-                        break
+                    for operator in (compiler_data_run.FunctionAdvancedNumber.LONG_OPERATOR["add"], compiler_data_run.FunctionAdvancedNumber.LONG_OPERATOR["sub"]):
+                        if in_code(operator, string_or_variable):
+                            operator_long_int = operator
+                            function_operator = compiler_data_run.FunctionAdvancedNumber.LONG_INT_SIGNED[operator]
+                            break
 
-                long_int_1, long_int_2 = split_code(string_or_variable, operator_long_int, max_split=1)
+                    long_int_1, long_int_2 = split_code(string_or_variable, operator_long_int, max_split=1)
 
-                code_hex_sum_long = ""
-                add_adress_sum = 0
+                    code_hex_sum_long = ""
+                    add_adress_sum = 0
 
-                var_name_variable_tmp_1 = f"smart_long_int_{compiler_data_run.not_used_ram}_smart_sys_add_long_int_value_plugin_int_1"
-                compiler_data_run.not_used_ram += 1
+                    var_name_variable_tmp_1 = f"smart_long_int_{compiler_data_run.not_used_ram}_smart_sys_add_long_int_value_plugin_int_1"
+                    compiler_data_run.not_used_ram += 1
 
-                advanced_obj_1 = smart_obj.SmartStr(var_name_variable_tmp_1, adress_var)
+                    advanced_obj_1 = smart_obj.SmartStr(var_name_variable_tmp_1, adress_var)
 
-                make_variable(advanced_obj_1, var_name_variable_tmp_1, True)
+                    make_variable(advanced_obj_1, var_name_variable_tmp_1, True)
 
-                # ajouter l'adresse des set_on_ram_str
+                    # ajouter l'adresse des set_on_ram_str
 
-                hex_long_int_1 = set_on_ram_str(long_int_1, advanced_obj_1.ram_adress, add_adress=False)
-                code_hex_sum_long += hex_long_int_1
-                add_adress_sum += hex_long_int_1.count(" ")
+                    hex_long_int_1 = set_on_ram_str(long_int_1, advanced_obj_1.ram_adress, add_adress=False)
+                    code_hex_sum_long += hex_long_int_1
+                    add_adress_sum += hex_long_int_1.count(" ")
 
-                var_name_variable_tmp_2 = f"smart_long_int_{compiler_data_run.not_used_ram}_smart_sys_add_long_int_value_plugin_int_2"
-                compiler_data_run.not_used_ram += 1
+                    var_name_variable_tmp_2 = f"smart_long_int_{compiler_data_run.not_used_ram}_smart_sys_add_long_int_value_plugin_int_2"
+                    compiler_data_run.not_used_ram += 1
 
-                advanced_obj_2 = smart_obj.SmartStr(var_name_variable_tmp_2, adress_var)
+                    advanced_obj_2 = smart_obj.SmartStr(var_name_variable_tmp_2, adress_var)
 
-                make_variable(advanced_obj_2, var_name_variable_tmp_2, True)
+                    make_variable(advanced_obj_2, var_name_variable_tmp_2, True)
 
-                hex_long_int_2 = set_on_ram_str(long_int_2, advanced_obj_2.ram_adress, add_adress=False)
-                code_hex_sum_long += hex_long_int_2
-                add_adress_sum += hex_long_int_2.count(" ")
+                    hex_long_int_2 = set_on_ram_str(long_int_2, advanced_obj_2.ram_adress, add_adress=False)
+                    code_hex_sum_long += hex_long_int_2
+                    add_adress_sum += hex_long_int_2.count(" ")
 
-                var_name_variable_res = f"smart_long_int_{compiler_data_run.not_used_ram}_smart_sys_add_long_int_value_plugin_int_res"
-                compiler_data_run.not_used_ram += 1
+                    var_name_variable_res = f"smart_long_int_{compiler_data_run.not_used_ram}_smart_sys_add_long_int_value_plugin_int_res"
+                    compiler_data_run.not_used_ram += 1
 
-                advanced_obj_res = smart_obj.SmartStr(var_name_variable_res, adress_var)
-                make_variable(advanced_obj_res, var_name_variable_res, True)
+                    advanced_obj_res = smart_obj.SmartStr(var_name_variable_res, adress_var)
+                    make_variable(advanced_obj_res, var_name_variable_res, True)
 
-                FUNCTION_ARG = [f"~{var_name_variable_tmp_1}", f"~{var_name_variable_tmp_2}", f"~{var_name_variable_res}"]
+                    FUNCTION_ARG = [f"~{var_name_variable_tmp_1}", f"~{var_name_variable_tmp_2}", f"~{var_name_variable_res}"]
 
-                code_hex_sum_long += hex_parameters(
-                    function_name_usr,
-                    function_operator,
-                    FUNCTION_ARG
-                )
-                text_code_call = f"!smart_call_func|{function_operator}"
-                add_adress_sum += 3
+                    code_hex_sum_long += hex_parameters(
+                        function_name_usr,
+                        function_operator,
+                        FUNCTION_ARG
+                    )
+                    text_code_call = f"!smart_call_func|{function_operator}"
+                    add_adress_sum += 3
 
-                function_replace.append(text_code_call)
-                code_hex_sum_long += text_code_call
+                    function_replace.append(text_code_call)
+                    code_hex_sum_long += text_code_call
 
-                hex_code_ptr_func, adress_delta = code_ptr_func(
-                    function_operator,
-                    FUNCTION_ARG
-                )
-                code_hex_sum_long += hex_code_ptr_func
-                add_adress_sum += adress_delta
+                    hex_code_ptr_func, adress_delta = code_ptr_func(
+                        function_operator,
+                        FUNCTION_ARG
+                    )
+                    code_hex_sum_long += hex_code_ptr_func
+                    add_adress_sum += adress_delta
 
-                # the result is on ~{var_name_variable_res}
+                    # the result is on ~{var_name_variable_res}
+                    for i in range(compiler_data_run.advanced_value_len):
+                        code_hex_sum_long += f"{Hex.LDA(Mode.ABS)} {address_for_RAM(get_variable(var_name_variable_res).ram_adress + i)} {Hex.STA(Mode.ABS)} {address_for_RAM(start_adress + i)} "
+
+                    add_adress_sum += 6 * compiler_data_run.advanced_value_len
+
+                    if add_adress:
+                        address_counter += add_adress_sum
+
+                    return code_hex_sum_long
+
+
+            if string_or_variable.startswith("~"):   # advanced variable
+                var_name = string_or_variable[1:]
+
+                code_hex_copy = ""
+
                 for i in range(compiler_data_run.advanced_value_len):
-                    code_hex_sum_long += f"{Hex.LDA(Mode.ABS)} {address_for_RAM(get_variable(var_name_variable_res).ram_adress + i)} {Hex.STA(Mode.ABS)} {address_for_RAM(start_adress + i)} "
-
-                add_adress_sum += 6 * compiler_data_run.advanced_value_len
+                    code_hex_copy += f"{Hex.LDA(Mode.ABS)} {address_for_RAM(get_variable(var_name).ram_adress + i)} {Hex.STA(Mode.ABS)} {address_for_RAM(start_adress + i)} "
 
                 if add_adress:
-                    address_counter += add_adress_sum
+                    address_counter += 6 * compiler_data_run.advanced_value_len
 
-                return code_hex_sum_long
+                return code_hex_copy
 
+            elif string_or_variable.startswith("\""):   # str value
 
-        if string_or_variable.startswith("~"):   # advanced variable
-            var_name = string_or_variable[1:]
+                try:
+                    str_value = get_str(string_or_variable, line_counter)
+                except SmartError as se:
+                    error_set_on_ram(f"Error with advanced value: impossible to get string: {str(se)}")
 
-            code_hex_copy = ""
+                len_str = len(str_value)
 
-            for i in range(compiler_data_run.advanced_value_len):
-                code_hex_copy += f"{Hex.LDA(Mode.ABS)} {address_for_RAM(get_variable(var_name).ram_adress + i)} {Hex.STA(Mode.ABS)} {address_for_RAM(start_adress + i)} "
+                if len_str > compiler_data_run.advanced_value_len:
+                    error_set_on_ram(f"String too long: '{str_value}', max length is {compiler_data_run.advanced_value_len} for set on RAM (variable).")
 
-            if add_adress:
-                address_counter += 6 * compiler_data_run.advanced_value_len
+                for i in range(compiler_data_run.advanced_value_len - len_str):
+                    str_value += "\0"
 
-            return code_hex_copy
+                code_str = ""
 
-        elif string_or_variable.startswith("\""):   # str value
-
-            try:
-                str_value = get_str(string_or_variable, line_counter)
-            except SmartError as se:
-                error_set_on_ram(f"Error with advanced value: impossible to get string: {str(se)}")
-
-            len_str = len(str_value)
-
-            if len_str > compiler_data_run.advanced_value_len:
-                error_set_on_ram(f"String too long: '{str_value}', max length is {compiler_data_run.advanced_value_len} for set on RAM (variable).")
-
-            for i in range(compiler_data_run.advanced_value_len - len_str):
-                str_value += "\0"
-
-            code_str = ""
-
-            for char in str_value:
-                char_code = hex(ord(char))[2:].upper()
-                char_code = ("0" if len(char_code) == 1 else "") + char_code
-
-                code_str += f"{Hex.LDA()} {char_code} {Hex.STA(Mode.ABS)} {address_for_RAM(start_adress)} "
-
-                start_adress += 1
-
-            if add_adress:
-                address_counter += 5 * compiler_data_run.advanced_value_len
-
-            return code_str
-
-        elif string_or_variable.startswith("F\""):      # F-string
-            str_value = get_str(string_or_variable[1:], line_counter)
-
-            code_str = ""
-
-            len_counter = 0
-
-            f_bloc_len = 0
-
-            char_counter = 0
-
-            while char_counter < len(str_value):
-                char = str_value[char_counter]
-                if f_bloc_len:
-                    f_bloc_len -= 1
-                    continue
-
-                if char == "{":
-                    f_bloc = str_value[char_counter + 1:].split("}", 1)[0]
-
-                    code_str += set_on_A_value(f_bloc, add_adress=False) + f"{Hex.STA(Mode.ABS)} {address_for_RAM(start_adress)} "
-
-                    f_bloc_len = len(f_bloc)
-                    char_counter += f_bloc_len + 2
-
-                    len_counter -= 1
-
-                else:
-
+                for char in str_value:
                     char_code = hex(ord(char))[2:].upper()
                     char_code = ("0" if len(char_code) == 1 else "") + char_code
 
                     code_str += f"{Hex.LDA()} {char_code} {Hex.STA(Mode.ABS)} {address_for_RAM(start_adress)} "
 
-                    char_counter += 1
+                    start_adress += 1
 
-                start_adress += 1
-                len_counter += 1
+                if add_adress:
+                    address_counter += 5 * compiler_data_run.advanced_value_len
 
-            if len_counter > compiler_data_run.advanced_value_len:
-                error_set_on_ram(f"F-string too long: '{str_value}', max length is {compiler_data_run.advanced_value_len}.")
+                return code_str
 
-            if add_adress:
-                address_counter += code_str.count(" ")
+            elif string_or_variable.startswith("F\""):      # F-string
+                str_value = get_str(string_or_variable[1:], line_counter)
 
-            return code_str
+                code_str = ""
 
-        elif string_or_variable.startswith("["):    # list
-            if not string_or_variable.endswith("]"):
-                error_set_on_ram(f"Syntax error: on '{string_or_variable}', bracket '[' was never closed")
+                len_counter = 0
 
-            list_value = string_or_variable[1:-1].split(",")
+                f_bloc_len = 0
 
-            len_list = len(list_value)
+                char_counter = 0
 
-            if len_list > compiler_data_run.advanced_value_len:
-                error_set_on_ram(f"List too long: '{string_or_variable}', max length is {compiler_data_run.advanced_value_len}.")
+                while char_counter < len(str_value):
+                    char = str_value[char_counter]
+                    if f_bloc_len:
+                        f_bloc_len -= 1
+                        continue
 
-            if len_list == 1 and list_value[0] == "":
-                del list_value[0]
-                len_list = 0
+                    if char == "{":
+                        f_bloc = str_value[char_counter + 1:].split("}", 1)[0]
 
-            for i in range(compiler_data_run.advanced_value_len - len_list):
-                list_value.append("0")
+                        code_str += set_on_A_value(f_bloc, add_adress=False) + f"{Hex.STA(Mode.ABS)} {address_for_RAM(start_adress)} "
 
-            code_list = ""
+                        f_bloc_len = len(f_bloc)
+                        char_counter += f_bloc_len + 2
 
-            for element in list_value:
-                element = element.strip()
-                code_list += f"{set_on_A_value(element)}{Hex.STA(Mode.ABS)} {address_for_RAM(start_adress)} "
+                        len_counter -= 1
 
-                start_adress += 1
+                    else:
 
-            if add_adress:
-                address_counter += 3 * compiler_data_run.advanced_value_len
+                        char_code = hex(ord(char))[2:].upper()
+                        char_code = ("0" if len(char_code) == 1 else "") + char_code
 
-            return code_list
+                        code_str += f"{Hex.LDA()} {char_code} {Hex.STA(Mode.ABS)} {address_for_RAM(start_adress)} "
 
-        elif string_or_variable.startswith("l"):    # long int signed
-            long_int = string_or_variable[1:]
+                        char_counter += 1
 
-            if long_int.startswith("-"):
-                long_int = long_int[1:]
-                negative = True
-            else:
-                negative = False
+                    start_adress += 1
+                    len_counter += 1
 
-            if not long_int.isdigit():
-                error_set_on_ram(f"Invalid long int value: '{string_or_variable}'.")
+                if len_counter > compiler_data_run.advanced_value_len:
+                    error_set_on_ram(f"F-string too long: '{str_value}', max length is {compiler_data_run.advanced_value_len}.")
 
-            long_int_value = int(long_int)
+                if add_adress:
+                    address_counter += code_str.count(" ")
 
-            signed_value = (-1 if negative else 1) * long_int_value
-            if signed_value > MAX_LONG_INT_SIGNED or signed_value < -MAX_LONG_INT_SIGNED - 1:
-                error_set_on_ram(f"Long int value too big: '{string_or_variable}', max value is {MAX_LONG_INT_SIGNED}.")
-            # tow complement:
-            if negative:
-                bin_long_int = bin(long_int_value)[2:].zfill(compiler_data_run.advanced_value_len * 8)
-                bin_long_int = bin_long_int.replace("0", "2") # temporary replace
-                bin_long_int = bin_long_int.replace("1", "0")
-                bin_long_int = bin_long_int.replace("2", "1")
-                long_int_value = int(bin_long_int, 2) + 1
+                return code_str
+
+            elif string_or_variable.startswith("["):    # list
+                if not string_or_variable.endswith("]"):
+                    error_set_on_ram(f"Syntax error: on '{string_or_variable}', bracket '[' was never closed")
+
+                list_value = string_or_variable[1:-1].split(",")
+
+                len_list = len(list_value)
+
+                if len_list > compiler_data_run.advanced_value_len:
+                    error_set_on_ram(f"List too long: '{string_or_variable}', max length is {compiler_data_run.advanced_value_len}.")
+
+                if len_list == 1 and list_value[0] == "":
+                    del list_value[0]
+                    len_list = 0
+
+                for i in range(compiler_data_run.advanced_value_len - len_list):
+                    list_value.append("0")
+
+                code_list = ""
+
+                for element in list_value:
+                    element = element.strip()
+                    code_list += f"{set_on_A_value(element)}{Hex.STA(Mode.ABS)} {address_for_RAM(start_adress)} "
+
+                    start_adress += 1
+
+                if add_adress:
+                    address_counter += 3 * compiler_data_run.advanced_value_len
+
+                return code_list
+
+            elif string_or_variable.startswith("l"):    # long int signed
+                long_int = string_or_variable[1:]
+
+                if long_int.startswith("-"):
+                    long_int = long_int[1:]
+                    negative = True
+                else:
+                    negative = False
+
+                if not long_int.isdigit():
+                    error_set_on_ram(f"Invalid long int value: '{string_or_variable}'.")
+
+                long_int_value = int(long_int)
+
+                signed_value = (-1 if negative else 1) * long_int_value
+                if signed_value > MAX_LONG_INT_SIGNED or signed_value < -MAX_LONG_INT_SIGNED - 1:
+                    error_set_on_ram(f"Long int value too big: '{string_or_variable}', max value is {MAX_LONG_INT_SIGNED}.")
+                # tow complement:
+                if negative:
+                    bin_long_int = bin(long_int_value)[2:].zfill(compiler_data_run.advanced_value_len * 8)
+                    bin_long_int = bin_long_int.replace("0", "2") # temporary replace
+                    bin_long_int = bin_long_int.replace("1", "0")
+                    bin_long_int = bin_long_int.replace("2", "1")
+                    long_int_value = int(bin_long_int, 2) + 1
 
 
-            hex_long_int = hex(long_int_value)[2:].upper()
+                hex_long_int = hex(long_int_value)[2:].upper()
 
-            if len(hex_long_int) % 2 != 0:
-                hex_long_int = "0" + hex_long_int
+                if len(hex_long_int) % 2 != 0:
+                    hex_long_int = "0" + hex_long_int
 
-            byte_long_int = [hex_long_int[i:i+2] for i in range(0, len(hex_long_int), 2)]
+                byte_long_int = [hex_long_int[i:i+2] for i in range(0, len(hex_long_int), 2)]
 
-            byte_long_int = ["00"] * (compiler_data_run.advanced_value_len - len(byte_long_int)) + byte_long_int
+                byte_long_int = ["00"] * (compiler_data_run.advanced_value_len - len(byte_long_int)) + byte_long_int
 
-            code_long_int = ""
+                code_long_int = ""
 
-            for byte_int in byte_long_int:
-                code_long_int += f"{Hex.LDA()} {byte_int} {Hex.STA(Mode.ABS)} {address_for_RAM(start_adress)} "
+                for byte_int in byte_long_int:
+                    code_long_int += f"{Hex.LDA()} {byte_int} {Hex.STA(Mode.ABS)} {address_for_RAM(start_adress)} "
 
-                start_adress += 1
+                    start_adress += 1
 
-            if add_adress:
-                address_counter += 5 * compiler_data_run.advanced_value_len
+                if add_adress:
+                    address_counter += 5 * compiler_data_run.advanced_value_len
 
-            return code_long_int
+                return code_long_int
 
+        except SmartError as se:
+            error_set_on_ram(f"Error with advanced value:\n{str(se)}")
 
         logging.critical(f"Error with set_on_ram_str: '{string_or_variable}'.")
         error_set_on_ram(f"Unknown string or variable: '{string_or_variable}'.")
