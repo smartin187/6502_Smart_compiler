@@ -919,6 +919,83 @@ try:
                 """,
                 output="AB",
                 advanced_value_len=22
+            ),
+            Test(
+                "Long int on advanced 2D",
+                code="""
+                    import "advanced_2D/advanced_2D.sma";
+                    ~list_2d = [];
+                    set_advanced_2d_base: ~list_2d, 0, l1000;
+
+                    ~long_int = l0;
+                    get_advanced_2d_base: ~list_2d, 0, ~long_int;
+                    if ~long_int == l1000 {;
+                        print: "OK";
+                    }
+
+                    set_advanced_2d_base: ~list_2d, 1, ~long_int;
+                    ~long_int_2 = l0;
+                    get_advanced_2d_base: ~list_2d, 1, ~long_int_2;
+                    if ~long_int_2 == l1000 {;
+                        print: "OK";
+                    }
+                """,
+                output="OKOK",
+                advanced_value_len=22
+            ),
+            Test(
+                "Some usage of advanced 2D lib",
+                code="""
+                    import "advanced_2D/advanced_2D.sma";
+
+                    ~my_advanced_2d = []; // empty advanced value
+
+                    // ~~~~~~ Set advanced value at index ~~~~~~
+
+                    set_advanced_2d_base: ~my_advanced_2d, 0, "AB"; // set the advanced value (str) at index 0
+                    set_advanced_2d_base: ~my_advanced_2d, 1, l31065; // set the advanced value (long int) at index 1
+                    set_advanced_2d_base: ~my_advanced_2d, 2, [1,2]; // set the advanced value (list) at index 2
+                    set_advanced_2d_base: ~my_advanced_2d, 3, []; // set and empty advanced value at index 3
+
+                    // ~~~~~~ Get the advanced value from index ~~~~~~
+
+                    ~result = []; // variable for get the advanced value
+
+                    get_advanced_2d_base: ~my_advanced_2d, 0, ~result; // get the advanced value at index 0
+                    print: ~result; // AB
+
+                    get_advanced_2d_base: ~my_advanced_2d, 1, ~result;
+                    if ~result == l31065 {;
+                        print: "LONG INT OK";
+                    }
+
+                    get_advanced_2d_base: ~my_advanced_2d, 2, ~result;
+                    print: ~result[0] + '0'; // 1
+                    print: ~result[1] + '0'; // 2
+
+                    get_advanced_2d_base: ~my_advanced_2d, 3, ~result;
+                    print: ~result; // Nothing will be printed (empty advanced value)
+
+                    // ~~~~~~ Change simple value ~~~~~~
+
+                    set_advanced_2d: ~my_advanced_2d, 0, 0, '1'; // change the first character of the string at index 0
+                    set_advanced_2d: ~my_advanced_2d, 3, 0, 'A'; // This advanced value is now not empty
+
+                    // ~~~~~~ Get simple value from advanced 2D ~~~~~~
+
+                    .result_simple = 0; // variable for get the simple value
+
+                    .result_simple = get_advanced_2d: ~my_advanced_2d, 0, 0; // get the first character of the string at index 0
+                    print: .result_simple; // 1
+
+                    .result_simple = get_advanced_2d: ~my_advanced_2d, 2, 0;
+                    print: .result_simple + '0'; // 1
+
+                    .result_simple = get_advanced_2d: ~my_advanced_2d, 3, 0;
+                    print: .result_simple; // A
+                """,
+                output="ABLONG INT OK1211A",
+                advanced_value_len=22
             )
         )
     else:
