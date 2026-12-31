@@ -1113,8 +1113,9 @@ try:
             code=r"""
                 A = 0x00;  // put the hex value into A
                 A = 'B'; // put the character B into A
+                print: A;
             """,
-            output='',
+            output='B',
         ),
         Test(
             'README.md:205 - compiletime define',
@@ -1198,8 +1199,9 @@ try:
                 .constent = 1;
 
                 compiletime log "Library was successfully compiled!";
+                print: .constent + '0';
             """,
-            output='',
+            output='1',
         ),
         Test(
             'README.md:349 - compiletime checkversion',
@@ -1214,8 +1216,9 @@ try:
                 .my_variable = 1;
                 .my_variable++; // increment .my_variable to 2
                 .my_variable--; // decrement .my_variable to 1
+                print: .my_variable + '0';
             """,
-            output='',
+            output='1',
         ),
         Test(
             'README.md:440 - Increment and decrement variable',
@@ -1265,8 +1268,12 @@ try:
                 .c = 10 == 10;
 
                 .d = 'A' == 65;
+                print: .a + '0';
+                print: .b + '0';
+                print: .c + '0';
+                print: .d + '0';
             """,
-            output='',
+            output='1111',
         ),
         Test(
             'README.md:568 - Condition',
@@ -1501,8 +1508,10 @@ try:
 
                 // call of function:
                 f: 1, 2;
+                print: .arg1 + '0';
+                print: .arg2 + '0';
             """,
-            output='',
+            output='12',
         ),
         Test(
             'README.md:917 - Build your own function',
@@ -1512,8 +1521,10 @@ try:
                 }
                 // call of function:
                 f: "STR1", "STR2";
+                print: ~arg1;
+                print: ~arg2;
             """,
-            output='',
+            output='STR1STR2',
         ),
         Test(
             'README.md:929 - Build your own function',
@@ -1630,8 +1641,10 @@ try:
             code=r"""
                 .x = 1 + 1; // on optimize mode, the binary will have 2 instead of 1 + 1.
                 .y = 1 + .x; // this expression will be not optimized by the optimize mode.
+                print: .x + '0';
+                print: .y + '0';
             """,
-            output='',
+            output='23',
             optimize_mode=True,
         ),
         # --- smart_lib/global_lib/assembly/readme.md ---
