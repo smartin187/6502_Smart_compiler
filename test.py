@@ -996,6 +996,30 @@ try:
                 """,
                 output="ABLONG INT OK1211A",
                 advanced_value_len=22
+            ),
+            Test(
+                "Some usage of advanced 2D lib",
+                code="""
+                    import "advanced_2D/advanced_2D.sma";
+
+                    ~my_advanced_2d = []; // empty advanced value
+
+                    // ~~~~~~ Set advanced value at index ~~~~~~
+
+                    set_advanced_2d_base: ~my_advanced_2d, 1, [0x03, 0xE8]; // set the advanced value (long int) at index 1
+
+                    // ~~~~~~ Get the advanced value from index ~~~~~~
+
+                    ~result = []; // variable for get the advanced value
+
+                    get_advanced_2d_base: ~my_advanced_2d, 1, ~result;
+                    if ~result == [0x03, 0xE8] {;
+                        print: "LONG INT OK";
+                    }
+                    .x = 1;
+                """,
+                output="ABLONG INT OK1211A",
+                advanced_value_len=22
             )
         )
     else:
@@ -1008,6 +1032,71 @@ try:
             code=f".{keyword} = 1;",
             sucess=False
         ) for keyword in SMART_KEYWORD
+    )
+
+    TEST_DOCS = (  # This test check the exemple of code on the documentation (readme)
+        Test(
+            "Advanced number lib - add and sub",
+            code="""
+                import "advanced_number/long_int.sma";
+
+                ~a = l2000;
+                ~b = l1000;
+                ~result = l0;
+
+                add_long_int: ~a, ~b, ~result;
+                if ~result == l3000 {;
+                    print: "ADD OK";
+                }
+
+                sub_long_int: ~a, ~b, ~result;
+                if ~result == l1000 {;
+                    print: "SUB OK";
+                }
+
+                twos_complement_long_int: ~a, ~result;
+                if ~result == l-2000 {;
+                    print: "NEG OK";
+                }
+            """,
+            output="ADD OKSUB OKNEG OK"
+        ),
+        Test(
+            "Advanced number lib - operator l+ and l_",
+            code="""
+                import "advanced_number/long_int.sma";
+
+                ~sum = l2000 l+ l1000;
+                if ~sum == l3000 {;
+                    print: "2000 + 1000 = 3000";
+                }
+
+                ~difference = l2000 l_ l3000;
+                if ~difference == l-1000 {;
+                    print: "2000 - 3000 = -1000";
+                }
+            """,
+            output="2000 + 1000 = 30002000 - 3000 = -1000"
+        ),
+        Test(
+            "Advanced number lib - operator with variable",
+            code="""
+                import "advanced_number/long_int.sma";
+
+                ~a = l2000;
+                ~b = l1000;
+                ~sum = ~a l+ ~b;
+                ~difference = ~a l_ ~b;
+
+                if ~sum == l3000 {;
+                    print: "2000 + 1000 = 3000";
+                }
+                if ~difference == l1000 {;
+                    print: "2000 - 1000 = 1000";
+                }
+            """,
+            output="2000 + 1000 = 30002000 - 1000 = 1000"
+        )
     )
 
     INCREMENT_DECREMENT = (
@@ -4055,7 +4144,8 @@ OK2"""
         *PTR_FUNCTION,
         *TEST_OPERATION_ON_INDEX,
         *OPTIMIZE_TEST,
-        *ADVANCED_LENGTH_TEST
+        *ADVANCED_LENGTH_TEST,
+        *TEST_DOCS
     )
 
     try:
