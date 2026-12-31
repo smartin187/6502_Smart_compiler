@@ -843,6 +843,14 @@ def compile_smart(
         """Return the hex code to set a string in RAM."""
         nonlocal address_counter
 
+        def error_set_on_ram(message:str) -> None:
+            """Raise SmartError with the message."""  ### l'uiliser a la place de smar_error
+            for operator in compiler_data_run.FunctionAdvancedNumber.LONG_OPERATOR.values():
+                if in_code(operator, string_or_variable):
+                    logging.warning(f"You use the operator '{operator}' on an advanced value expression, but the module 'long_int.sma' was not imported.")
+                    message += f"\nMaybe you forget to import the module 'long_int.sma' for use the operator '{operator}'?"
+            smart_error(message)
+
         string_or_variable = replace_code(string_or_variable, " ", "")
 
         if compiler_data_run.plugin_int:
@@ -936,13 +944,15 @@ def compile_smart(
 
         elif string_or_variable.startswith("\""):   # str value
 
-            str_value = get_str(string_or_variable, line_counter)
-
+            try:
+                str_value = get_str(string_or_variable, line_counter)
+            except SmartError as se:
+                error_set_on_ram(f"Error with advanced value: impossible to get string: {str(se)}")
 
             len_str = len(str_value)
 
             if len_str > compiler_data_run.advanced_value_len:
-                smart_error(f"String too long: '{str_value}', max length is {compiler_data_run.advanced_value_len} for set on RAM (variable).")
+                error_set_on_ram(f"String too long: '{str_value}', max length is {compiler_data_run.advanced_value_len} for set on RAM (variable).")
 
             for i in range(compiler_data_run.advanced_value_len - len_str):
                 str_value += "\0"
@@ -1002,7 +1012,7 @@ def compile_smart(
                 len_counter += 1
 
             if len_counter > compiler_data_run.advanced_value_len:
-                smart_error(f"F-string too long: '{str_value}', max length is {compiler_data_run.advanced_value_len}.")
+                error_set_on_ram(f"F-string too long: '{str_value}', max length is {compiler_data_run.advanced_value_len}.")
 
             if add_adress:
                 address_counter += code_str.count(" ")
@@ -1011,14 +1021,14 @@ def compile_smart(
 
         elif string_or_variable.startswith("["):    # list
             if not string_or_variable.endswith("]"):
-                smart_error(f"Syntax error: on '{string_or_variable}', bracket '[' was never closed")
+                error_set_on_ram(f"Syntax error: on '{string_or_variable}', bracket '[' was never closed")
 
             list_value = string_or_variable[1:-1].split(",")
 
             len_list = len(list_value)
 
             if len_list > compiler_data_run.advanced_value_len:
-                smart_error(f"List too long: '{string_or_variable}', max length is {compiler_data_run.advanced_value_len}.")
+                error_set_on_ram(f"List too long: '{string_or_variable}', max length is {compiler_data_run.advanced_value_len}.")
 
             if len_list == 1 and list_value[0] == "":
                 del list_value[0]
@@ -1050,13 +1060,13 @@ def compile_smart(
                 negative = False
 
             if not long_int.isdigit():
-                smart_error(f"Invalid long int value: '{string_or_variable}'.")
+                error_set_on_ram(f"Invalid long int value: '{string_or_variable}'.")
 
             long_int_value = int(long_int)
 
             signed_value = (-1 if negative else 1) * long_int_value
             if signed_value > MAX_LONG_INT_SIGNED or signed_value < -MAX_LONG_INT_SIGNED - 1:
-                smart_error(f"Long int value too big: '{string_or_variable}', max value is {MAX_LONG_INT_SIGNED}.")
+                error_set_on_ram(f"Long int value too big: '{string_or_variable}', max value is {MAX_LONG_INT_SIGNED}.")
             # tow complement:
             if negative:
                 bin_long_int = bin(long_int_value)[2:].zfill(compiler_data_run.advanced_value_len * 8)
@@ -1089,15 +1099,7 @@ def compile_smart(
 
 
         logging.critical(f"Error with set_on_ram_str: '{string_or_variable}'.")
-
-        error_message = f"Unknown string or variable: '{string_or_variable}'."
-
-        for operator in enumerate(compiler_data_run.FunctionAdvancedNumber.LONG_OPERATOR):
-            if in_code(operator, string_or_variable):
-                logging.warning(f"You use the operator '{operator}' on an advanced value expression, but the module 'long_int.sma' was not imported.")
-                error_message += f"\nMaybe you forget to import the module 'long_int.sma' for use the operator '{operator}'?"
-
-        smart_error(error_message)
+        error_set_on_ram(f"Unknown string or variable: '{string_or_variable}'.")
 
     def get_variable(var_name:str, special_name:bool=False) -> smart_obj.SmartObj:
         """This function returns the smart variable (SmartObj) from the name of variable.
