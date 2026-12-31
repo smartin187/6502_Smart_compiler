@@ -478,7 +478,7 @@ def compile_smart(
                     smart_error(str(se), se.nbline, set_error=set_error_exception)
 
                 except:
-                    print(traceback.format_exc())
+                    #print(traceback.format_exc())
                     smart_error(f"Error with math '%' : '{value}'", set_error=set_error_exception)
 
 

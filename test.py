@@ -4165,7 +4165,28 @@ OK2"""
             f"{Colors.RED}Error: {error_counter}/{len(GLOBAL_TESTS)}{Colors.RESET}",
         )
 
-    print(f"\n{Colors.RED}{round(error_counter / len(GLOBAL_TESTS) * 100, 2)}%{Colors.RESET} | {Colors.GREEN}{round((len(GLOBAL_TESTS) - error_counter) / len(GLOBAL_TESTS) * 100, 2)}%{Colors.RESET}")
+    PERCENT_OK = (len(GLOBAL_TESTS) - error_counter) / len(GLOBAL_TESTS) * 100
+    PERCENT_ERR = error_counter / len(GLOBAL_TESTS) * 100
+
+    print(f"\n{Colors.RED}{round(PERCENT_ERR, 2)}%{Colors.RESET} | {Colors.GREEN}{round(PERCENT_OK, 2)}%{Colors.RESET}")
+
+    if PERCENT_OK == 100:
+        print(f"{Colors.BG_GREEN}{Colors.BOLD}!!! EXCELLENT !!!{Colors.RESET}")
+    elif PERCENT_OK >= 99.5:
+        print(f"{Colors.BG_GREEN}Nice :){Colors.RESET}")
+    elif PERCENT_OK > 99:
+        print(f"{Colors.BG_BLUE}Good !{Colors.RESET}")
+    elif PERCENT_OK > 98:
+        print(f"{Colors.BG_YELLOW}So so...{Colors.RESET}")
+    elif PERCENT_OK > 96:
+        print(f"{Colors.BG_YELLOW}Not good :|{Colors.RESET}")
+    elif PERCENT_OK > 92:
+        print(f"{Colors.BG_RED}Bad :({Colors.RESET}")
+    elif PERCENT_OK > 80:
+        print(f"{Colors.BG_RED}{Colors.BOLD}What is the problem ??? :({Colors.RESET}")
+    else:
+        print(f"{Colors.BG_RED}{Colors.BOLD}VERY BAD :( :( :({Colors.RESET}")
+
 
     if not all_ok:
         exit_error()
