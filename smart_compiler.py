@@ -1089,7 +1089,15 @@ def compile_smart(
 
 
         logging.critical(f"Error with set_on_ram_str: '{string_or_variable}'.")
-        smart_error(f"Unknown string or variable: '{string_or_variable}'.")
+
+        error_message = f"Unknown string or variable: '{string_or_variable}'."
+
+        for operator in enumerate(compiler_data_run.FunctionAdvancedNumber.LONG_OPERATOR):
+            if in_code(operator, string_or_variable):
+                logging.warning(f"You use the operator '{operator}' on an advanced value expression, but the module 'long_int.sma' was not imported.")
+                error_message += f"\nMaybe you forget to import the module 'long_int.sma' for use the operator '{operator}'?"
+
+        smart_error(error_message)
 
     def get_variable(var_name:str, special_name:bool=False) -> smart_obj.SmartObj:
         """This function returns the smart variable (SmartObj) from the name of variable.
