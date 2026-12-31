@@ -998,15 +998,15 @@ try:
                 advanced_value_len=22
             ),
             Test(
-                "Some usage of advanced 2D lib",
+                "Test list of list",
                 code="""
                     import "advanced_2D/advanced_2D.sma";
 
-                    ~my_advanced_2d = []; // empty advanced value
+                    ~my_advanced_2d = [];
 
                     // ~~~~~~ Set advanced value at index ~~~~~~
 
-                    set_advanced_2d_base: ~my_advanced_2d, 1, [0x03, 0xE8]; // set the advanced value (long int) at index 1
+                    set_advanced_2d_base: ~my_advanced_2d, 1, [0x03, 0xE8];
 
                     // ~~~~~~ Get the advanced value from index ~~~~~~
 
@@ -1014,11 +1014,11 @@ try:
 
                     get_advanced_2d_base: ~my_advanced_2d, 1, ~result;
                     if ~result == [0x03, 0xE8] {;
-                        print: "LONG INT OK";
+                        print: "LIST OK";
                     }
-                    .x = 1;
+                    print: "OK";
                 """,
-                output="ABLONG INT OK1211A",
+                output="LIST OKOK",
                 advanced_value_len=22
             )
         )
