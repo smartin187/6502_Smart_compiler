@@ -1806,8 +1806,8 @@ def compile_smart(
                 if not good_variable_name(var_name[1:]):
                     smart_error(f"Invalid name for variable: '{var_name}'")
 
-                if len(smart_var) >= 256:#*2: # to replace
-                    smart_error("Memory error : maximum variable are 256.")
+                if len(smart_var) >= compiler_data_run.MAX_VARIABLE_CREATED:#*2: # to replace
+                    smart_error(f"Memory error : maximum variable are {compiler_data_run.MAX_VARIABLE_CREATED}.")
 
                 var_name = var_name[1:]
 
@@ -2392,7 +2392,7 @@ def compile_smart(
 
         if first_call and not call_test_mode:
 
-            logging.info(f"Memory info: Smart memory for variable: max 256 bytes, used by programme: {len(smart_var)} bytes, using {len(smart_var) / 256 * 100}% of Smart variable memory. Programme size: used {address_counter} bytes from {hex(CODE_ADRESSE)}")
+            logging.info(f"Memory info: Smart memory for variable: max {compiler_data_run.MAX_VARIABLE_CREATED} bytes, used by programme: {len(smart_var)} bytes, using {len(smart_var) / compiler_data_run.MAX_VARIABLE_CREATED * 100}% of Smart variable memory. Programme size: used {address_counter} bytes from {hex(CODE_ADRESSE)}")
 
             # memory graphic:
             print(f"{Colors.BOLD}[ Memory graphic ]{Colors.RESET}")

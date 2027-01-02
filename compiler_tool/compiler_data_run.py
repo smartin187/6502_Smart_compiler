@@ -44,9 +44,9 @@ BASE_ALLOW_CHAR = "!\"#$%'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\
 
 ALLOW_CHAR = BASE_ALLOW_CHAR + "\n\r"
 
-MAX_VARIABLE_CREATED = 256#256*2  # the maximum number of bytes for variables.
+MAX_VARIABLE_CREATED = 256*2  # the maximum number of bytes for variables.
 
-START_ADRESS_VAR = 0x300#0x200
+START_ADRESS_VAR = 0x200
 
 OPERATOR = ("+", "-", "*", "/", "==", "!=", ">", "<", "<=", ">=")
 
