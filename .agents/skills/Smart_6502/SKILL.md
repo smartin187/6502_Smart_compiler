@@ -91,379 +91,435 @@ The compiler generates machine code in hexadecimal, or in binary with `--bin`; t
 
 If necessary, manually disassemble the 6502 code opcode by opcode, distinguishing opcodes, operands and addresses. You can do this "by hand" disassembly with a 6502 opcode table.
 
-### 6502 assembler
+### 6502 assembly
 #### ADC (ADd with Carry)
-MODE           SYNTAX       HEX LEN
-Immediate     ADC #$44      $69  2
-Zero Page     ADC $44       $65  2
-Zero Page,X   ADC $44,X     $75  2
-Absolute      ADC $4400     $6D  3
-Absolute,X    ADC $4400,X   $7D  3
-Absolute,Y    ADC $4400,Y   $79  3
-Indirect,X    ADC ($44,X)   $61  2
-Indirect,Y    ADC ($44),Y   $71  2
+|MODE|SYNTAX|HEX|LEN|
+|---|---|---|---|
+|Immediate|ADC #$44|$69|2|
+|Zero Page|ADC $44|$65|2|
+|Zero Page,X|ADC $44,X|$75|2|
+|Absolute|ADC $4400|$6D|3|
+|Absolute,X|ADC $4400,X|$7D|3|
+|Absolute,Y|ADC $4400,Y|$79|3|
+|Indirect,X|ADC ($44,X)|$61|2|
+|Indirect,Y|ADC ($44),Y|$71|2|
 
 #### AND (bitwise AND with accumulator)
-MODE           SYNTAX       HEX LEN
-Immediate     AND #$44      $29  2
-Zero Page     AND $44       $25  2
-Zero Page,X   AND $44,X     $35  2
-Absolute      AND $4400     $2D  3
-Absolute,X    AND $4400,X   $3D  3
-Absolute,Y    AND $4400,Y   $39  3
-Indirect,X    AND ($44,X)   $21  2
-Indirect,Y    AND ($44),Y   $31  2
+|MODE|SYNTAX|HEX|LEN|
+|---|---|---|---|
+|Immediate|AND #$44|$29|2|
+|Zero Page|AND $44|$25|2|
+|Zero Page,X|AND $44,X|$35|2|
+|Absolute|AND $4400|$2D|3|
+|Absolute,X|AND $4400,X|$3D|3|
+|Absolute,Y|AND $4400,Y|$39|3|
+|Indirect,X|AND ($44,X)|$21|2|
+|Indirect,Y|AND ($44),Y|$31|2|
 
 #### ASL (Arithmetic Shift Left)
 
-MODE           SYNTAX       HEX LEN
-Accumulator   ASL A         $0A  1
-Zero Page     ASL $44       $06  2
-Zero Page,X   ASL $44,X     $16  2
-Absolute      ASL $4400     $0E  3
-Absolute,X    ASL $4400,X   $1E  3
+|MODE|SYNTAX|HEX|LEN|
+|---|---|---|---|
+|Accumulator|ASL A|$0A|1|
+|Zero Page|ASL $44|$06|2|
+|Zero Page,X|ASL $44,X|$16|2|
+|Absolute|ASL $4400|$0E|3|
+|Absolute,X|ASL $4400,X|$1E|3|
 
 #### BIT (test BITs)
 
-MODE           SYNTAX       HEX LEN
-Zero Page     BIT $44       $24  2
-Absolute      BIT $4400     $2C  3
+|MODE|SYNTAX|HEX|LEN|
+|---|---|---|---|
+|Zero Page|BIT $44|$24|2|
+|Absolute|BIT $4400|$2C|3|
 
 #### BPL (Branch on PLus)
 
-MNEMONIC                       HEX
-BPL                            $10
+|MNEMONIC|HEX|
+|---|---|
+|BPL|$10|
 
 #### BMI (Branch on MInus)
 
-MNEMONIC                       HEX
-BMI                            $30
+|MNEMONIC|HEX|
+|---|---|
+|BMI|$30|
 
 #### BVC (Branch on oVerflow Clear)
 
-MNEMONIC                       HEX
-BVC                            $50
+|MNEMONIC|HEX|
+|---|---|
+|BVC|$50|
 
 #### BVS (Branch on oVerflow Set)
 
-MNEMONIC                       HEX
-BVS                            $70
+|MNEMONIC|HEX|
+|---|---|
+|BVS|$70|
 
 #### BCC (Branch on Carry Clear)
 
-MNEMONIC                       HEX
-BCC                            $90
+|MNEMONIC|HEX|
+|---|---|
+|BCC|$90|
 
 #### BCS (Branch on Carry Set)
 
-MNEMONIC                       HEX
-BCS                            $B0
+|MNEMONIC|HEX|
+|---|---|
+|BCS|$B0|
 
 #### BNE (Branch on Not Equal)
 
-MNEMONIC                       HEX
-BNE                            $D0
+|MNEMONIC|HEX|
+|---|---|
+|BNE|$D0|
 
 #### BEQ (Branch on EQual)
 
-MNEMONIC                       HEX
-BEQ                            $F0
+|MNEMONIC|HEX|
+|---|---|
+|BEQ|$F0|
 
 #### BRK (BReaK)
 
-MODE           SYNTAX       HEX LEN
-Implied       BRK           $00  1
+|MODE|SYNTAX|HEX|LEN|
+|---|---|---|---|
+|Implied|BRK|$00|1|
 
 #### CMP (CoMPare accumulator)
 
-MODE           SYNTAX       HEX LEN
-Immediate     CMP #$44      $C9  2
-Zero Page     CMP $44       $C5  2
-Zero Page,X   CMP $44,X     $D5  2
-Absolute      CMP $4400     $CD  3
-Absolute,X    CMP $4400,X   $DD  3
-Absolute,Y    CMP $4400,Y   $D9  3
-Indirect,X    CMP ($44,X)   $C1  2
-Indirect,Y    CMP ($44),Y   $D1  2
+|MODE|SYNTAX|HEX|LEN|
+|---|---|---|---|
+|Immediate|CMP #$44|$C9|2|
+|Zero Page|CMP $44|$C5|2|
+|Zero Page,X|CMP $44,X|$D5|2|
+|Absolute|CMP $4400|$CD|3|
+|Absolute,X|CMP $4400,X|$DD|3|
+|Absolute,Y|CMP $4400,Y|$D9|3|
+|Indirect,X|CMP ($44,X)|$C1|2|
+|Indirect,Y|CMP ($44),Y|$D1|2|
 
 #### CPX (ComPare X register)
 
-MODE           SYNTAX       HEX LEN
-Immediate     CPX #$44      $E0  2
-Zero Page     CPX $44       $E4  2
-Absolute      CPX $4400     $EC  3
+|MODE|SYNTAX|HEX|LEN|
+|---|---|---|---|
+|Immediate|CPX #$44|$E0|2|
+|Zero Page|CPX $44|$E4|2|
+|Absolute|CPX $4400|$EC|3|
 
 #### CPY (ComPare Y register)
 
-MODE           SYNTAX       HEX LEN
-Immediate     CPY #$44      $C0  2
-Zero Page     CPY $44       $C4  2
-Absolute      CPY $4400     $CC  3
+|MODE|SYNTAX|HEX|LEN|
+|---|---|---|---|
+|Immediate|CPY #$44|$C0|2|
+|Zero Page|CPY $44|$C4|2|
+|Absolute|CPY $4400|$CC|3|
 
 #### DEC (DECrement memory)
 
-MODE           SYNTAX       HEX LEN
-Zero Page     DEC $44       $C6  2
-Zero Page,X   DEC $44,X     $D6  2
-Absolute      DEC $4400     $CE  3
-Absolute,X    DEC $4400,X   $DE  3
+|MODE|SYNTAX|HEX|LEN|
+|---|---|---|---|
+|Zero Page|DEC $44|$C6|2|
+|Zero Page,X|DEC $44,X|$D6|2|
+|Absolute|DEC $4400|$CE|3|
+|Absolute,X|DEC $4400,X|$DE|3|
 
 #### EOR (bitwise Exclusive OR)
 
-MODE           SYNTAX       HEX LEN
-Immediate     EOR #$44      $49  2
-Zero Page     EOR $44       $45  2
-Zero Page,X   EOR $44,X     $55  2
-Absolute      EOR $4400     $4D  3
-Absolute,X    EOR $4400,X   $5D  3
-Absolute,Y    EOR $4400,Y   $59  3
-Indirect,X    EOR ($44,X)   $41  2
-Indirect,Y    EOR ($44),Y   $51  2
+|MODE|SYNTAX|HEX|LEN|
+|---|---|---|---|
+|Immediate|EOR #$44|$49|2|
+|Zero Page|EOR $44|$45|2|
+|Zero Page,X|EOR $44,X|$55|2|
+|Absolute|EOR $4400|$4D|3|
+|Absolute,X|EOR $4400,X|$5D|3|
+|Absolute,Y|EOR $4400,Y|$59|3|
+|Indirect,X|EOR ($44,X)|$41|2|
+|Indirect,Y|EOR ($44),Y|$51|2|
 
 #### CLC (CLear Carry)
 
-MNEMONIC                       HEX
-CLC                            $18
+|MNEMONIC|HEX|
+|---|---|
+|CLC|$18|
 
 #### SEC (SEt Carry)
 
-MNEMONIC                       HEX
-SEC                            $38
+|MNEMONIC|HEX|
+|---|---|
+|SEC|$38|
 
 #### CLI (CLear Interrupt)
 
-MNEMONIC                       HEX
-CLI                            $58
+|MNEMONIC|HEX|
+|---|---|
+|CLI|$58|
 
 #### SEI (SEt Interrupt)
 
-MNEMONIC                       HEX
-SEI                            $78
+|MNEMONIC|HEX|
+|---|---|
+|SEI|$78|
 
 #### CLV (CLear oVerflow)
 
-MNEMONIC                       HEX
-CLV                            $B8
+|MNEMONIC|HEX|
+|---|---|
+|CLV|$B8|
 
 #### CLD (CLear Decimal)
 
-MNEMONIC                       HEX
-CLD                            $D8
+|MNEMONIC|HEX|
+|---|---|
+|CLD|$D8|
 
 #### SED (SEt Decimal)
 
-MNEMONIC                       HEX
-SED                            $F8
+|MNEMONIC|HEX|
+|---|---|
+|SED|$F8|
 
 #### INC (INCrement memory)
 
-MODE           SYNTAX       HEX LEN
-Zero Page     INC $44       $E6  2
-Zero Page,X   INC $44,X     $F6  2
-Absolute      INC $4400     $EE  3
-Absolute,X    INC $4400,X   $FE  3
+|MODE|SYNTAX|HEX|LEN|
+|---|---|---|---|
+|Zero Page|INC $44|$E6|2|
+|Zero Page,X|INC $44,X|$F6|2|
+|Absolute|INC $4400|$EE|3|
+|Absolute,X|INC $4400,X|$FE|3|
 
 #### JMP (JuMP)
 
-MODE           SYNTAX       HEX LEN
-Absolute      JMP $5597     $4C  3
-Indirect      JMP ($5597)   $6C  3
+|MODE|SYNTAX|HEX|LEN|
+|---|---|---|---|
+|Absolute|JMP $5597|$4C|3|
+|Indirect|JMP ($5597)|$6C|3|
 
 #### JSR (Jump to SubRoutine)
 
-MODE           SYNTAX       HEX LEN
-Absolute      JSR $5597     $20  3
+|MODE|SYNTAX|HEX|LEN|
+|---|---|---|---|
+|Absolute|JSR $5597|$20|3|
 
 #### LDA (LoaD Accumulator)
 
-MODE           SYNTAX       HEX LEN
-Immediate     LDA #$44      $A9  2
-Zero Page     LDA $44       $A5  2
-Zero Page,X   LDA $44,X     $B5  2
-Absolute      LDA $4400     $AD  3
-Absolute,X    LDA $4400,X   $BD  3
-Absolute,Y    LDA $4400,Y   $B9  3
-Indirect,X    LDA ($44,X)   $A1  2
-Indirect,Y    LDA ($44),Y   $B1  2
+|MODE|SYNTAX|HEX|LEN|
+|---|---|---|---|
+|Immediate|LDA #$44|$A9|2|
+|Zero Page|LDA $44|$A5|2|
+|Zero Page,X|LDA $44,X|$B5|2|
+|Absolute|LDA $4400|$AD|3|
+|Absolute,X|LDA $4400,X|$BD|3|
+|Absolute,Y|LDA $4400,Y|$B9|3|
+|Indirect,X|LDA ($44,X)|$A1|2|
+|Indirect,Y|LDA ($44),Y|$B1|2|
 
 #### LDX (LoaD X register)
 
-MODE           SYNTAX       HEX LEN
-Immediate     LDX #$44      $A2  2
-Zero Page     LDX $44       $A6  2
-Zero Page,Y   LDX $44,Y     $B6  2
-Absolute      LDX $4400     $AE  3
-Absolute,Y    LDX $4400,Y   $BE  3
+|MODE|SYNTAX|HEX|LEN|
+|---|---|---|---|
+|Immediate|LDX #$44|$A2|2|
+|Zero Page|LDX $44|$A6|2|
+|Zero Page,Y|LDX $44,Y|$B6|2|
+|Absolute|LDX $4400|$AE|3|
+|Absolute,Y|LDX $4400,Y|$BE|3|
 
 #### LDY (LoaD Y register)
 
-MODE           SYNTAX       HEX LEN
-Immediate     LDY #$44      $A0  2
-Zero Page     LDY $44       $A4  2
-Zero Page,X   LDY $44,X     $B4  2
-Absolute      LDY $4400     $AC  3
-Absolute,X    LDY $4400,X   $BC  3
+|MODE|SYNTAX|HEX|LEN|
+|---|---|---|---|
+|Immediate|LDY #$44|$A0|2|
+|Zero Page|LDY $44|$A4|2|
+|Zero Page,X|LDY $44,X|$B4|2|
+|Absolute|LDY $4400|$AC|3|
+|Absolute,X|LDY $4400,X|$BC|3|
 
 #### LSR (Logical Shift Right)
 
-MODE           SYNTAX       HEX LEN
-Accumulator   LSR A         $4A  1
-Zero Page     LSR $44       $46  2
-Zero Page,X   LSR $44,X     $56  2
-Absolute      LSR $4400     $4E  3
-Absolute,X    LSR $4400,X   $5E  3
+|MODE|SYNTAX|HEX|LEN|
+|---|---|---|---|
+|Accumulator|LSR A|$4A|1|
+|Zero Page|LSR $44|$46|2|
+|Zero Page,X|LSR $44,X|$56|2|
+|Absolute|LSR $4400|$4E|3|
+|Absolute,X|LSR $4400,X|$5E|3|
 
 #### NOP (No OPeration)
 
-MODE           SYNTAX       HEX LEN
-Implied       NOP           $EA  1
+|MODE|SYNTAX|HEX|LEN|
+|---|---|---|---|
+|Implied|NOP|$EA|1|
 
 #### ORA (bitwise OR with Accumulator)
 
-MODE           SYNTAX       HEX LEN
-Immediate     ORA #$44      $09  2
-Zero Page     ORA $44       $05  2
-Zero Page,X   ORA $44,X     $15  2
-Absolute      ORA $4400     $0D  3
-Absolute,X    ORA $4400,X   $1D  3
-Absolute,Y    ORA $4400,Y   $19  3
-Indirect,X    ORA ($44,X)   $01  2
-Indirect,Y    ORA ($44),Y   $11  2
+|MODE|SYNTAX|HEX|LEN|
+|---|---|---|---|
+|Immediate|ORA #$44|$09|2|
+|Zero Page|ORA $44|$05|2|
+|Zero Page,X|ORA $44,X|$15|2|
+|Absolute|ORA $4400|$0D|3|
+|Absolute,X|ORA $4400,X|$1D|3|
+|Absolute,Y|ORA $4400,Y|$19|3|
+|Indirect,X|ORA ($44,X)|$01|2|
+|Indirect,Y|ORA ($44),Y|$11|2|
 
 #### TAX (Transfer A to X)
 
-MNEMONIC                 HEX
-TAX                      $AA
+|MNEMONIC|HEX|
+|---|---|
+|TAX|$AA|
 
 #### TXA (Transfer X to A)
 
-MNEMONIC                 HEX
-TXA                      $8A
+|MNEMONIC|HEX|
+|---|---|
+|TXA|$8A|
 
 #### DEX (DEcrement X)
 
-MNEMONIC                 HEX
-DEX                      $CA
+|MNEMONIC|HEX|
+|---|---|
+|DEX|$CA|
 
 #### INX (INcrement X)
 
-MNEMONIC                 HEX
-INX                      $E8
+|MNEMONIC|HEX|
+|---|---|
+|INX|$E8|
 
 #### TAY (Transfer A to Y)
 
-MNEMONIC                 HEX
-TAY                      $A8
+|MNEMONIC|HEX|
+|---|---|
+|TAY|$A8|
 
 #### TYA (Transfer Y to A)
 
-MNEMONIC                 HEX
-TYA                      $98
+|MNEMONIC|HEX|
+|---|---|
+|TYA|$98|
 
 #### DEY (DEcrement Y)
 
-MNEMONIC                 HEX
-DEY                      $88
+|MNEMONIC|HEX|
+|---|---|
+|DEY|$88|
 
 #### INY (INcrement Y)
 
-MNEMONIC                 HEX
-INY                      $C8
+|MNEMONIC|HEX|
+|---|---|
+|INY|$C8|
 
 #### ROL (ROtate Left)
 
-MODE           SYNTAX       HEX LEN
-Accumulator   ROL A         $2A  1
-Zero Page     ROL $44       $26  2
-Zero Page,X   ROL $44,X     $36  2
-Absolute      ROL $4400     $2E  3
-Absolute,X    ROL $4400,X   $3E  3
+|MODE|SYNTAX|HEX|LEN|
+|---|---|---|---|
+|Accumulator|ROL A|$2A|1|
+|Zero Page|ROL $44|$26|2|
+|Zero Page,X|ROL $44,X|$36|2|
+|Absolute|ROL $4400|$2E|3|
+|Absolute,X|ROL $4400,X|$3E|3|
 
 #### ROR (ROtate Right)
 
-MODE           SYNTAX       HEX LEN
-Accumulator   ROR A         $6A  1
-Zero Page     ROR $44       $66  2
-Zero Page,X   ROR $44,X     $76  2
-Absolute      ROR $4400     $6E  3
-Absolute,X    ROR $4400,X   $7E  3
+|MODE|SYNTAX|HEX|LEN|
+|---|---|---|---|
+|Accumulator|ROR A|$6A|1|
+|Zero Page|ROR $44|$66|2|
+|Zero Page,X|ROR $44,X|$76|2|
+|Absolute|ROR $4400|$6E|3|
+|Absolute,X|ROR $4400,X|$7E|3|
 
 #### RTI (ReTurn from Interrupt)
 
-MODE           SYNTAX       HEX LEN
-Implied       RTI           $40  1
+|MODE|SYNTAX|HEX|LEN|
+|---|---|---|---|
+|Implied|RTI|$40|1|
 
 #### RTS (ReTurn from Subroutine)
 
-MODE           SYNTAX       HEX LEN
-Implied       RTS           $60  1
+|MODE|SYNTAX|HEX|LEN|
+|---|---|---|---|
+|Implied|RTS|$60|1|
 
 #### SBC (SuBtract with Carry)
 
-MODE           SYNTAX       HEX LEN
-Immediate     SBC #$44      $E9  2
-Zero Page     SBC $44       $E5  2
-Zero Page,X   SBC $44,X     $F5  2
-Absolute      SBC $4400     $ED  3
-Absolute,X    SBC $4400,X   $FD  3
-Absolute,Y    SBC $4400,Y   $F9  3
-Indirect,X    SBC ($44,X)   $E1  2
-Indirect,Y    SBC ($44),Y   $F1  2
+|MODE|SYNTAX|HEX|LEN|
+|---|---|---|---|
+|Immediate|SBC #$44|$E9|2|
+|Zero Page|SBC $44|$E5|2|
+|Zero Page,X|SBC $44,X|$F5|2|
+|Absolute|SBC $4400|$ED|3|
+|Absolute,X|SBC $4400,X|$FD|3|
+|Absolute,Y|SBC $4400,Y|$F9|3|
+|Indirect,X|SBC ($44,X)|$E1|2|
+|Indirect,Y|SBC ($44),Y|$F1|2|
 
 #### STA (STore Accumulator)
 
-MODE           SYNTAX       HEX LEN
-Zero Page     STA $44       $85  2
-Zero Page,X   STA $44,X     $95  2
-Absolute      STA $4400     $8D  3
-Absolute,X    STA $4400,X   $9D  3
-Absolute,Y    STA $4400,Y   $99  3
-Indirect,X    STA ($44,X)   $81  2
-Indirect,Y    STA ($44),Y   $91  2
+|MODE|SYNTAX|HEX|LEN|
+|---|---|---|---|
+|Zero Page|STA $44|$85|2|
+|Zero Page,X|STA $44,X|$95|2|
+|Absolute|STA $4400|$8D|3|
+|Absolute,X|STA $4400,X|$9D|3|
+|Absolute,Y|STA $4400,Y|$99|3|
+|Indirect,X|STA ($44,X)|$81|2|
+|Indirect,Y|STA ($44),Y|$91|2|
 
 #### TXS (Transfer X to Stack ptr)
 
-MNEMONIC                        HEX
-TXS                             $9A
+|MNEMONIC|HEX|
+|---|---|
+|TXS|$9A|
 
 #### TSX (Transfer Stack ptr to X)
 
-MNEMONIC                        HEX
-TSX                             $BA
+|MNEMONIC|HEX|
+|---|---|
+|TSX|$BA|
 
 #### PHA (PusH Accumulator)
 
-MNEMONIC                        HEX
-PHA                             $48
+|MNEMONIC|HEX|
+|---|---|
+|PHA|$48|
 
 #### PLA (PuLl Accumulator)
 
-MNEMONIC                        HEX
-PLA                             $68
+|MNEMONIC|HEX|
+|---|---|
+|PLA|$68|
 
 #### PHP (PusH Processor status)
 
-MNEMONIC                        HEX
-PHP                             $08
+|MNEMONIC|HEX|
+|---|---|
+|PHP|$08|
 
 #### PLP (PuLl Processor status)
 
-MNEMONIC                        HEX
-PLP                             $28
+|MNEMONIC|HEX|
+|---|---|
+|PLP|$28|
 
 #### STX (STore X register)
 
-MODE           SYNTAX       HEX LEN
-Zero Page     STX $44       $86  2
-Zero Page,Y   STX $44,Y     $96  2
-Absolute      STX $4400     $8E  3
+|MODE|SYNTAX|HEX|LEN|
+|---|---|---|---|
+|Zero Page|STX $44|$86|2|
+|Zero Page,Y|STX $44,Y|$96|2|
+|Absolute|STX $4400|$8E|3|
 
 #### STY (STore Y register)
 
-MODE           SYNTAX       HEX LEN
-Zero Page     STY $44       $84  2
-Zero Page,X   STY $44,X     $94  2
-Absolute      STY $4400     $8C  3
+|MODE|SYNTAX|HEX|LEN|
+|---|---|---|---|
+|Zero Page|STY $44|$84|2|
+|Zero Page,X|STY $44,X|$94|2|
+|Absolute|STY $4400|$8C|3|
 
 ## Utility Scripts
 
