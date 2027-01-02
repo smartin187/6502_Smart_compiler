@@ -2409,7 +2409,20 @@ def compile_smart(
 
             ZOOM_GRAPHIC = 10
 
-            LEN_PAGE_VAR = ceil(len(smart_var) / ZOOM_GRAPHIC)
+            PAGE_SIZE = 256
+            PAGE_NUMBER_VAR = ceil(compiler_data_run.MAX_VARIABLE_CREATED / PAGE_SIZE)
+            graphic_var = []
+            for page in range(PAGE_NUMBER_VAR):
+                len_page = min(max(len(smart_var) - page * PAGE_SIZE, 0), PAGE_SIZE)
+                len_page_zoom = min(ceil(len_page / ZOOM_GRAPHIC), PAGE_SIZE // ZOOM_GRAPHIC)
+                graphic_var.append(memory_page.format(
+                    hex(compiler_data_run.START_ADRESS_VAR + page * PAGE_SIZE),
+                    Colors.BG_YELLOW,
+                    " " * len_page_zoom,
+                    Colors.BG_GREEN,
+                    " " * (PAGE_SIZE // ZOOM_GRAPHIC - len_page_zoom),
+                    Colors.RESET
+                ))
 
             PAGE_NUMBER_CODE = ceil(address_counter / 256)
             graphic_code = ""
@@ -2424,8 +2437,7 @@ def compile_smart(
                 "", # set a empty line
                 memory_page.format("0x000", Colors.BG_MAGENTA, " " * (compiler_data_run.max_sys_address // ZOOM_GRAPHIC), Colors.BG_GREEN, " " * ((256 - compiler_data_run.max_sys_address) // ZOOM_GRAPHIC), Colors.RESET),
                 memory_page.format("0x100", Colors.BG_RED, " " * (256 // ZOOM_GRAPHIC), "", "", Colors.RESET),
-                memory_page.format("0x200", Colors.BG_GREEN, " " * (256 // ZOOM_GRAPHIC), "", "", Colors.RESET), # this page is not used
-                memory_page.format("0x300", Colors.BG_YELLOW, " " * (LEN_PAGE_VAR), Colors.BG_GREEN, " " * ((256//10) - LEN_PAGE_VAR), Colors.RESET),
+                "\n".join(graphic_var),
                 graphic_code,
                 sep="\n"
             )
