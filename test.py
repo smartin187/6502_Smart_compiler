@@ -11,6 +11,7 @@ from pathlib import Path
 from compiler_tool.import_tool import PATH_LIB
 from compiler_tool.string_tool import SMART_KEYWORD
 from compiler_tool.smart_info import SMART_VERSION
+from compiler_tool.compiler_data_run import START_ADRESS_VAR
 
 def config_log() -> None:
     """Set the logging.basicConfig"""
@@ -34,7 +35,7 @@ def config_log() -> None:
 config_log()
 
 import smart_emulator
-from smart_compiler import compile_smart
+from smart_compiler import compile_smart, address_for_RAM
 from compiler_tool import compiler_data_run
 from compiler_tool.color_tool import Colors
 from compiler_tool.smart_exception import SmartError
@@ -60,6 +61,10 @@ class StopTest(TestError):
 class OutputError(TestError):
     """If the output of programme are not good."""
     pass
+
+def address_for_var(var_address_offset:int) -> str:
+    """return the address on litel byte format for the address of a variable using the start adresse of START_ADRESS_VAR"""
+    return address_for_RAM(START_ADRESS_VAR + var_address_offset)
 
 class Test:
     """This class is for testing all functionalities of smart."""
@@ -161,6 +166,18 @@ class Test:
 
             if "  " in self.code_compile:
                 raise OutputError(f"{Colors.RED}Double space on output. Risk of error with address counting...{Colors.RESET}")
+
+            # control invalid characters on output:
+            if any(c not in "0123456789ABCDEF " for c in self.code_compile[len("0400: "):]):  # control if a character is not a hex or space
+                invalid_char = ""
+
+                for char in self.code_compile[len("0400: "):]:
+                    if char not in "0123456789ABCDEF ":
+                        invalid_char = char
+                        break
+
+                print("Bad compile output:", self.code_compile.replace(invalid_char, f"{Colors.RED}{Colors.BOLD}{invalid_char}{Colors.RESET}"), sep="\n")
+                raise OutputError(f"{Colors.RED}Invalid characters on output. The caracter on the hex program are not 0 to F or space. First bad character find: {invalid_char}{Colors.RESET}")
 
             if self.code_compile != self.compile_output:
                 if self.compile_only:
@@ -333,7 +350,7 @@ try:
                     screen_clean:;
                     print: "OK";
                 """,
-                output='\n' * 24 + "OK"
+                output="\n" * 24 + "OK"
             ),
             # --- string library ---
             Test(
@@ -471,7 +488,538 @@ try:
                     print: .random_value;
                 """,
                 compile_only=True,
-                compile_output="0400: A9 00 8D 00 03 A9 00 8D 01 03 20 51 04 8D 03 03 AD 03 03 8D 02 03 AD 02 03 20 EF FF 00 8E 00 03 6D 00 03 8C 00 03 6D 00 03 BA 8E 00 03 6D 00 03 8D 01 03 AD 01 03 60 8E 00 03 ED 00 03 8C 00 03 ED 00 03 BA 8E 00 03 ED 00 03 8D 01 03 AD 01 03 60 E8 AD 11 D0 10 FA 8E 00 03 AD 00 03 60 "
+                compile_output=f"0400: A9 00 8D {address_for_var(0x00)} A9 00 8D {address_for_var(0x01)} 20 {'51 04'} 8D {address_for_var(0x03)} AD {address_for_var(0x03)} 8D {address_for_var(0x02)} AD {address_for_var(0x02)} 20 {'EF FF'} 00 8E {address_for_var(0x00)} 6D {address_for_var(0x00)} 8C {address_for_var(0x00)} 6D {address_for_var(0x00)} BA 8E {address_for_var(0x00)} 6D {address_for_var(0x00)} 8D {address_for_var(0x01)} AD {address_for_var(0x01)} 60 8E {address_for_var(0x00)} ED {address_for_var(0x00)} 8C {address_for_var(0x00)} ED {address_for_var(0x00)} BA 8E {address_for_var(0x00)} ED {address_for_var(0x00)} 8D {address_for_var(0x01)} AD {address_for_var(0x01)} 60 E8 AD {'11 D0'} 10 FA 8E {address_for_var(0x00)} AD {address_for_var(0x00)} 60 "
+            ),
+            # --- advanced number lib ---
+            Test(
+                "Test long int library",
+                """
+                    import "advanced_number/long_int.sma";
+
+                    ~advanced_int_1 = l200100;
+                    ~advanced_int_2 = l300004;
+
+                    ~result_long_int = [];
+
+                    add_long_int: ~advanced_int_1, ~advanced_int_2, ~result_long_int;
+
+                    if ~result_long_int == l500104 {;
+                        print: "OK";
+                    }
+                """,
+                output="OK"
+            ),
+            Test(
+                "Test long int library with negative",
+                code="""
+                    import "advanced_number/long_int.sma";
+
+                    ~advanced_int_1 = l-200100;
+                    ~advanced_int_2 = l300004;
+                    ~result_long_int = [];
+                    add_long_int: ~advanced_int_1, ~advanced_int_2, ~result_long_int;
+                    if ~result_long_int == l99904 {;
+                        print: "OK";
+                    }
+                """,
+                output="OK"
+            ),
+            Test(
+                "Test special case with long int",
+                code="""
+                    import "advanced_number/long_int.sma";
+                    ~long_int_1 = l65535;
+                    ~long_int_2 = l65281;
+                    ~result = [];
+
+                    add_long_int: ~long_int_1, ~long_int_2, ~result;
+
+                    if ~result == l130816 {;
+                        print: "OK";
+                    }
+                """,
+                output="OK"
+            ),
+            Test(
+                "Operator l+",
+                code="""
+                    import "advanced_number/long_int.sma";
+
+                    ~long_int_1 = l2000;
+                    ~long_int_2 = l1000;
+
+                    ~result_long_int = ~long_int_1 l+ ~long_int_2;
+
+                    if ~result_long_int == l3000 {;
+                        print: "OK";
+                    }
+                    if ~result_long_int == l6546546 {;
+                        print: "ERROR";
+                    }
+                """,
+                output="OK"
+            ),
+            Test(
+                "operator l+ without lib",
+                code="""
+                    ~long_int_1 = l2000;
+                    ~long_int_2 = l1000;
+                    ~result_long_int = ~long_int_1 l+ ~long_int_2;
+                    if ~result_long_int == l3000 {;
+                        print: "OK";
+                    }
+                """,
+                output="OK",
+                sucess=False
+            ),
+            Test(
+                "Overflow long int",
+                code=f"""
+                    import "advanced_number/long_int.sma";
+                    ~long_int_1 = l{2**(21*8-1) - 1};
+                    ~long_int_2 = l1;
+                    ~result_long_int = ~long_int_1 l+ ~long_int_2;
+
+                    ~comparator = l-{2**(21*8-1)};
+
+                    if ~result_long_int == ~comparator {{;
+                        print: "OK";
+                    }}
+                """,
+                output="OK"
+            ),
+            Test(
+                "Overflow long int with comparator",
+                code=f"""
+                    import "advanced_number/long_int.sma";
+                    ~long_int_1 = l{2**(21*8-1) - 1};
+                    ~long_int_2 = l1;
+                    ~result_long_int = ~long_int_1 l+ ~long_int_2;
+
+                    if ~result_long_int == l-{2**(21*8-1)} {{;
+                        print: "OK";
+                    }}
+                """,
+                output="OK"
+            ),
+            Test(
+                "Direct value for long int +",
+                code="""
+                    import "advanced_number/long_int.sma";
+
+                    ~result_long_int = l2000 l+ l1000;
+
+                    if ~result_long_int == l3000 {;
+                        print: "OK";
+                    }
+                """,
+                output="OK"
+            ),
+            Test(
+                "Tow complement of 1",
+                code="""
+                    import "advanced_number/long_int.sma";
+
+                    ~source = l1;
+                    ~result = [];
+                    twos_complement_long_int: ~source, ~result;
+
+                    if ~result == l-1 {;
+                        print: "OK";
+                    } else {;
+                        print: "ERROR";
+                    }
+                """,
+                output="OK"
+            ),
+            Test(
+                "Tow complement of -1",
+                code="""
+                    import "advanced_number/long_int.sma";
+
+                    ~source = l-1;
+                    ~result = [];
+                    twos_complement_long_int: ~source, ~result;
+
+                    if ~result == l1 {;
+                        print: "OK";
+                    } else {;
+                        print: "ERROR";
+                    }
+                """,
+                output="OK"
+            ),
+            Test(
+                "Tow complement of 0",
+                code="""
+                    import "advanced_number/long_int.sma";
+
+                    ~source = l0;
+                    ~result = [];
+                    twos_complement_long_int: ~source, ~result;
+
+                    if ~result == l0 {;
+                        print: "OK";
+                    } else {;
+                        print: "ERROR";
+                    }
+                """,
+                output="OK"
+            ),
+            Test(
+                "Tow complement function test",
+                code="""
+                    import "advanced_number/long_int.sma";
+
+                    ~source = l65536;
+                    ~result = [];
+                    twos_complement_long_int: ~source, ~result;
+
+                    if ~result == l-65536 {;
+                        print: "OK";
+                    } else {;
+                        print: "ERROR";
+                    }
+                """,
+                output="OK"
+            ),
+            Test(
+                "Tow complement of a multi-byte negative number",
+                code="""
+                    import "advanced_number/long_int.sma";
+
+                    ~source = l-65536;
+                    ~result = [];
+                    twos_complement_long_int: ~source, ~result;
+
+                    if ~result == l65536 {;
+                        print: "OK";
+                    } else {;
+                        print: "ERROR";
+                    }
+                """,
+                output="OK"
+            ),
+            Test(
+                "Substraction of 2 long int",
+                code="""
+                    import "advanced_number/long_int.sma";
+
+                    ~my_long_int_1 = l1000;
+                    ~my_long_int_2 = l500;
+
+                    ~result = l0;
+
+                    sub_long_int: ~my_long_int_1, ~my_long_int_2, ~result;
+
+                    if ~result == l500 {;
+                        print: "OK";
+                    } else {;
+                        print: "KO";
+                    }
+
+                    ~my_long_int_1 = l6546846;
+                    ~my_long_int_2 = l9879135468;
+
+                    ~result = l0;
+
+                    sub_long_int: ~my_long_int_1, ~my_long_int_2, ~result;
+
+                    if ~result == l-9872588622 {;
+                        print: "OK";
+                    } else {;
+                        print: "KO";
+                    }
+                """,
+                output="OKOK"
+            ),
+            Test(
+                "Substraction with negative numbers",
+                code="""
+                    import "advanced_number/long_int.sma";
+
+                    ~result = l0;
+                    sub_long_int: l-1000, l500, ~result;
+                    if ~result == l-1500 {;
+                        print: "OK";
+                    } else {;
+                        print: "KO";
+                    }
+
+                    ~result = l0;
+                    sub_long_int: l-6546546, l-23168767659, ~result;
+                    if ~result == l23162221113 {;
+                        print: "OK";
+                    } else {;
+                        print: "KO";
+                    }
+                """,
+                output="OKOK"
+            ),
+            Test(
+                "Operator l_",
+                code="""
+                    import "advanced_number/long_int.sma";
+
+                    ~long_int_1 = l2000;
+                    ~long_int_2 = l1000;
+                    ~result_long_int = ~long_int_1 l_ ~long_int_2;
+
+                    if ~result_long_int == l1000 {;
+                        print: "OK";
+                    } else {;
+                        print: "KO";
+                    }
+                """,
+                output="OK"
+            ),
+            Test(
+                "Direct values for long int -",
+                code="""
+                    import "advanced_number/long_int.sma";
+
+                    ~result_long_int = l2000 l_ l3000;
+
+                    if ~result_long_int == l-1000 {;
+                        print: "OK";
+                    } else {;
+                        print: "KO";
+                    }
+                """,
+                output="OK"
+            ),
+            Test(
+                "Operator l_ with negative numbers",
+                code="""
+                    import "advanced_number/long_int.sma";
+
+                    ~result = l-1000 l_ l500;
+                    if ~result == l-1500 {;
+                        print: "OK";
+                    } else {;
+                        print: "KO";
+                    }
+
+                    ~result = l1000 l_ l-500;
+                    if ~result == l1500 {;
+                        print: "OK";
+                    } else {;
+                        print: "KO";
+                    }
+
+                    ~result = l-1000 l_ l-500;
+                    if ~result == l-500 {;
+                        print: "OK";
+                    } else {;
+                        print: "KO";
+                    }
+                """,
+                output="OKOKOK"
+            ),
+            Test(
+                "Overflow long int with l_",
+                code=f"""
+                    import "advanced_number/long_int.sma";
+
+                    ~max_value = l{2**(21*8-1) - 1};
+                    ~min_value = l-{2**(21*8-1)};
+
+                    ~result = ~max_value l_ l-1;
+                    if ~result == ~min_value {{;
+                        print: "OK";
+                    }} else {{;
+                        print: "KO";
+                    }}
+
+                    ~result = ~min_value l_ l1;
+                    if ~result == ~max_value {{;
+                        print: "OK";
+                    }} else {{;
+                        print: "KO";
+                    }}
+                """,
+                output="OKOK"
+            ),
+            Test(
+                "operator l_ without lib",
+                code="""
+                    ~long_int_1 = l2000;
+                    ~long_int_2 = l1000;
+                    ~result_long_int = ~long_int_1 l_ ~long_int_2;
+                """,
+                sucess=False
+            ),
+            # --- advanced 2d lib ---
+            Test(
+                "Advanced 2D",
+                code="""
+                    import "advanced_2D/advanced_2D.sma";
+
+                    ~_2d_list = [];
+
+                    set_advanced_2d_base: ~_2d_list, 0, ['0', '1'];
+                    set_advanced_2d_base: ~_2d_list, 1, ['2', '3'];
+                    set_advanced_2d_base: ~_2d_list, 2, ['4', '5'];
+                    set_advanced_2d_base: ~_2d_list, 3, ['6', '7'];
+
+                    .my_value = get_advanced_2d: ~_2d_list, 2, 0;
+                    print: .my_value;
+
+                    .my_value = get_advanced_2d: ~_2d_list, 3, 1;
+                    print: .my_value;
+                """,
+                advanced_value_len=22,
+                output="47"
+            ),
+            Test(
+                "List of string with advanced 2D",
+                code="""
+                    import "advanced_2D/advanced_2D.sma";
+
+                    ~list_of_str = [];
+
+                    set_advanced_2d_base: ~list_of_str, 0, "AB";
+                    set_advanced_2d_base: ~list_of_str, 1, "CD";
+                    set_advanced_2d_base: ~list_of_str, 2, "EF";
+
+                    .my_value = get_advanced_2d: ~list_of_str, 0, 1;
+                    print: .my_value;
+
+                    .my_value = get_advanced_2d: ~list_of_str, 2, 0;
+                    print: .my_value;
+
+                    // get the string:
+                    ~my_string = "";
+                    get_advanced_2d_base: ~list_of_str, 0, ~my_string;
+                    print: ~my_string;
+
+                    get_advanced_2d_base: ~list_of_str, 1, ~my_string;
+                    print: ~my_string;
+
+                    set_advanced_2d: ~list_of_str, 1, 0, '1';
+                    .my_value = get_advanced_2d: ~list_of_str, 1, 0;
+                    print: .my_value;
+                """,
+                output="BCABCD1",
+                advanced_value_len=22
+            ),
+            Test(
+                "set_advanced_2d function test",
+                code="""
+                    import "advanced_2D/advanced_2D.sma";
+
+                    ~list_2d = [];
+                    set_advanced_2d: ~list_2d, 0, 0, 'A';
+                    set_advanced_2d: ~list_2d, 0, 1, 'B';
+
+                    .my_value = get_advanced_2d: ~list_2d, 0, 0;
+                    print: .my_value;
+                    .my_value = get_advanced_2d: ~list_2d, 0, 1;
+                    print: .my_value;
+                """,
+                output="AB",
+                advanced_value_len=22
+            ),
+            Test(
+                "Long int on advanced 2D",
+                code="""
+                    import "advanced_2D/advanced_2D.sma";
+                    ~list_2d = [];
+                    set_advanced_2d_base: ~list_2d, 0, l1000;
+
+                    ~long_int = l0;
+                    get_advanced_2d_base: ~list_2d, 0, ~long_int;
+                    if ~long_int == l1000 {;
+                        print: "OK";
+                    }
+
+                    set_advanced_2d_base: ~list_2d, 1, ~long_int;
+                    ~long_int_2 = l0;
+                    get_advanced_2d_base: ~list_2d, 1, ~long_int_2;
+                    if ~long_int_2 == l1000 {;
+                        print: "OK";
+                    }
+                """,
+                output="OKOK",
+                advanced_value_len=22
+            ),
+            Test(
+                "Some usage of advanced 2D lib",
+                code="""
+                    import "advanced_2D/advanced_2D.sma";
+
+                    ~my_advanced_2d = []; // empty advanced value
+
+                    // ~~~~~~ Set advanced value at index ~~~~~~
+
+                    set_advanced_2d_base: ~my_advanced_2d, 0, "AB"; // set the advanced value (str) at index 0
+                    set_advanced_2d_base: ~my_advanced_2d, 1, l31065; // set the advanced value (long int) at index 1
+                    set_advanced_2d_base: ~my_advanced_2d, 2, [1,2]; // set the advanced value (list) at index 2
+                    set_advanced_2d_base: ~my_advanced_2d, 3, []; // set and empty advanced value at index 3
+
+                    // ~~~~~~ Get the advanced value from index ~~~~~~
+
+                    ~result = []; // variable for get the advanced value
+
+                    get_advanced_2d_base: ~my_advanced_2d, 0, ~result; // get the advanced value at index 0
+                    print: ~result; // AB
+
+                    get_advanced_2d_base: ~my_advanced_2d, 1, ~result;
+                    if ~result == l31065 {;
+                        print: "LONG INT OK";
+                    }
+
+                    get_advanced_2d_base: ~my_advanced_2d, 2, ~result;
+                    print: ~result[0] + '0'; // 1
+                    print: ~result[1] + '0'; // 2
+
+                    get_advanced_2d_base: ~my_advanced_2d, 3, ~result;
+                    print: ~result; // Nothing will be printed (empty advanced value)
+
+                    // ~~~~~~ Change simple value ~~~~~~
+
+                    set_advanced_2d: ~my_advanced_2d, 0, 0, '1'; // change the first character of the string at index 0
+                    set_advanced_2d: ~my_advanced_2d, 3, 0, 'A'; // This advanced value is now not empty
+
+                    // ~~~~~~ Get simple value from advanced 2D ~~~~~~
+
+                    .result_simple = 0; // variable for get the simple value
+
+                    .result_simple = get_advanced_2d: ~my_advanced_2d, 0, 0; // get the first character of the string at index 0
+                    print: .result_simple; // 1
+
+                    .result_simple = get_advanced_2d: ~my_advanced_2d, 2, 0;
+                    print: .result_simple + '0'; // 1
+
+                    .result_simple = get_advanced_2d: ~my_advanced_2d, 3, 0;
+                    print: .result_simple; // A
+                """,
+                output="ABLONG INT OK1211A",
+                advanced_value_len=22
+            ),
+            Test(
+                "Test list of list",
+                code="""
+                    import "advanced_2D/advanced_2D.sma";
+
+                    ~my_advanced_2d = [];
+
+                    // ~~~~~~ Set advanced value at index ~~~~~~
+
+                    set_advanced_2d_base: ~my_advanced_2d, 1, [0x03, 0xE8];
+
+                    // ~~~~~~ Get the advanced value from index ~~~~~~
+
+                    ~result = []; // variable for get the advanced value
+
+                    get_advanced_2d_base: ~my_advanced_2d, 1, ~result;
+                    if ~result == [0x03, 0xE8] {;
+                        print: "LIST OK";
+                    }
+                    print: "OK";
+                """,
+                output="LIST OKOK",
+                advanced_value_len=22
             )
         )
     else:
@@ -484,6 +1032,986 @@ try:
             code=f".{keyword} = 1;",
             sucess=False
         ) for keyword in SMART_KEYWORD
+    )
+
+    TEST_DOCS = (  # This test check the exemple of code on the documentation (readme)
+        Test(
+            "Advanced number lib - add and sub",
+            code="""
+                import "advanced_number/long_int.sma";
+
+                ~a = l2000;
+                ~b = l1000;
+                ~result = l0;
+
+                add_long_int: ~a, ~b, ~result;
+                if ~result == l3000 {;
+                    print: "ADD OK";
+                }
+
+                sub_long_int: ~a, ~b, ~result;
+                if ~result == l1000 {;
+                    print: "SUB OK";
+                }
+
+                twos_complement_long_int: ~a, ~result;
+                if ~result == l-2000 {;
+                    print: "NEG OK";
+                }
+            """,
+            output="ADD OKSUB OKNEG OK"
+        ),
+        Test(
+            "Advanced number lib - operator l+ and l_",
+            code="""
+                import "advanced_number/long_int.sma";
+
+                ~sum = l2000 l+ l1000;
+                if ~sum == l3000 {;
+                    print: "2000 + 1000 = 3000";
+                }
+
+                ~difference = l2000 l_ l3000;
+                if ~difference == l-1000 {;
+                    print: "2000 - 3000 = -1000";
+                }
+            """,
+            output="2000 + 1000 = 30002000 - 3000 = -1000"
+        ),
+        Test(
+            "Advanced number lib - operator with variable",
+            code="""
+                import "advanced_number/long_int.sma";
+
+                ~a = l2000;
+                ~b = l1000;
+                ~sum = ~a l+ ~b;
+                ~difference = ~a l_ ~b;
+
+                if ~sum == l3000 {;
+                    print: "2000 + 1000 = 3000";
+                }
+                if ~difference == l1000 {;
+                    print: "2000 - 1000 = 1000";
+                }
+            """,
+            output="2000 + 1000 = 30002000 - 1000 = 1000"
+        ),
+        # --- README.md ---
+        Test(
+            "README.md:152 - long int value",
+            code=r"""
+                ~my_long_int = l98794612316549;
+                if ~my_long_int == l98794612316549 {;
+                    print: "THE LONG INT IS GOOD!";
+                }
+            """,
+            output="THE LONG INT IS GOOD!",
+        ),
+        Test(
+            "README.md:190 - Using registers",
+            code=r"""
+                A = 0x00;  // put the hex value into A
+                A = 'B'; // put the character B into A
+                print: A;
+            """,
+            output="B",
+        ),
+        Test(
+            "README.md:205 - compiletime define",
+            code=r"""
+                compiletime define MY_CONSTANT to 'A';
+
+                print: MY_CONSTANT;
+
+                compiletime define MY_CODE to print: "HELLO";
+
+                MY_CODE;
+            """,
+            output="AHELLO",
+        ),
+        Test(
+            "README.md:221 - Redefine",
+            code=r"""
+                compiletime define MY_CONSTANT to 'A';
+                print: MY_CONSTANT; // A
+                compiletime define MY_CONSTANT to 'B'; // Warning: redefine MY_CONSTANT
+                print: MY_CONSTANT; // B
+            """,
+            output="AB",
+        ),
+        Test(
+            "README.md:236 - compiletime debug",
+            code=r"""
+                compiletime debug True;
+                // or
+                compiletime debug 1;
+            """,
+            output="COMPILETIME DEBUG 1\n",
+        ),
+        Test(
+            "README.md:244 - compiletime debug",
+            code=r"""
+                compiletime debug False;
+                // or
+                compiletime debug 0;
+            """,
+            output="",
+        ),
+        Test(
+            "README.md:257 - compiletime debug",
+            code=r"""
+                compiletime debug True;
+                .a = 1;
+                .b = 2;
+                .é = 3; // the character 'é' can't be print
+                print: 'A';
+            """,
+            output=".A = 1\n.B = 2\n.? = 3\nPRINT: 'A'\nA",
+        ),
+        Test(
+            "README.md:296 - compiletime realloc",
+            code=r"""
+                .a = 1;
+                compiletime realloc .a to .b;
+                .b = 'A';
+                print: .b;
+            """,
+            output="A",
+        ),
+        Test(
+            "README.md:306 - compiletime realloc",
+            code=r"""
+                .a = 'A';
+                compiletime realloc .a to .b;
+                print: .b; // A
+            """,
+            output="A",
+        ),
+        Test(
+            "README.md:329 - compiletime log",
+            code=r"""
+                // your library
+                def function{;
+                    // code of function
+                }
+
+                .constent = 1;
+
+                compiletime log "Library was successfully compiled!";
+                print: .constent + '0';
+            """,
+            output="1",
+        ),
+        Test(
+            "README.md:349 - compiletime checkversion",
+            code=r"""
+                compiletime checkversion 0.0.0;
+            """,
+            output="",
+        ),
+        Test(
+            "README.md:430 - Increment and decrement variable",
+            code=r"""
+                .my_variable = 1;
+                .my_variable++; // increment .my_variable to 2
+                .my_variable--; // decrement .my_variable to 1
+                print: .my_variable + '0';
+            """,
+            output="1",
+        ),
+        Test(
+            "README.md:440 - Increment and decrement variable",
+            code=r"""
+                ~str = "AAA";
+                ~str[0]++; // increment the first char of ~str to 'B'
+                print: ~str; // print "BAA"
+            """,
+            output="BAA",
+        ),
+        Test(
+            "README.md:500 - Operator for advanced value",
+            code=r"""
+                import "advanced_number/long_int.sma";
+            """,
+            output="",
+        ),
+        Test(
+            "README.md:510 - Long int addition l+",
+            code=r"""
+                import "advanced_number/long_int.sma";
+                ~result = l20000 l+ l1000;
+                if ~result == l21000{;
+                    print: "THE RESULT IS GOOD!";
+                }
+            """,
+            output="THE RESULT IS GOOD!",
+        ),
+        Test(
+            "README.md:524 - Long int subtraction l_",
+            code=r"""
+                import "advanced_number/long_int.sma";
+                ~result = l20000 l_ l1000;
+                if ~result == l19000{;
+                    print: "THE RESULT IS GOOD!";
+                }
+            """,
+            output="THE RESULT IS GOOD!",
+        ),
+        Test(
+            "README.md:544 - Example",
+            code=r"""
+                .a = "ABC" == "ABC";
+
+                .b = l1649 == l1649;
+
+                .c = 10 == 10;
+
+                .d = 'A' == 65;
+                print: .a + '0';
+                print: .b + '0';
+                print: .c + '0';
+                print: .d + '0';
+            """,
+            output="1111",
+        ),
+        Test(
+            "README.md:568 - Condition",
+            code=r"""
+                if False{;
+                    print: "IF CODE";
+                }
+                elif True{;
+                    print: "ELIF CODE";
+                }
+            """,
+            output="ELIF CODE",
+        ),
+        Test(
+            "README.md:581 - Condition",
+            code=r"""
+                if False{;
+                    print: "IF CODE";
+                }
+                else{;
+                    print: "ELSE CODE";
+                }
+            """,
+            output="ELSE CODE",
+        ),
+        Test(
+            "README.md:592 - Example",
+            code=r"""
+                if True == True{;
+                    print: "THE CONDITION IS TRUE";
+                }
+            """,
+            output="THE CONDITION IS TRUE",
+        ),
+        Test(
+            "README.md:618 - Syntax",
+            code=r"""
+                while True{;
+                    print: "INFINIT LOOP";
+                }
+                // you can set any condition:
+                .my_variable = 1;
+                while 1 == .my_variable{;
+                    // ...
+                }
+            """,
+            compile_only=True,
+            compile_output="0400: A9 01 C9 00 D0 03 4C 48 04 A9 49 20 EF FF A9 4E 20 EF FF A9 46 20 EF FF A9 49 20 EF FF A9 4E 20 EF FF A9 49 20 EF FF A9 54 20 EF FF A9 20 20 EF FF A9 4C 20 EF FF A9 4F 20 EF FF A9 4F 20 EF FF A9 50 20 EF FF 4C 00 04 A9 01 8D 00 02 A9 01 CD 00 02 D0 04 A9 01 D0 02 A9 00 C9 00 D0 03 4C 64 04 4C 4D 04 00 ",
+        ),
+        Test(
+            "README.md:653 - for loop",
+            code=r"""
+                .a = 0;
+                .b = 10;
+                .c = 1;
+
+                for .i in |.a + 1|.b * 2|.c|{;
+                    print: 'A';
+                }
+            """,
+            output="AAAAAAAAAAAAAAAAAAA",
+        ),
+        Test(
+            "README.md:664 - for loop",
+            code=r"""
+                ~string = "ABCDEFG";
+                for .char in ~string {;
+                    print: .char;
+                }
+            """,
+            output="ABCDEFG",
+        ),
+        Test(
+            "README.md:679 - If start is more than end",
+            code=r"""
+                for .i in |10|5|1|{;
+                    print: 'A';
+                }
+            """,
+            output="AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        ),
+        Test(
+            "README.md:691 - If the counter is never equal to end value",
+            code=r"""
+                for .i in |0|5|2|{;
+                    print: 'A';
+                }
+            """,
+            compile_only=True,
+            compile_output="0400: A9 02 8D 04 02 A9 00 8D 03 02 A9 05 8D 02 02 AD 03 02 8D 00 02 CD 02 02 D0 03 4C 2C 04 18 6D 04 02 8D 03 02 A9 41 20 EF FF 4C 0F 04 00 ",
+        ),
+        Test(
+            "README.md:700 - If the counter is never equal to end value",
+            code=r"""
+                // for loop with current value of the loop:
+                for .i in |0|10|1|{;
+                    print: '0' + .i;
+                }
+                // for loop without current value of the loop:
+                for _ in |0|10|1|{;
+                    print: 'A';
+                }
+            """,
+            output="0123456789AAAAAAAAAA",
+        ),
+        Test(
+            "README.md:719 - Syntax",
+            code=r"""
+                // on while
+                while True{;
+                    print: 'A';
+                    break;  // go out of loop.
+                    print: "THIS CODE WILL NOT RUN";
+                }
+
+                // on for
+                for .i in |0|10|1|{;
+                    print: 'A';
+                    break;  // go out of loop.
+                    print: "THIS CODE WILL NOT RUN";
+                }
+            """,
+            output="AA",
+        ),
+        Test(
+            "README.md:741 - Syntax",
+            code=r"""
+                // on for:
+                for .i in |0|10|1|{;
+                    print: 'B';
+                    continue;  // restart the loop
+                    // the code after will not run
+                }
+
+                // on while:
+                while True{;
+                    print: 'A';
+                    continue;  // restart the loop
+                    // the code after will not run
+                }
+            """,
+            compile_only=True,
+            compile_output="0400: A9 01 8D 04 02 A9 00 8D 03 02 A9 0A 8D 02 02 AD 03 02 8D 00 02 CD 02 02 D0 03 4C 2F 04 18 6D 04 02 8D 03 02 A9 42 20 EF FF 4C 0F 04 4C 0F 04 A9 01 C9 00 D0 03 4C 43 04 A9 41 20 EF FF 4C 2F 04 4C 2F 04 00 ",
+        ),
+        Test(
+            "README.md:780 - print",
+            code=r"""
+                print: 0x41;  // using hex, 0x41=65 (ASCII code for A)
+                print: '1'; // using a char
+                print: "HELLO WORLD";   // using a str
+
+                .my_variable = 0x42;
+                print: .my_variable; // B
+                print: 0x42 + 1;  // C
+            """,
+            output="A1HELLO WORLDBC",
+        ),
+        Test(
+            "README.md:795 - input",
+            code=r"""
+                .key = input:;
+
+                print: .key
+            """,
+            output="A",
+            stdin_test="A",
+        ),
+        Test(
+            "README.md:813 - goto",
+            code=r"""
+                #loop;
+
+                print: "INFINITE_LOOP!";
+
+                goto: loop;
+            """,
+            compile_only=True,
+            compile_output="0400: A9 49 20 EF FF A9 4E 20 EF FF A9 46 20 EF FF A9 49 20 EF FF A9 4E 20 EF FF A9 49 20 EF FF A9 54 20 EF FF A9 45 20 EF FF A9 5F 20 EF FF A9 4C 20 EF FF A9 4F 20 EF FF A9 4F 20 EF FF A9 50 20 EF FF A9 21 20 EF FF 4C 00 04 00 ",
+        ),
+        Test(
+            "README.md:828 - asm_entry",
+            code=r"""
+                asm_entry: "A9 41 20 EF FF";    // display A on monitor
+            """,
+            output="A",
+        ),
+        Test(
+            "README.md:840 - asm_entry",
+            code=r"""
+                print: "AAA";   // this code change the current adress
+
+                asm_entry: "A9 41 20 EF FF 4C @adress"; // make a infinite loop with print 'A'
+            """,
+            compile_only=True,
+            compile_output="0400: A9 41 20 EF FF A9 41 20 EF FF A9 41 20 EF FF A9 41 20 EF FF 4C 0F 04 00 ",
+        ),
+        Test(
+            "README.md:848 - asm_entry",
+            code=r"""
+                asm_entry: "A9 41 20 EF FF 4C @adress+2|"; // make a infinite loop with print 'A' without LDA on the loop.
+            """,
+            compile_only=True,
+            compile_output="0400: A9 41 20 EF FF 4C 02 04 00 ",
+        ),
+        Test(
+            "README.md:859 - asm_entry",
+            code=r"""
+                .a = 'A';
+
+                asm_entry: "AD @var_adress:.a| 20 EF FF ";  // print .a
+
+                ~b = "HELLO";
+                asm_entry: "AD @var_adress:~b| 20 EF FF ";  // print the first char of ~b
+            """,
+            output="AH",
+        ),
+        Test(
+            "README.md:894 - Build your own function",
+            code=r"""
+                def name_of_function{;
+                    // function code
+                }
+            """,
+            output="",
+        ),
+        Test(
+            "README.md:906 - Build your own function",
+            code=r"""
+                def f: .arg1, .arg2{;
+                    // code of function
+                }
+
+                // call of function:
+                f: 1, 2;
+                print: .arg1 + '0';
+                print: .arg2 + '0';
+            """,
+            output="12",
+        ),
+        Test(
+            "README.md:917 - Build your own function",
+            code=r"""
+                def f: ~arg1, ~arg2{;
+                    // code of function
+                }
+                // call of function:
+                f: "STR1", "STR2";
+                print: ~arg1;
+                print: ~arg2;
+            """,
+            output="STR1STR2",
+        ),
+        Test(
+            "README.md:929 - Build your own function",
+            code=r"""
+                def f: *.arg1, *.arg2{;
+                    .arg1 = 'A';
+                    .arg2 = 'B';
+                }
+
+                .a = 0;
+                .b = 0;
+                f: .a, .b;
+
+                print: .a;
+                print: .b;
+            """,
+            output="AB",
+        ),
+        Test(
+            "README.md:946 - Build your own function",
+            code=r"""
+                def returnfonction{;
+                    // code of function
+                    return 1;
+                }
+            """,
+            output="",
+        ),
+        Test(
+            "README.md:998 - Runtime error",
+            code=r"""
+                error 'A'; // the error code is 'A'
+            """,
+            output="EA",
+        ),
+        Test(
+            "README.md:1026 - try except block",
+            code=r"""
+                try{;
+                    // code
+                }
+                except{;
+                    // code
+                }
+            """,
+            output="",
+        ),
+        Test(
+            "README.md:1036 - try except block",
+            code=r"""
+                try{;
+                    print: "TRY BLOCK";
+                    error '1';
+                    print: "THIS CODE WILL NOT RUN";
+                }
+                except{;
+                    print: "EXCEPT BLOCK";
+                }
+            """,
+            output="TRY BLOCKEXCEPT BLOCK",
+        ),
+        Test(
+            "README.md:1072 - Multi-threading",
+            code=r"""
+                thread nostack {;
+                    // code of second thread
+                }
+
+                // main thread
+            """,
+            output="",
+        ),
+        Test(
+            "README.md:1084 - Multi-threading",
+            code=r"""
+                thread nostack {;
+                    while True{;
+                        print: "WAITING...\r";
+                    }
+                }
+                for .i in |0|10|1|{;
+                    print: .i + '0';
+                }
+            """,
+            compile_only=True,
+            compile_output="0400: A9 67 8D 00 00 A9 04 8D 01 00 A9 01 C9 00 D0 03 4C 5A 04 A9 57 20 EF FF A9 41 20 EF FF A9 49 20 EF FF A9 54 20 EF FF A9 49 20 EF FF A9 4E 20 EF FF A9 47 20 EF FF A9 2E 20 EF FF A9 2E 20 EF FF A9 2E 20 EF FF A9 0D 20 EF FF A9 57 8D 19 00 A9 04 8D 1A 00 6C 00 00 4C 0A 04 A9 67 8D 19 00 A9 04 8D 1A 00 6C 00 00 A9 01 8D 04 02 A9 00 8D 03 02 A9 0A 8D 02 02 AD 03 02 8D 00 02 CD 02 02 D0 03 4C A4 04 18 6D 04 02 8D 03 02 AD 00 02 18 69 30 20 EF FF A9 A1 8D 00 00 A9 04 8D 01 00 6C 19 00 4C 76 04 A9 B1 8D 00 00 A9 04 8D 01 00 6C 19 00 00 ",
+        ),
+        Test(
+            "README.md:1096 - Multi-threading",
+            code=r"""
+                def f{;
+                    print: "FUNCTION F\r";
+                }
+
+                def g{;
+                    print: "FUNCTION G\r";
+                }
+
+                thread stack{;
+                    while True{;
+                        f:;
+                    }
+                }
+
+                while True{;
+                    g:;
+                }
+            """,
+            compile_only=True,
+            compile_output="0400: A9 33 8D 00 00 A9 04 8D 01 00 A9 01 C9 00 D0 03 4C 26 04 20 5D 04 A9 23 8D 19 00 A9 04 8D 1A 00 6C 00 00 4C 0A 04 A9 33 8D 19 00 A9 04 8D 1A 00 6C 00 00 A9 01 C9 00 D0 03 4C 4F 04 20 95 04 A9 4C 8D 00 00 A9 04 8D 01 00 6C 19 00 4C 33 04 A9 5C 8D 00 00 A9 04 8D 01 00 6C 19 00 00 A9 46 20 EF FF A9 55 20 EF FF A9 4E 20 EF FF A9 43 20 EF FF A9 54 20 EF FF A9 49 20 EF FF A9 4F 20 EF FF A9 4E 20 EF FF A9 20 20 EF FF A9 46 20 EF FF A9 0D 20 EF FF 60 A9 46 20 EF FF A9 55 20 EF FF A9 4E 20 EF FF A9 43 20 EF FF A9 54 20 EF FF A9 49 20 EF FF A9 4F 20 EF FF A9 4E 20 EF FF A9 20 20 EF FF A9 47 20 EF FF A9 0D 20 EF FF 60 ",
+        ),
+        Test(
+            "README.md:1161 - If you use the source code:",
+            code=r"""
+                .x = 1 + 1; // on optimize mode, the binary will have 2 instead of 1 + 1.
+                .y = 1 + .x; // this expression will be not optimized by the optimize mode.
+                print: .x + '0';
+                print: .y + '0';
+            """,
+            output="23",
+            optimize_mode=True,
+        ),
+        # --- smart_lib/global_lib/assembly/readme.md ---
+        Test(
+            "smart_lib/global_lib/assembly/readme.md:9 - Features",
+            code=r"""
+                import "assembly/simple_operation.sma";
+            """,
+            output="",
+        ),
+        Test(
+            "smart_lib/global_lib/assembly/readme.md:21 - 1 byte operation",
+            code=r"""
+                import "assembly/simple_operation.sma";
+                NOP;
+                INX;
+                ROR;
+            """,
+            compile_only=True,
+            compile_output="0400: EA E8 6A 00 ",
+        ),
+        # --- smart_lib/global_lib/dynamic_run/readme.md ---
+        Test(
+            "smart_lib/global_lib/dynamic_run/readme.md:11 - Features",
+            code=r"""
+                import "dynamic_run/dynamic_run.sma";
+            """,
+            output="",
+        ),
+        Test(
+            "smart_lib/global_lib/dynamic_run/readme.md:17 - Features",
+            code=r"""
+                import "dynamic_run/dynamic_run.sma";
+
+                // the programme:
+                ~code = [0xA9, 0x41, 0x20, 0xEF, 0xFF, 0x60];
+                dynamic_run: ~code;
+            """,
+            compile_only=True,
+            compile_output="0400: A9 00 8D 00 02 A9 00 8D 01 02 A9 00 8D 02 02 A9 00 8D 03 02 A9 00 8D 04 02 A9 00 8D 05 02 A9 00 8D 06 02 A9 00 8D 07 02 A9 00 8D 08 02 A9 00 8D 09 02 A9 00 8D 0A 02 A9 00 8D 0B 02 A9 00 8D 0C 02 A9 00 8D 0D 02 A9 00 8D 0E 02 A9 00 8D 0F 02 A9 00 8D 10 02 A9 00 8D 11 02 A9 00 8D 12 02 A9 00 8D 13 02 A9 00 8D 14 02 A9 60 8D 15 02 A9 A9 8D 2B 02 A9 41 8D 2C 02 A9 20 8D 2D 02 A9 EF 8D 2E 02 A9 FF 8D 2F 02 A9 60 8D 30 02 A9 00 8D 31 02 A9 00 8D 32 02 A9 00 8D 33 02 A9 00 8D 34 02 A9 00 8D 35 02 A9 00 8D 36 02 A9 00 8D 37 02 A9 00 8D 38 02 A9 00 8D 39 02 A9 00 8D 3A 02 A9 00 8D 3B 02 A9 00 8D 3C 02 A9 00 8D 3D 02 A9 00 8D 3E 02 A9 00 8D 3F 02 AD 2B 02 8D 16 02 AD 2C 02 8D 17 02 AD 2D 02 8D 18 02 AD 2E 02 8D 19 02 AD 2F 02 8D 1A 02 AD 30 02 8D 1B 02 AD 31 02 8D 1C 02 AD 32 02 8D 1D 02 AD 33 02 8D 1E 02 AD 34 02 8D 1F 02 AD 35 02 8D 20 02 AD 36 02 8D 21 02 AD 37 02 8D 22 02 AD 38 02 8D 23 02 AD 39 02 8D 24 02 AD 3A 02 8D 25 02 AD 3B 02 8D 26 02 AD 3C 02 8D 27 02 AD 3D 02 8D 28 02 AD 3E 02 8D 29 02 AD 3F 02 8D 2A 02 20 59 05 00 AD 16 02 8D 00 02 AD 17 02 8D 01 02 AD 18 02 8D 02 02 AD 19 02 8D 03 02 AD 1A 02 8D 04 02 AD 1B 02 8D 05 02 AD 1C 02 8D 06 02 AD 1D 02 8D 07 02 AD 1E 02 8D 08 02 AD 1F 02 8D 09 02 AD 20 02 8D 0A 02 AD 21 02 8D 0B 02 AD 22 02 8D 0C 02 AD 23 02 8D 0D 02 AD 24 02 8D 0E 02 AD 25 02 8D 0F 02 AD 26 02 8D 10 02 AD 27 02 8D 11 02 AD 28 02 8D 12 02 AD 29 02 8D 13 02 AD 2A 02 8D 14 02 4C 00 02 60 ",
+        ),
+        # --- smart_lib/global_lib/random/readme.md ---
+        Test(
+            "smart_lib/global_lib/random/readme.md:11 - Module random.sma",
+            code=r"""
+                import "random/random.sma";
+            """,
+            output="",
+        ),
+        Test(
+            "smart_lib/global_lib/random/readme.md:23 - Function random_sum",
+            code=r"""
+                import "random/random.sma";
+
+                .random_value = random_sum:;
+
+                print: .random_value;
+            """,
+            output=None,
+        ),
+        Test(
+            "smart_lib/global_lib/random/readme.md:35 - Function random_sub",
+            code=r"""
+                import "random/random.sma";
+
+                .random_value = random_sub:;
+                print: .random_value;
+            """,
+            output=None,
+        ),
+        Test(
+            "smart_lib/global_lib/random/readme.md:48 - Function random_press",
+            code=r"""
+                import "random/random.sma";
+
+                print: "PRESS A KEY";
+                .random_value = random_press:;
+                print: .random_value;
+            """,
+            compile_only=True,
+            compile_output="0400: A9 00 8D 00 02 A9 00 8D 01 02 A9 50 20 EF FF A9 52 20 EF FF A9 45 20 EF FF A9 53 20 EF FF A9 53 20 EF FF A9 20 20 EF FF A9 41 20 EF FF A9 20 20 EF FF A9 4B 20 EF FF A9 45 20 EF FF A9 59 20 EF FF 20 88 04 8D 03 02 AD 03 02 8D 02 02 AD 02 02 20 EF FF 00 8E 00 02 6D 00 02 8C 00 02 6D 00 02 BA 8E 00 02 6D 00 02 8D 01 02 AD 01 02 60 8E 00 02 ED 00 02 8C 00 02 ED 00 02 BA 8E 00 02 ED 00 02 8D 01 02 AD 01 02 60 E8 AD 11 D0 10 FA 8E 00 02 AD 00 02 60 ",
+        ),
+        # --- smart_lib/smart_lib/advanced_2D/readme.md ---
+        Test(
+            "smart_lib/smart_lib/advanced_2D/readme.md:23 - Import the module",
+            code=r"""
+                import "advanced_2D/advanced_2D.sma";
+            """,
+            output="",
+            advanced_value_len=22,
+        ),
+        Test(
+            "smart_lib/smart_lib/advanced_2D/readme.md:50 - Use advanced 2D",
+            code=r"""
+                import "advanced_2D/advanced_2D.sma";
+
+                ~my_advanced_2d = []; // empty advanced value
+
+                // ~~~~~~ Set advanced value at index ~~~~~~
+
+                set_advanced_2d_base: ~my_advanced_2d, 0, "AB"; // set the advanced value (str) at index 0
+                set_advanced_2d_base: ~my_advanced_2d, 1, l1000; // set the advanced value (long int) at index 1
+                set_advanced_2d_base: ~my_advanced_2d, 2, [1,2]; // set the advanced value (list) at index 2
+                set_advanced_2d_base: ~my_advanced_2d, 3, []; // set and empty advanced value at index 3
+
+                // ~~~~~~ Get the advanced value from index ~~~~~~
+
+                ~result = []; // variable for get the advanced value
+
+                get_advanced_2d_base: ~my_advanced_2d, 0, ~result; // get the advanced value at index 0
+                print: ~result; // AB
+
+                get_advanced_2d_base: ~my_advanced_2d, 2, ~result;
+                print: ~result[0] + '0'; // 1
+                print: ~result[1] + '0'; // 2
+
+                get_advanced_2d_base: ~my_advanced_2d, 3, ~result;
+                print: ~result; // Nothing will be printed (empty advanced value)
+
+                // ~~~~~~ Change simple value ~~~~~~
+
+                set_advanced_2d: ~my_advanced_2d, 0, 0, '1'; // change the first character of the string at index 0
+                set_advanced_2d: ~my_advanced_2d, 3, 0, 'A'; // This advanced value is now not empty
+
+                // ~~~~~~ Get simple value from advanced 2D ~~~~~~
+
+                .result_simple = 0; // variable for get the simple value
+
+                .result_simple = get_advanced_2d: ~my_advanced_2d, 0, 0; // get the first character of the string at index 0
+                print: .result_simple; // 1
+
+                .result_simple = get_advanced_2d: ~my_advanced_2d, 2, 0;
+                print: .result_simple + '0'; // 1
+
+                .result_simple = get_advanced_2d: ~my_advanced_2d, 3, 0;
+                print: .result_simple; // A
+            """,
+            output="AB1211A",
+            advanced_value_len=22,
+        ),
+        # --- smart_lib/smart_lib/advanced_number/readme.md ---
+        Test(
+            "smart_lib/smart_lib/advanced_number/readme.md:13 - Import this module",
+            code=r"""
+                import "advanced_number/long_int.sma";
+            """,
+            output="",
+        ),
+        # --- smart_lib/smart_lib/input/readme.md ---
+        Test(
+            "smart_lib/smart_lib/input/readme.md:18 - readkeys.sma",
+            code=r"""
+                import "input/readkeys.sma";
+
+                ~my_string = "";
+
+                // read the advanced value lenght (--advanced-len=...) character (len of string):
+                readkeys: ~my_string, False;  // on ~my_string will be the input from keyword.
+
+                print: ~my_string;
+
+
+                // read while the caracter is not '\r' or advanced value lenght was read:
+                readkeys: ~my_string, '\r';
+                print: ~my_string;
+            """,
+            output="FIRST LINE INPUT     LINE2\nLINE INPUT     ",
+            stdin_test="FIRST LINE INPUT     LINE2\r",
+        ),
+        Test(
+            "smart_lib/smart_lib/input/readme.md:39 - readkeys.sma",
+            code=r"""
+                import "input/readkeys.sma";
+
+                ~my_string = "THIS TEXT DONT REMOVE";
+                readkeys: ~my_string, '\r';
+                print: ~my_string; // if you press \r before the size of advanced value, you see the end of the string.
+            """,
+            output="12345\nEXT DONT REMOVE",
+            stdin_test="12345\r",
+        ),
+        # --- smart_lib/smart_lib/memory/readme.md ---
+        Test(
+            "smart_lib/smart_lib/memory/readme.md:13 - Module memory.sma",
+            code=r"""
+                import "memory/memory.sma";
+            """,
+            output="",
+        ),
+        Test(
+            "smart_lib/smart_lib/memory/readme.md:19 - Module memory.sma",
+            code=r"""
+                import "memory/memory.sma";
+                .value = read_simple: 0x00, 0x00; // read the value at the address 0x0000
+
+                print: .value;
+            """,
+            compile_only=True,
+            compile_output="0400: A9 00 8D 00 02 A9 00 8D 01 02 A9 00 8D 02 02 A9 00 8D 03 02 A9 00 8D 04 02 A9 00 8D 05 02 A9 00 8D 06 02 A9 00 8D 07 02 A9 00 8D 08 02 A9 00 8D 09 02 A9 00 8D 0A 02 A9 00 8D 0B 02 A9 00 8D 0C 02 A9 00 8D 0D 02 A9 00 8D 0E 02 A9 00 8D 0F 02 A9 00 8D 10 02 A9 00 8D 11 02 A9 00 8D 12 02 A9 00 8D 13 02 A9 00 8D 14 02 A9 60 8D 15 02 A9 AD 8D 2B 02 A9 00 8D 2C 02 A9 00 8D 2D 02 A9 60 8D 2E 02 A9 00 8D 2F 02 A9 00 8D 30 02 A9 00 8D 31 02 A9 00 8D 32 02 A9 00 8D 33 02 A9 00 8D 34 02 A9 00 8D 35 02 A9 00 8D 36 02 A9 00 8D 37 02 A9 00 8D 38 02 A9 00 8D 39 02 A9 00 8D 3A 02 A9 00 8D 3B 02 A9 00 8D 3C 02 A9 00 8D 3D 02 A9 00 8D 3E 02 A9 00 8D 3F 02 A9 A9 8D 40 02 A9 00 8D 41 02 A9 8D 8D 42 02 A9 00 8D 43 02 A9 00 8D 44 02 A9 60 8D 45 02 A9 00 8D 46 02 A9 00 8D 47 02 A9 00 8D 48 02 A9 00 8D 49 02 A9 00 8D 4A 02 A9 00 8D 4B 02 A9 00 8D 4C 02 A9 00 8D 4D 02 A9 00 8D 4E 02 A9 00 8D 4F 02 A9 00 8D 50 02 A9 00 8D 51 02 A9 00 8D 52 02 A9 00 8D 53 02 A9 00 8D 54 02 A9 00 8D 55 02 A9 00 8D 56 02 A9 00 8D 57 02 20 E4 05 8D 5B 02 AD 5B 02 8D 5A 02 AD 5A 02 20 EF FF 00 AD 16 02 8D 00 02 AD 17 02 8D 01 02 AD 18 02 8D 02 02 AD 19 02 8D 03 02 AD 1A 02 8D 04 02 AD 1B 02 8D 05 02 AD 1C 02 8D 06 02 AD 1D 02 8D 07 02 AD 1E 02 8D 08 02 AD 1F 02 8D 09 02 AD 20 02 8D 0A 02 AD 21 02 8D 0B 02 AD 22 02 8D 0C 02 AD 23 02 8D 0D 02 AD 24 02 8D 0E 02 AD 25 02 8D 0F 02 AD 26 02 8D 10 02 AD 27 02 8D 11 02 AD 28 02 8D 12 02 AD 29 02 8D 13 02 AD 2A 02 8D 14 02 4C 00 02 60 AD 57 02 8D 2C 02 AD 56 02 8D 2D 02 AD 2B 02 8D 16 02 AD 2C 02 8D 17 02 AD 2D 02 8D 18 02 AD 2E 02 8D 19 02 AD 2F 02 8D 1A 02 AD 30 02 8D 1B 02 AD 31 02 8D 1C 02 AD 32 02 8D 1D 02 AD 33 02 8D 1E 02 AD 34 02 8D 1F 02 AD 35 02 8D 20 02 AD 36 02 8D 21 02 AD 37 02 8D 22 02 AD 38 02 8D 23 02 AD 39 02 8D 24 02 AD 3A 02 8D 25 02 AD 3B 02 8D 26 02 AD 3C 02 8D 27 02 AD 3D 02 8D 28 02 AD 3E 02 8D 29 02 AD 3F 02 8D 2A 02 20 62 05 8D 55 02 AD 55 02 60 AD 5A 02 8D 41 02 AD 59 02 8D 43 02 AD 58 02 8D 44 02 AD 40 02 8D 16 02 AD 41 02 8D 17 02 AD 42 02 8D 18 02 AD 43 02 8D 19 02 AD 44 02 8D 1A 02 AD 45 02 8D 1B 02 AD 46 02 8D 1C 02 AD 47 02 8D 1D 02 AD 48 02 8D 1E 02 AD 49 02 8D 1F 02 AD 4A 02 8D 20 02 AD 4B 02 8D 21 02 AD 4C 02 8D 22 02 AD 4D 02 8D 23 02 AD 4E 02 8D 24 02 AD 4F 02 8D 25 02 AD 50 02 8D 26 02 AD 51 02 8D 27 02 AD 52 02 8D 28 02 AD 53 02 8D 29 02 AD 54 02 8D 2A 02 20 62 05 60 ",
+        ),
+        Test(
+            "smart_lib/smart_lib/memory/readme.md:26 - Module memory.sma",
+            code=r"""
+                import "memory/memory.sma";
+                write_simple: 0x80, 0x00, 'A'; // write the value 'A' at the address 0x8000
+            """,
+            compile_only=True,
+            compile_output="0400: A9 00 8D 00 02 A9 00 8D 01 02 A9 00 8D 02 02 A9 00 8D 03 02 A9 00 8D 04 02 A9 00 8D 05 02 A9 00 8D 06 02 A9 00 8D 07 02 A9 00 8D 08 02 A9 00 8D 09 02 A9 00 8D 0A 02 A9 00 8D 0B 02 A9 00 8D 0C 02 A9 00 8D 0D 02 A9 00 8D 0E 02 A9 00 8D 0F 02 A9 00 8D 10 02 A9 00 8D 11 02 A9 00 8D 12 02 A9 00 8D 13 02 A9 00 8D 14 02 A9 60 8D 15 02 A9 AD 8D 2B 02 A9 00 8D 2C 02 A9 00 8D 2D 02 A9 60 8D 2E 02 A9 00 8D 2F 02 A9 00 8D 30 02 A9 00 8D 31 02 A9 00 8D 32 02 A9 00 8D 33 02 A9 00 8D 34 02 A9 00 8D 35 02 A9 00 8D 36 02 A9 00 8D 37 02 A9 00 8D 38 02 A9 00 8D 39 02 A9 00 8D 3A 02 A9 00 8D 3B 02 A9 00 8D 3C 02 A9 00 8D 3D 02 A9 00 8D 3E 02 A9 00 8D 3F 02 A9 A9 8D 40 02 A9 00 8D 41 02 A9 8D 8D 42 02 A9 00 8D 43 02 A9 00 8D 44 02 A9 60 8D 45 02 A9 00 8D 46 02 A9 00 8D 47 02 A9 00 8D 48 02 A9 00 8D 49 02 A9 00 8D 4A 02 A9 00 8D 4B 02 A9 00 8D 4C 02 A9 00 8D 4D 02 A9 00 8D 4E 02 A9 00 8D 4F 02 A9 00 8D 50 02 A9 00 8D 51 02 A9 00 8D 52 02 A9 00 8D 53 02 A9 00 8D 54 02 A9 00 8D 55 02 A9 80 8D 58 02 A9 00 8D 59 02 A9 41 8D 5A 02 20 6E 06 00 AD 16 02 8D 00 02 AD 17 02 8D 01 02 AD 18 02 8D 02 02 AD 19 02 8D 03 02 AD 1A 02 8D 04 02 AD 1B 02 8D 05 02 AD 1C 02 8D 06 02 AD 1D 02 8D 07 02 AD 1E 02 8D 08 02 AD 1F 02 8D 09 02 AD 20 02 8D 0A 02 AD 21 02 8D 0B 02 AD 22 02 8D 0C 02 AD 23 02 8D 0D 02 AD 24 02 8D 0E 02 AD 25 02 8D 0F 02 AD 26 02 8D 10 02 AD 27 02 8D 11 02 AD 28 02 8D 12 02 AD 29 02 8D 13 02 AD 2A 02 8D 14 02 4C 00 02 60 AD 57 02 8D 2C 02 AD 56 02 8D 2D 02 AD 2B 02 8D 16 02 AD 2C 02 8D 17 02 AD 2D 02 8D 18 02 AD 2E 02 8D 19 02 AD 2F 02 8D 1A 02 AD 30 02 8D 1B 02 AD 31 02 8D 1C 02 AD 32 02 8D 1D 02 AD 33 02 8D 1E 02 AD 34 02 8D 1F 02 AD 35 02 8D 20 02 AD 36 02 8D 21 02 AD 37 02 8D 22 02 AD 38 02 8D 23 02 AD 39 02 8D 24 02 AD 3A 02 8D 25 02 AD 3B 02 8D 26 02 AD 3C 02 8D 27 02 AD 3D 02 8D 28 02 AD 3E 02 8D 29 02 AD 3F 02 8D 2A 02 20 58 05 8D 55 02 AD 55 02 60 AD 5A 02 8D 41 02 AD 59 02 8D 43 02 AD 58 02 8D 44 02 AD 40 02 8D 16 02 AD 41 02 8D 17 02 AD 42 02 8D 18 02 AD 43 02 8D 19 02 AD 44 02 8D 1A 02 AD 45 02 8D 1B 02 AD 46 02 8D 1C 02 AD 47 02 8D 1D 02 AD 48 02 8D 1E 02 AD 49 02 8D 1F 02 AD 4A 02 8D 20 02 AD 4B 02 8D 21 02 AD 4C 02 8D 22 02 AD 4D 02 8D 23 02 AD 4E 02 8D 24 02 AD 4F 02 8D 25 02 AD 50 02 8D 26 02 AD 51 02 8D 27 02 AD 52 02 8D 28 02 AD 53 02 8D 29 02 AD 54 02 8D 2A 02 20 58 05 60 ",
+        ),
+        Test(
+            "smart_lib/smart_lib/memory/readme.md:39 - Module advanced_memory.sma",
+            code=r"""
+                import "memory/advanced_memory.sma";
+            """,
+            output="",
+        ),
+        Test(
+            "smart_lib/smart_lib/memory/readme.md:45 - Module advanced_memory.sma",
+            code=r"""
+                import "memory/advanced_memory.sma";
+
+                ~value = "";
+
+                read_advanced: 0x00, 0x00, ~value; // read (the lenght of advanced value) bytes from 0x0000
+
+                print: ~value;
+            """,
+            compile_only=True,
+            compile_output="0400: A9 00 8D 00 02 A9 00 8D 01 02 A9 00 8D 02 02 A9 00 8D 03 02 A9 00 8D 04 02 A9 00 8D 05 02 A9 00 8D 06 02 A9 00 8D 07 02 A9 00 8D 08 02 A9 00 8D 09 02 A9 00 8D 0A 02 A9 00 8D 0B 02 A9 00 8D 0C 02 A9 00 8D 0D 02 A9 00 8D 0E 02 A9 00 8D 0F 02 A9 00 8D 10 02 A9 00 8D 11 02 A9 00 8D 12 02 A9 00 8D 13 02 A9 00 8D 14 02 A9 60 8D 15 02 A9 AD 8D 2B 02 A9 00 8D 2C 02 A9 00 8D 2D 02 A9 60 8D 2E 02 A9 00 8D 2F 02 A9 00 8D 30 02 A9 00 8D 31 02 A9 00 8D 32 02 A9 00 8D 33 02 A9 00 8D 34 02 A9 00 8D 35 02 A9 00 8D 36 02 A9 00 8D 37 02 A9 00 8D 38 02 A9 00 8D 39 02 A9 00 8D 3A 02 A9 00 8D 3B 02 A9 00 8D 3C 02 A9 00 8D 3D 02 A9 00 8D 3E 02 A9 00 8D 3F 02 A9 A9 8D 40 02 A9 00 8D 41 02 A9 8D 8D 42 02 A9 00 8D 43 02 A9 00 8D 44 02 A9 60 8D 45 02 A9 00 8D 46 02 A9 00 8D 47 02 A9 00 8D 48 02 A9 00 8D 49 02 A9 00 8D 4A 02 A9 00 8D 4B 02 A9 00 8D 4C 02 A9 00 8D 4D 02 A9 00 8D 4E 02 A9 00 8D 4F 02 A9 00 8D 50 02 A9 00 8D 51 02 A9 00 8D 52 02 A9 00 8D 53 02 A9 00 8D 54 02 A9 00 8D 55 02 A9 00 8D 5B 02 A9 00 8D 5C 02 A9 00 8D 5A 02 A9 00 8D 5B 02 A9 00 8D 5C 02 A9 00 8D 5D 02 A9 00 8D 5E 02 A9 00 8D 5F 02 A9 00 8D 60 02 A9 00 8D 61 02 A9 00 8D 62 02 A9 00 8D 63 02 A9 00 8D 64 02 A9 00 8D 65 02 A9 00 8D 66 02 A9 00 8D 67 02 A9 00 8D 68 02 A9 00 8D 69 02 A9 00 8D 6A 02 A9 00 8D 6B 02 A9 00 8D 6C 02 A9 00 8D 6D 02 A9 00 8D 6E 02 A9 00 8D 5D 02 A9 00 8D 5E 02 AD 5A 02 8D 5F 02 AD 5B 02 8D 60 02 AD 5C 02 8D 61 02 AD 5D 02 8D 62 02 AD 5E 02 8D 63 02 AD 5F 02 8D 64 02 AD 60 02 8D 65 02 AD 61 02 8D 66 02 AD 62 02 8D 67 02 AD 63 02 8D 68 02 AD 64 02 8D 69 02 AD 65 02 8D 6A 02 AD 66 02 8D 6B 02 AD 67 02 8D 6C 02 AD 68 02 8D 6D 02 AD 69 02 8D 6E 02 AD 6A 02 8D 6F 02 AD 6B 02 8D 70 02 AD 6C 02 8D 71 02 AD 6D 02 8D 72 02 AD 6E 02 8D 73 02 20 F0 08 AD 5F 02 8D 5A 02 AD 5A 02 8D 1B 00 AD 5B 02 8D 1C 00 AD 5C 02 8D 1D 00 AD 5D 02 8D 1E 00 AD 5E 02 8D 1F 00 AD 5F 02 8D 20 00 AD 60 02 8D 21 00 AD 61 02 8D 22 00 AD 62 02 8D 23 00 AD 63 02 8D 24 00 AD 64 02 8D 25 00 AD 65 02 8D 26 00 AD 66 02 8D 27 00 AD 67 02 8D 28 00 AD 68 02 8D 29 00 AD 69 02 8D 2A 00 AD 6A 02 8D 2B 00 AD 6B 02 8D 2C 00 AD 6C 02 8D 2D 00 AD 6D 02 8D 2E 00 AD 6E 02 8D 2F 00 AD 1B 00 20 EF FF AD 1C 00 20 EF FF AD 1D 00 20 EF FF AD 1E 00 20 EF FF AD 1F 00 20 EF FF AD 20 00 20 EF FF AD 21 00 20 EF FF AD 22 00 20 EF FF AD 23 00 20 EF FF AD 24 00 20 EF FF AD 25 00 20 EF FF AD 26 00 20 EF FF AD 27 00 20 EF FF AD 28 00 20 EF FF AD 29 00 20 EF FF AD 2A 00 20 EF FF AD 2B 00 20 EF FF AD 2C 00 20 EF FF AD 2D 00 20 EF FF AD 2E 00 20 EF FF AD 2F 00 20 EF FF 00 AD 16 02 8D 00 02 AD 17 02 8D 01 02 AD 18 02 8D 02 02 AD 19 02 8D 03 02 AD 1A 02 8D 04 02 AD 1B 02 8D 05 02 AD 1C 02 8D 06 02 AD 1D 02 8D 07 02 AD 1E 02 8D 08 02 AD 1F 02 8D 09 02 AD 20 02 8D 0A 02 AD 21 02 8D 0B 02 AD 22 02 8D 0C 02 AD 23 02 8D 0D 02 AD 24 02 8D 0E 02 AD 25 02 8D 0F 02 AD 26 02 8D 10 02 AD 27 02 8D 11 02 AD 28 02 8D 12 02 AD 29 02 8D 13 02 AD 2A 02 8D 14 02 4C 00 02 60 AD 57 02 8D 2C 02 AD 56 02 8D 2D 02 AD 2B 02 8D 16 02 AD 2C 02 8D 17 02 AD 2D 02 8D 18 02 AD 2E 02 8D 19 02 AD 2F 02 8D 1A 02 AD 30 02 8D 1B 02 AD 31 02 8D 1C 02 AD 32 02 8D 1D 02 AD 33 02 8D 1E 02 AD 34 02 8D 1F 02 AD 35 02 8D 20 02 AD 36 02 8D 21 02 AD 37 02 8D 22 02 AD 38 02 8D 23 02 AD 39 02 8D 24 02 AD 3A 02 8D 25 02 AD 3B 02 8D 26 02 AD 3C 02 8D 27 02 AD 3D 02 8D 28 02 AD 3E 02 8D 29 02 AD 3F 02 8D 2A 02 20 46 07 8D 55 02 AD 55 02 60 AD 5A 02 8D 41 02 AD 59 02 8D 43 02 AD 58 02 8D 44 02 AD 40 02 8D 16 02 AD 41 02 8D 17 02 AD 42 02 8D 18 02 AD 43 02 8D 19 02 AD 44 02 8D 1A 02 AD 45 02 8D 1B 02 AD 46 02 8D 1C 02 AD 47 02 8D 1D 02 AD 48 02 8D 1E 02 AD 49 02 8D 1F 02 AD 4A 02 8D 20 02 AD 4B 02 8D 21 02 AD 4C 02 8D 22 02 AD 4D 02 8D 23 02 AD 4E 02 8D 24 02 AD 4F 02 8D 25 02 AD 50 02 8D 26 02 AD 51 02 8D 27 02 AD 52 02 8D 28 02 AD 53 02 8D 29 02 AD 54 02 8D 2A 02 20 46 07 60 A9 00 8D 5C 02 AD 5C 02 C9 15 F0 04 A9 01 D0 02 A9 00 C9 00 D0 03 4C 47 09 AD 5D 02 8D 56 02 AD 5E 02 8D 57 02 20 C8 07 8D 8B 02 AD 8B 02 18 6D 5C 02 8D 5B 02 AD 5C 02 AA C9 15 90 0A A9 45 20 EF FF A9 49 4C 9A 09 AD 5B 02 9D 5F 02 AE 5C 02 E8 8E 5C 02 4C F5 08 60 A9 00 8D 5C 02 AD 5C 02 C9 15 F0 04 A9 01 D0 02 A9 00 C9 00 D0 03 4C 99 09 AD 74 02 8D 58 02 AD 75 02 18 6D 5C 02 8D 59 02 8D 03 00 AD 5C 02 AA C9 15 90 0A A9 45 20 EF FF A9 49 4C 9A 09 BD 76 02 8D 5A 02 20 5C 08 AE 5C 02 E8 8E 5C 02 4C 4D 09 60 20 EF FF 00 ",
+        ),
+        Test(
+            "smart_lib/smart_lib/memory/readme.md:55 - Module advanced_memory.sma",
+            code=r"""
+                import "memory/advanced_memory.sma";
+                write_advanced: 0x80, 0x00, "HELLO WORLD!";
+            """,
+            compile_only=True,
+            compile_output="0400: A9 00 8D 00 02 A9 00 8D 01 02 A9 00 8D 02 02 A9 00 8D 03 02 A9 00 8D 04 02 A9 00 8D 05 02 A9 00 8D 06 02 A9 00 8D 07 02 A9 00 8D 08 02 A9 00 8D 09 02 A9 00 8D 0A 02 A9 00 8D 0B 02 A9 00 8D 0C 02 A9 00 8D 0D 02 A9 00 8D 0E 02 A9 00 8D 0F 02 A9 00 8D 10 02 A9 00 8D 11 02 A9 00 8D 12 02 A9 00 8D 13 02 A9 00 8D 14 02 A9 60 8D 15 02 A9 AD 8D 2B 02 A9 00 8D 2C 02 A9 00 8D 2D 02 A9 60 8D 2E 02 A9 00 8D 2F 02 A9 00 8D 30 02 A9 00 8D 31 02 A9 00 8D 32 02 A9 00 8D 33 02 A9 00 8D 34 02 A9 00 8D 35 02 A9 00 8D 36 02 A9 00 8D 37 02 A9 00 8D 38 02 A9 00 8D 39 02 A9 00 8D 3A 02 A9 00 8D 3B 02 A9 00 8D 3C 02 A9 00 8D 3D 02 A9 00 8D 3E 02 A9 00 8D 3F 02 A9 A9 8D 40 02 A9 00 8D 41 02 A9 8D 8D 42 02 A9 00 8D 43 02 A9 00 8D 44 02 A9 60 8D 45 02 A9 00 8D 46 02 A9 00 8D 47 02 A9 00 8D 48 02 A9 00 8D 49 02 A9 00 8D 4A 02 A9 00 8D 4B 02 A9 00 8D 4C 02 A9 00 8D 4D 02 A9 00 8D 4E 02 A9 00 8D 4F 02 A9 00 8D 50 02 A9 00 8D 51 02 A9 00 8D 52 02 A9 00 8D 53 02 A9 00 8D 54 02 A9 00 8D 55 02 A9 00 8D 5B 02 A9 00 8D 5C 02 A9 80 8D 74 02 A9 00 8D 75 02 A9 48 8D 76 02 A9 45 8D 77 02 A9 4C 8D 78 02 A9 4C 8D 79 02 A9 4F 8D 7A 02 A9 20 8D 7B 02 A9 57 8D 7C 02 A9 4F 8D 7D 02 A9 52 8D 7E 02 A9 4C 8D 7F 02 A9 44 8D 80 02 A9 21 8D 81 02 A9 00 8D 82 02 A9 00 8D 83 02 A9 00 8D 84 02 A9 00 8D 85 02 A9 00 8D 86 02 A9 00 8D 87 02 A9 00 8D 88 02 A9 00 8D 89 02 A9 00 8D 8A 02 20 C8 07 00 AD 16 02 8D 00 02 AD 17 02 8D 01 02 AD 18 02 8D 02 02 AD 19 02 8D 03 02 AD 1A 02 8D 04 02 AD 1B 02 8D 05 02 AD 1C 02 8D 06 02 AD 1D 02 8D 07 02 AD 1E 02 8D 08 02 AD 1F 02 8D 09 02 AD 20 02 8D 0A 02 AD 21 02 8D 0B 02 AD 22 02 8D 0C 02 AD 23 02 8D 0D 02 AD 24 02 8D 0E 02 AD 25 02 8D 0F 02 AD 26 02 8D 10 02 AD 27 02 8D 11 02 AD 28 02 8D 12 02 AD 29 02 8D 13 02 AD 2A 02 8D 14 02 4C 00 02 60 AD 57 02 8D 2C 02 AD 56 02 8D 2D 02 AD 2B 02 8D 16 02 AD 2C 02 8D 17 02 AD 2D 02 8D 18 02 AD 2E 02 8D 19 02 AD 2F 02 8D 1A 02 AD 30 02 8D 1B 02 AD 31 02 8D 1C 02 AD 32 02 8D 1D 02 AD 33 02 8D 1E 02 AD 34 02 8D 1F 02 AD 35 02 8D 20 02 AD 36 02 8D 21 02 AD 37 02 8D 22 02 AD 38 02 8D 23 02 AD 39 02 8D 24 02 AD 3A 02 8D 25 02 AD 3B 02 8D 26 02 AD 3C 02 8D 27 02 AD 3D 02 8D 28 02 AD 3E 02 8D 29 02 AD 3F 02 8D 2A 02 20 C6 05 8D 55 02 AD 55 02 60 AD 5A 02 8D 41 02 AD 59 02 8D 43 02 AD 58 02 8D 44 02 AD 40 02 8D 16 02 AD 41 02 8D 17 02 AD 42 02 8D 18 02 AD 43 02 8D 19 02 AD 44 02 8D 1A 02 AD 45 02 8D 1B 02 AD 46 02 8D 1C 02 AD 47 02 8D 1D 02 AD 48 02 8D 1E 02 AD 49 02 8D 1F 02 AD 4A 02 8D 20 02 AD 4B 02 8D 21 02 AD 4C 02 8D 22 02 AD 4D 02 8D 23 02 AD 4E 02 8D 24 02 AD 4F 02 8D 25 02 AD 50 02 8D 26 02 AD 51 02 8D 27 02 AD 52 02 8D 28 02 AD 53 02 8D 29 02 AD 54 02 8D 2A 02 20 C6 05 60 A9 00 8D 5C 02 AD 5C 02 C9 15 F0 04 A9 01 D0 02 A9 00 C9 00 D0 03 4C C7 07 AD 5D 02 8D 56 02 AD 5E 02 8D 57 02 20 48 06 8D 8B 02 AD 8B 02 18 6D 5C 02 8D 5B 02 AD 5C 02 AA C9 15 90 0A A9 45 20 EF FF A9 49 4C 1A 08 AD 5B 02 9D 5F 02 AE 5C 02 E8 8E 5C 02 4C 75 07 60 A9 00 8D 5C 02 AD 5C 02 C9 15 F0 04 A9 01 D0 02 A9 00 C9 00 D0 03 4C 19 08 AD 74 02 8D 58 02 AD 75 02 18 6D 5C 02 8D 59 02 8D 03 00 AD 5C 02 AA C9 15 90 0A A9 45 20 EF FF A9 49 4C 1A 08 BD 76 02 8D 5A 02 20 DC 06 AE 5C 02 E8 8E 5C 02 4C CD 07 60 20 EF FF 00 ",
+        ),
+        # --- smart_lib/smart_lib/screen_tool/readme.md ---
+        Test(
+            "smart_lib/smart_lib/screen_tool/readme.md:9 - Features & import",
+            code=r"""
+                import "screen_tool/screen_tool.sma";
+            """,
+            output="",
+        ),
+        # --- smart_lib/smart_lib/string/readme.md ---
+        Test(
+            "smart_lib/smart_lib/string/readme.md:13 - string.sma",
+            code=r"""
+                import "string/string.sma";
+            """,
+            output="",
+        ),
+        Test(
+            "smart_lib/smart_lib/string/readme.md:21 - count: ~string, .char",
+            code=r"""
+                import "string/string.sma";
+
+                ~my_string = "AAABBBB";
+
+                .count_a = count: ~my_string, 'A';
+                .count_b = count: ~my_string, 'B';
+
+                // show the count as ASCII character:
+                print: .count_a + '0';
+                print: .count_b + '0';
+            """,
+            output="34",
+        ),
+        Test(
+            "smart_lib/smart_lib/string/readme.md:38 - in: ~string, .char",
+            code=r"""
+                import "string/string.sma";
+
+                ~my_string = "ABCD";
+
+                .in_result = in: ~my_string, 'A';
+                print: .in_result + '0';
+
+                .in_result = in: ~my_string, '1';
+                print: .in_result + '0';
+
+                .in_result = in: ~my_string, 0; // True because 0 is on the string
+                print: .in_result + '0';
+            """,
+            output="101",
+        ),
+        Test(
+            "smart_lib/smart_lib/string/readme.md:57 - str_len: ~string",
+            code=r"""
+                import "string/string.sma";
+
+                ~my_string = "ABCD";
+                .len = str_len: ~my_string;
+                print: .len + '0'; // 4
+
+                ~my_string[-1] = 'A'; // the last index is not null byte
+                .len = str_len: ~my_string; // (the lenght of advanced value, default is 21)
+                print: .len + '0'; // print E because 21 + ASCII 0
+            """,
+            output="4E",
+        ),
+        Test(
+            "smart_lib/smart_lib/string/readme.md:74 - convert.sma",
+            code=r"""
+                import "string/convert.sma";
+            """,
+            output="",
+        ),
+        # --- README.md ---
+        Test(
+            "README.md:315 - compiletime realloc",
+            code=r"""
+                .simple_value = 1;
+                compiletime realloc .simple_value to ~advanced_value; // ERROR
+
+                ~advanced_value = "HELLO";
+                compiletime realloc ~advanced_value to .simple_value; // ERROR
+            """,
+            sucess=False
+        ),
+        Test(
+            "README.md:365 - compiletime advanced min and compiletime advanced max",
+            code=r"""
+                // The default length is 21
+
+                compiletime advanced min 10; // It is good
+                compiletime advanced max 30; // It is good
+                // Error:
+                compiletime advanced min 30; // Error
+                compiletime advanced max 15; // Error
+            """,
+            sucess=False
+        ),
+        Test(
+            "README.md:447 - Increment and decrement variable",
+            code=r"""
+                .x = 0;
+                ~str = "AAA";
+                ~str[.x]++; // error
+            """,
+            sucess=False
+        ),
+        # --- README.md: function definition and call fragments ---
+        Test(
+            "README.md:894-902 - define and call a function",
+            code=r"""
+                def name_of_function{;
+                    // function code
+                }
+
+                name_of_function:;
+            """,
+            output="",
+        ),
+        # --- smart_lib/smart_lib/screen_tool/readme.md: import and screen_clean fragments ---
+        Test(
+            "screen_tool lib - import and clear screen",
+            code=r"""
+                import "screen_tool/screen_tool.sma";
+
+                screen_clean:;
+            """,
+            output="\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+        ),
     )
 
     INCREMENT_DECREMENT = (
@@ -660,8 +2188,14 @@ try:
 
                 .comparator = .c < 3;
                 print: .comparator + '0';
+
+                .comparator = 1 < 230;
+                print: .comparator + '0';
+
+                .comparator = 230 < 1;
+                print: .comparator + '0';
             """,
-            output="1000"
+            output="100010"
         ),
         Test(
             "!= test",
@@ -1134,7 +2668,6 @@ try:
         Test(
             "Test print",
             code='print: "PRINT TEST";',
-            compile_output="0400: A9 50 20 EF FF A9 52 20 EF FF A9 49 20 EF FF A9 4E 20 EF FF A9 54 20 EF FF A9 20 20 EF FF A9 54 20 EF FF A9 45 20 EF FF A9 53 20 EF FF A9 54 20 EF FF 00 ",
             output="PRINT TEST"
         ),
         Test(
@@ -1150,7 +2683,6 @@ try:
                 .b = 64;
                 print: .b;
             """,
-            compile_output="0400: A9 41 8D 00 03 A9 42 8D 01 03 AD 00 03 20 EF FF AD 01 03 20 EF FF AD 01 03 8D 00 03 AD 00 03 20 EF FF A9 40 8D 01 03 AD 01 03 20 EF FF 00 ",
             output="ABB@"
         ),
         Test(
@@ -1242,6 +2774,73 @@ try:
             print: 'E';
         """,
         output="OK"
+        ),
+        Test(
+            "Different representation of simple value",
+            code="""
+                print: 'A' + 1 + True;
+            """,
+            output="C"
+        ),
+        Test(
+            "Compare simple and advanced value error",
+            code="""
+                .bool = 1 == "STRING";
+                .bool = l10 == 10;
+                print: "ERROR";
+            """,
+            sucess=False
+        ),
+        Test(
+            "Long int test",
+            code="""
+                ~my_long_int = l98794612316549;
+                if ~my_long_int == l98794612316549 {;
+                    print: "THE LONG INT IS GOOD!";
+                }
+            """,
+            output="THE LONG INT IS GOOD!"
+        ),
+        Test(
+            "Simple comparator",
+            code="""
+                .a = "ABC" == "ABC";
+                print: .a + '0';
+                .b = l1649 == l1649;
+                print: .b + '0';
+                .c = 10 == 10;
+                print: .c + '0';
+                .d = 'A' == 65;
+                print: .d + '0';
+            """,
+            output="1111"
+        ),
+        Test(
+            "Long int addition",
+            code="""
+                import "advanced_number/long_int.sma";
+                ~result = l20000 l+ l1000;
+                if ~result == l21000{;
+                    print: "THE RESULT IS GOOD!";
+                }
+            """,
+            output="THE RESULT IS GOOD!"
+        ),
+        Test(
+            "Import advanced number lib long int",
+            code='import "advanced_number/long_int.sma";print: "OK";',
+            output="OK"
+        ),
+        Test(
+            "Long int substraction",
+            code="""
+                import "advanced_number/long_int.sma";
+                ~result = l20000 l_ l1000;
+                if ~result == l19000{;
+                    print: "THE RESULT IS GOOD!";
+                }
+            """,
+            output="THE RESULT IS GOOD!"
         )
     )
 
@@ -1631,6 +3230,12 @@ try:
             "char substraction test",
             code="print: 'A'-1;",
             output="@"
+        ),
+        Test(
+            "Substraction with multiple ignored signs",
+            code='print: --65-1;print: "ERROR";',
+            output="",
+            sucess=False
         ),
         # multiplication test ---
         Test(
@@ -3454,7 +5059,8 @@ OK2"""
         *PTR_FUNCTION,
         *TEST_OPERATION_ON_INDEX,
         *OPTIMIZE_TEST,
-        *ADVANCED_LENGTH_TEST
+        *ADVANCED_LENGTH_TEST,
+        *TEST_DOCS
     )
 
     try:
@@ -3474,7 +5080,28 @@ OK2"""
             f"{Colors.RED}Error: {error_counter}/{len(GLOBAL_TESTS)}{Colors.RESET}",
         )
 
-    print(f"\n{Colors.RED}{round(error_counter / len(GLOBAL_TESTS) * 100, 2)}%{Colors.RESET} | {Colors.GREEN}{round((len(GLOBAL_TESTS) - error_counter) / len(GLOBAL_TESTS) * 100, 2)}%{Colors.RESET}")
+    PERCENT_OK = (len(GLOBAL_TESTS) - error_counter) / len(GLOBAL_TESTS) * 100
+    PERCENT_ERR = error_counter / len(GLOBAL_TESTS) * 100
+
+    print(f"\n{Colors.RED}{round(PERCENT_ERR, 2)}%{Colors.RESET} | {Colors.GREEN}{round(PERCENT_OK, 2)}%{Colors.RESET}")
+
+    if PERCENT_OK == 100:
+        print(f"{Colors.BG_GREEN}{Colors.BOLD}!!! EXCELLENT !!!{Colors.RESET}")
+    elif PERCENT_OK >= 99.5:
+        print(f"{Colors.BG_GREEN}Nice :){Colors.RESET}")
+    elif PERCENT_OK > 99:
+        print(f"{Colors.BG_BLUE}Good !{Colors.RESET}")
+    elif PERCENT_OK > 98:
+        print(f"{Colors.BG_YELLOW}So so...{Colors.RESET}")
+    elif PERCENT_OK > 96:
+        print(f"{Colors.BG_YELLOW}Not good :|{Colors.RESET}")
+    elif PERCENT_OK > 92:
+        print(f"{Colors.BG_RED}Bad :({Colors.RESET}")
+    elif PERCENT_OK > 80:
+        print(f"{Colors.BG_RED}{Colors.BOLD}What is the problem ??? :({Colors.RESET}")
+    else:
+        print(f"{Colors.BG_RED}{Colors.BOLD}VERY BAD :( :( :({Colors.RESET}")
+
 
     if not all_ok:
         exit_error()

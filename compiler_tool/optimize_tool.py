@@ -57,4 +57,3 @@ def optimize_expression(expression:str) -> str | None:
         return
 
     return optimized
-

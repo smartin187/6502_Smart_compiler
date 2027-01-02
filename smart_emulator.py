@@ -48,6 +48,12 @@ if __name__ == "__main__":
 else:
     GUI_MODE = False
 
+if "--print-all" in sys.argv:
+    sys.argv.remove("--print-all")
+    print_all_option = True
+else:
+    print_all_option = False
+
 if GUI_MODE:
 
     if "--debug" in sys.argv:
@@ -251,6 +257,8 @@ if __name__ == "__main__":
     if file_name == "--hex-entry":
         code = input("Enter the hex code : ")
 
+        print("\n")
+
     elif open_from_asm:pass
 
     else:
@@ -289,6 +297,7 @@ if GUI_MODE:
     monitor.focus_force()
     monitor.tag_configure("error", foreground="#FF0000")
     monitor.tag_configure("sys_message", foreground="#00FF00")
+    monitor.tag_configure("unprintable", foreground="#FF8000")
 
     def disable_edit(event:tk.Event) -> str:
         return "break"
@@ -303,29 +312,56 @@ if GUI_MODE:
     frame_option = tk.Frame(window_emulator)
     frame_option.pack()
 
+if not print_all_option:
+    only_allow_char = True   # if the emulator show only the allow character of apple 1, else show all character of ASCII on 8 bits.
+    print_all = False        # show the unprintable character as ⁰¹²³⁴⁵⁶⁷⁸⁹
+else:
+    only_allow_char = False
+    print_all = True
+
+def number_on_small(number:int) -> str:
+    """Return the number on Small number: ₀₁₂₃₄₅₆₇₈₉"""
+    number_str = str(number)
+    small_numbers = "₀₁₂₃₄₅₆₇₈₉"
+    return "".join(small_numbers[int(c)] for c in number_str)
+
 def print_on_text(text:str, sys_message:bool=False, error:bool=False) -> None:
     """Insert the text into the scrolledtext.
     If error = True, use a tag to set the text to red."""
     global output_test
     text = text.replace("\r", "\n")
 
+    unprintable_char = False
+
+    if print_all:
+        if not sys_message and ord(text) < 32:
+            unprintable_char = True
+            text = text.replace("\x00", "⁰").replace("\x01", "¹").replace("\x02", "²").replace("\x03", "³").replace("\x04", "⁴").replace("\x05", "⁵").replace("\x06", "⁶").replace("\x07", "⁷").replace("\x08", "⁸").replace("\x09", "⁹")
+
+        if not sys_message and ord(text) < 32:   # other unprintable char
+            text = f"▪{number_on_small(ord(text))}▪"
 
     if not sys_message:
-        text = text.upper()
-        if text not in ALLOW_CHAR:      # forbiden char
-            return
+        if only_allow_char:           
+            text = text.upper()
+            if text not in ALLOW_CHAR:      # forbiden char
+                return
 
     if GUI_MODE:
         if error:
             monitor.insert(tk.END, text, "error")
         elif sys_message:
             monitor.insert(tk.END, text, "sys_message")
+        elif unprintable_char:
+            monitor.insert(tk.END, text, "unprintable")
         else:
             monitor.insert(tk.END, text)
         monitor.see(tk.END)
     elif on_test:
         output_test += text
     else:
+        if unprintable_char:
+            text = f"{Colors.RED}{text}{Colors.RESET}"
         print(text, end="\n" if sys_message else "")
 
 if GUI_MODE:        # set the button for ram and code
@@ -738,24 +774,53 @@ if GUI_MODE:        # set the button for ram and code
         """Open a window for the emulator settings"""
         def close_setting() -> None:
             """Destroy the window and set setting."""
-            global normal_speed
+            global normal_speed, only_allow_char, print_all
+            print_all = var_unprintable.get()
+            only_allow_char = var_display.get()
             normal_speed = var_speed.get()
+
+            if only_allow_char and print_all:
+                MessageUser.show_info(
+                    "Character settings",
+                    "You chose to show the unprintable character beetween 0 and 9 as ⁰¹²³⁴⁵⁶⁷⁸⁹, but you choose also 'Show only the printable character of Apple 1'.",
+                    "WARNING: The option 'Show only the printable character of Apple 1' will be ignored..."
+                )
+                only_allow_char = False
 
             window_setting.destroy()
 
         window_setting = tk.Toplevel(window_emulator)
         window_setting.title("Emulator settings")
 
+
+        # speed:
         var_speed = tk.StringVar(window_setting, value=normal_speed)
 
-        radio_speed_mos = tk.Radiobutton(window_setting, text="Run with a speed of 1Mhz\n(speed of MOS 6502)", variable=var_speed, value="1Mhz")
+        frame_speed = tk.LabelFrame(window_setting, text="Speed of the emulator")
+        frame_speed.pack()
+
+        radio_speed_mos = tk.Radiobutton(frame_speed, text="Run with a speed of 1Mhz\n(speed of MOS 6502)", variable=var_speed, value="1Mhz")
         radio_speed_mos.pack()
 
-        radio_debug = tk.Radiobutton(window_setting, text="Run for debug", variable=var_speed, value="Debug")
+        radio_debug = tk.Radiobutton(frame_speed, text="Run for debug", variable=var_speed, value="Debug")
         radio_debug.pack()
 
-        radio_normal = tk.Radiobutton(window_setting, text="Run with max speed", variable=var_speed, value="Normal")
+        radio_normal = tk.Radiobutton(frame_speed, text="Run with max speed", variable=var_speed, value="Normal")
         radio_normal.pack()
+
+        # display:
+        frame_display = tk.LabelFrame(window_setting, text="Printable character")
+        frame_display.pack()
+
+        var_display = tk.BooleanVar(window_setting, value=only_allow_char)
+        check_display = tk.Checkbutton(frame_display, text="Show only the printable character of Apple 1", variable=var_display)
+        check_display.pack()
+
+        var_unprintable = tk.BooleanVar(window_setting, value=print_all)
+        check_unprintable = tk.Checkbutton(frame_display, text="Show the unprintable character: the character with ASCII beetween 0 to 9, printed as ⁰¹²³⁴⁵⁶⁷⁸⁹, and print other unprintable characters as ASCII code write by ▪₀₁₂₃₄₅₆₇₈₉▪", variable=var_unprintable)
+        check_unprintable.pack()
+
+        # -----
 
         button_validate = tk.Button(window_setting, text="Validate", command=close_setting)
         button_validate.pack()

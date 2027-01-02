@@ -38,15 +38,23 @@ Smart comments use two slashes: `//`. Everything that follows on the same line i
 
 #### Value types
 
-There are currently two value types: a hexadecimal value and a char (a single character).
+On Smart, they are 2 value types: simple and advanced.
+- The simple value are saved on 1 byte, it can be and boolean, integer beetween 0 and 255, or a character.
+- The advanced value are saved on some bytes, by default 21 bytes (can be changed, **but changer for all advanced values**). It can be used for string, list of simple value, or long int number (signed).
 
-_Simple value (on 1 byte):_
+> The 2 value types have different representation:
+> - For the simple value, they are boolean, integer, character
+> - For the advanced value, they are string, list of simple value, long int number (signed).
 
-##### `bool` value
+> **But it is the same value type**. You can set on a variable for simple value `'A'` and next `1`, or you can do `'A' + 1 + True`.
+
+##### Simple value (on 1 byte):
+
+###### `bool` value
 
 Can be `True` or `False` (upper case in first character).
 
-##### `hex` value
+###### `hex` value
 
 This value is a 1-byte hexadecimal number, ranging from `00` to `FF`.
 
@@ -54,12 +62,13 @@ This value is a 1-byte hexadecimal number, ranging from `00` to `FF`.
 - `0x00`
 - `0x41`
 
-##### `int` value
+If work as `int` value.
+
+###### `int` value
 
 This value is between 0 and 255.
 
-
-##### `char` value
+###### `char` value
 
 This value is a 1-byte character. Here is the list of allowed characters:
 
@@ -74,11 +83,9 @@ Examples:
 
 ---
 
-_advanced value (on some bytes):_
+##### Advanced value (on some bytes):
 
-##### `str` (string of `char`) and `list`
-
-This value is saved by default on 21 bytes, so the max length of a `str` of `list` is 21 characters if you don't [change the default value](#change-the-size-of-advanced-value).
+This value is saved by default on 21 bytes, so the max length of an advanced value is 21 characters if you don't [change the default value](#change-the-size-of-advanced-value).
 
 ###### `str` value
 
@@ -105,7 +112,7 @@ F-string start with `F` and have `{}` for add a simple value.
 
 ###### `list` value
 
-`list` value is an other representation of `str` value.
+`list` value is an other representation of advanced value value.
 
 `list` start with `[` and end with `]`. Inside, you can add simple value separated by `,`.
 
@@ -113,9 +120,41 @@ F-string start with `F` and have `{}` for add a simple value.
 [SIMPLE_VALUE,SIMPLE_VALUE] // you can set by default 21 element (simple value) in advanced value.
 ```
 
-###### Index on `list` or `str`
+**Index on advanced value:**
 
-See the documentation of [advanced variable](#indexing-on-advanced-variable-list-or-str) for indexing on `list` or `str` value.
+See the documentation of [advanced variable](#indexing-on-advanced-variable-list-or-str) for indexing on advanced value (`list` or `str`).
+
+###### `long int` value
+
+The long int value is an integer, signed.
+
+**Syntax:** the long int signed start with `l`, next the number. The number can be negative.
+```Smart
+l1;
+l-5;
+l999999999;
+```
+
+> The operator for long int are not the same as simple value operator. See [operator](#operator) for more information.
+
+**The value can be beetween:**
+- By default, with 21 for advanced value:
+
+  Minimum: `-(2^(21 * 8 - 1)) = -187072209578355573530071658587684226515959365500928`
+  Maximum: `2^(21 * 8 - 1) - 1 = 187072209578355573530071658587684226515959365500927`
+
+- If you change the size of advanced value, the minimum and maximum change. `L` is the length of advanced value in bytes:
+
+  Minimum: `-(2^(L * 8 - 1))`
+  Maximum: `2^(L * 8 - 1) - 1`
+
+**Exemple:**
+```Smart
+~my_long_int = l98794612316549;
+if ~my_long_int == l98794612316549 {;
+    print: "THE LONG INT IS GOOD!";
+}
+```
 
 ##### Change the size of advanced value
 
@@ -337,11 +376,11 @@ compiletime advanced max 15; // Error
 
 On Smart, they are 2 variables type: simple and advanced.
 
-Simple variable can be used for [`bool` value](#bool-value), [`hex` value](#hex-value), [`int` value](#int-value), and [`char` value](#char-value).
+Simple variable can be used for simple value ([`bool` value](#bool-value), [`hex` value](#hex-value), [`int` value](#int-value), and [`char` value](#char-value)).
 
-Advanced value can be used for [`str` value](#str-string-of-char).
+Advanced variable can be used for advanced value ([`str` value](#str-value), [`list` value](#list-value), and [`long int` value](#long-int-value)).
 
->Careful: advanced value need a lot of memory!
+> **Careful**: advanced value need a lot of memory!
 
 ##### Simple variable
 
@@ -379,6 +418,11 @@ You can also change value of an index on advanced variable:
 ~var[index] = 'A';
 ```
 
+> **Carful**: on Smart, advanced value can be used for string (`str`), `list`, but also for long int number. If an advanced variable have a long int number, you can change the value of an index, **so you edit the number**.
+> For exemple, for the long int `l16549`, the advanced value is `[0x00 ... 0x00, 0x40, 0xA5]` as `list` value. So if you do `~var[-1] = 0xA6`, the long int number is changed to `l16550`.
+> **Please** don't change the value of an index for the long int number.
+> Only, you can do `.x = ~long_int[-1]` if you like to convert the long int value to a simple value **AND** to the long int value is smaller than 256 (else the simple value will be a truncated version of the long int).
+
 #### Increment and decrement variable
 
 You can set `++` or `--` after a variable for increment or decrement the variable.
@@ -389,7 +433,7 @@ You can set `++` or `--` after a variable for increment or decrement the variabl
 .my_variable--; // decrement .my_variable to 1
 ```
 
-You can increment or decrement on a simple variable or on an index of advanced variable (`list` or `str`).
+You can increment or decrement on a simple variable or on an index of advanced variable.
 
 > **Actually, the runtime value for index for increment or decrement is not implemented...**
 
@@ -420,50 +464,91 @@ You can then use [`goto`](#goto).
 
 Operator are the mathematical operator and logic operator.
 
-For all operator, all value are accepted. If the value is a char, the value used is the ASCII code.
+They are operator for simple value or for advanced value. Only `==` exist for simple and advanced value, but you can't compare a simple value with an advanced value.
 
-**Warning**: `str` value are not accepted, except for `==` operator.
+##### Operator for simple value
 
-##### `+`
+###### Addition `+`
 
 Add tow value.
 
->Note: if the result exceeds 255, the carry flag is set to 1.
+> Note: if the result exceeds 255, the carry flag is set to 1.
 
-##### `-`
+###### Substraction `-`
 
 Substract tow values.
 
-##### `*`
+###### Multiplication `*`
 
 Multiply tow values
 
-##### `/`
+###### Division `/`
 
 Division integer of 2 values. The result is round for a integer result.
 
 Set a [runtime error](#runtime-error) if division by 0.
 
-##### `%` (modulo)
+###### modulo `%`
 
 Return the modulo of 2 values.
 
 Set a [runtime error](#runtime-error) if modulo by 0.
 
-##### `==` (equality)
+##### Operator for advanced value
+
+**Careful**: some operator for advanced value are not totally native for Smart. For the long int operator, you need to import a library for this operator:
+```Smart
+import "advanced_number/long_int.sma";
+```
+
+###### Long int addition `l+`
+
+Add 2 long int value. You need to import the long int library first.
+
+> If the result exceed the max of min value of long int, the long int value return to the min or max value:
+
+```Smart
+import "advanced_number/long_int.sma";
+~result = l20000 l+ l1000;
+if ~result == l21000{;
+    print: "THE RESULT IS GOOD!";
+}
+```
+
+###### Long int subtraction `l_`
+
+Subtract 2 long int value. You need to import the long int library first.
+
+> If the result exceed the max of min value of long int, the long int value return to the min or max value:
+
+```Smart
+import "advanced_number/long_int.sma";
+~result = l20000 l_ l1000;
+if ~result == l19000{;
+    print: "THE RESULT IS GOOD!";
+}
+```
+
+> Note: the operator is `l_` and not `l-`.
+
+##### Operator for advanced value or simple value
+
+###### equality `==`
 
 Compare 2 value, return True if value are equal False else.
 
->This value can be `str`. If it is the case, the `str` can't be compared to an other value type.
+> This value can be an advanced value. If it is the case, the advanced value can't be compared to an other value type.
 
-##### Example
+####### Example
 
 ```Smart
-.x = 1 + 1;
+.a = "ABC" == "ABC";
 
-.y = 10 == 10;
+.b = l1649 == l1649;
 
-.z = 'A' == 65
+.c = 10 == 10;
+
+.d = 'A' == 65;
 ```
 
 #### Condition
@@ -545,7 +630,7 @@ On `while` loop, you can use [`break`](#break) and [`continue`](#continue) keywo
 
 ##### `for` loop
 
-The for loop repeats a block of code from a start value to an end value with a step, or iterate on an advanced value (`str` or `list`).
+The for loop repeats a block of code from a start value to an end value with a step, or iterate on an advanced value.
 
 > It the loop iterate on advanced value, the loop repeats the size of advanced value times (the default length of advanced value is 21).
 
@@ -688,7 +773,7 @@ They are return-function and function. If the function is a return-function, you
 
 This function prints a character to the screen.
 
-The value can be a `char`. It can also be a `hex` or `int` (in which case the ASCII code is used), and you can also use a `str`.
+The value can be a `char`. It can also be a `int` (in which case the ASCII code is used), and you can also use an advanced value (`str` recommended). If you print an advanced value, it prints all byte of advanced value as ASCII code, so if the advanced value is a `str`, it prints the characters.
 
 **Example**
 
@@ -827,7 +912,7 @@ def f: .arg1, .arg2{;
 f: 1, 2;
 ```
 
-A parameter of a function can also be a advanced value (`str` or `list`):
+A parameter of a function can also be a advanced value:
 
 ```
 def f: ~arg1, ~arg2{;
@@ -1136,6 +1221,7 @@ python smart_emulator.py your_program.sma # If you use the source code
     --version      # Get version of Smart
     --help         # Get help of Smart Emulator
     --show-licence # Get the licence of Smart
+    --print-all    # Show all character printable and the 0 to 9 unprintable character as ⁰¹²³⁴⁵⁶⁷⁸⁹. Default is to show only the printable character of Apple 1
 ```
 
 > Note: with the emulator, you can also run only `smart_emulator` or `python smart_emulator.py` without any arguments for open the GUI (next you can open a Smart file with the GUI).
@@ -1185,7 +1271,7 @@ Smart uses RAM.
   - `0x001B`: SaveStr (string storage for advanced values)
   - `0x001B + advanced length`: SaveStrCMP starts after SaveStr; sized by the advanced value length.
 - `0x100` to `0x200`: stack
-- `0x0300` to `0x0400`: variables
+- `0x0200` to `0x0400`: variables
 
 ## Contributors
 
@@ -1231,5 +1317,3 @@ Copyright (c) 2026 smartin187
 An extension for VS Code set a coloration for Smart language.
 
 Go to the repository: [smart_smartykit_vscode_extension-cpmpr](https://github.com/smartin187/smart_smartykit_vscode_extension-cpmpr).
-
-

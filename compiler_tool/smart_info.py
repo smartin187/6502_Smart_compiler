@@ -77,6 +77,7 @@ You can run and debug your programme with emulator.
 \t{Colors.MAGENTA}--version{Colors.RESET}\tGet version of Smart
 \t{Colors.MAGENTA}--help{Colors.RESET}\t\tGet help of Smart Emulator
 \t{Colors.MAGENTA}--show-licence{Colors.RESET}\tGet the licence of Smart
+\t{Colors.MAGENTA}--print-all{Colors.RESET}\tShow all character printable and the 0 to 9 unprintable character as ⁰¹²³⁴⁵⁶⁷⁸⁹. Default is to show only the printable character of Apple 1
 
 {Colors.BG_CYAN}GitHub:{Colors.RESET} {GIT_HUB_LINK}
 

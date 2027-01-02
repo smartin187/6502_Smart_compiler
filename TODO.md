@@ -63,3 +63,4 @@ print: .len + '0'; // 0
 -> It print `44` and not `40`
 
 - refactor with try except: add to if a function is call on a try except bloc, if they are a runtime error on the function, use the except bloc (actuelly not work)
+- need to fix probleme: if 2 name of function start with same name (`a` and `ab`), if a call of ab, the call is for a on the placeholder with replace. need to set on the placeholder a id instead of the name of function.
