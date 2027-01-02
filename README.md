@@ -1271,7 +1271,7 @@ Smart uses RAM.
   - `0x001B`: SaveStr (string storage for advanced values)
   - `0x001B + advanced length`: SaveStrCMP starts after SaveStr; sized by the advanced value length.
 - `0x100` to `0x200`: stack
-- `0x0300` to `0x0400`: variables
+- `0x0200` to `0x0400`: variables
 
 ## Contributors
 
